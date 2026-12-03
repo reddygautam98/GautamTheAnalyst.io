@@ -123,7 +123,7 @@ if(mb&&nav){
 }
 
 /* Apple-style scroll-linked 3D stage leveling */
-var stageEls = $$('#heroSlider, .about-console, .featured-paytrack');
+var stageEls = $$('#heroSlider, .about-console');
 function updateScrollStages() {
   if (reduce || r.classList.contains('is-anim-paused') || !fine) return;
   var vh = window.innerHeight || 800;
@@ -133,9 +133,9 @@ function updateScrollStages() {
     if (rect.bottom < 0 || rect.top > vh) continue;
     var centerDist = (rect.top + rect.height * 0.5 - vh * 0.5) / (vh * 0.6);
     var clamped = Math.max(-1, Math.min(1, centerDist));
-    var rx = (clamped * 5.0).toFixed(2) + 'deg';
-    var ry = (clamped * -3.5).toFixed(2) + 'deg';
-    var sc = (1 - Math.min(0.025, Math.abs(clamped) * 0.02)).toFixed(4);
+    var rx = (clamped * 2.5).toFixed(2) + 'deg';
+    var ry = (clamped * -2.0).toFixed(2) + 'deg';
+    var sc = (1 - Math.min(0.015, Math.abs(clamped) * 0.012)).toFixed(4);
     el.style.setProperty('--scroll-rx', rx);
     el.style.setProperty('--scroll-ry', ry);
     el.style.setProperty('--scroll-scale', sc);

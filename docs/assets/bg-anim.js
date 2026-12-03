@@ -486,13 +486,13 @@
       var scanY = ((t * 0.05) % (h + 100)) - 50;
       var scanGrad = ctx.createLinearGradient(0, scanY - 35, 0, scanY + 35);
       scanGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
-      scanGrad.addColorStop(0.5, pal.primary + '0.12)');
+      scanGrad.addColorStop(0.5, pal.primary + '0.045)');
       scanGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
 
       ctx.fillStyle = scanGrad;
       ctx.fillRect(0, scanY - 35, w, 70);
 
-      ctx.strokeStyle = pal.primary + '0.25)';
+      ctx.strokeStyle = pal.primary + '0.09)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, scanY); ctx.lineTo(w, scanY);
