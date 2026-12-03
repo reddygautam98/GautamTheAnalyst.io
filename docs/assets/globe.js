@@ -53,6 +53,7 @@ import createGlobe from './cobe.js';
   var globeInstance = null;
   var rafId = null;
   var lastTime = 0;
+  var cachedColors = null;
 
   // Markers: Bengaluru primary beacon + key global remote collaboration hubs
   var MARKERS = [
@@ -147,7 +148,8 @@ import createGlobe from './cobe.js';
 
   function initGlobe() {
     try {
-      var colors = getThemeColors();
+      cachedColors = getThemeColors();
+      var colors = cachedColors;
 
       globeInstance = createGlobe(canvas, {
         devicePixelRatio: dpr,
@@ -166,7 +168,7 @@ import createGlobe from './cobe.js';
         markers: MARKERS,
         scale: scale,
         onRender: function(state) {
-          var c = getThemeColors();
+          var c = cachedColors || getThemeColors();
           state.dark = c.dark;
           state.baseColor = c.baseColor;
           state.markerColor = c.markerColor;
@@ -327,6 +329,7 @@ import createGlobe from './cobe.js';
 
   // Sync theme changes with MutationObserver on data-theme
   var themeObserver = new MutationObserver(function() {
+    cachedColors = getThemeColors();
     if (globeInstance) {
       renderFrame(1 / 60);
     }

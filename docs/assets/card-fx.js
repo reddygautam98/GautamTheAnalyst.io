@@ -32,20 +32,14 @@
     '.kit',
     '.rbody',
     '.role',
-    '.tk-tile',
     '.form-card',
-    '.contact-rail',
     '.contact-fallback-card',
     '.resume-side-card',
     '.what-card',
     '.principle-card',
     '.about-console',
-    '.impact-card',
-    '.sh-item',
     '.proof-card',
     '.proof > div',
-    '.file-list li',
-    '.file-item',
     '.notfound-links-card',
     '.feature',
     '.featured-paytrack',
@@ -56,7 +50,6 @@
     '.us-story-card',
     '.faq details',
     '.faq-item',
-    '.mini-stat',
     '.cta-panel',
     '.magic-card'
   ].join(', ');
@@ -122,7 +115,9 @@
           raf = null;
         }
         rect = null;
-        card.style.transform = '';
+        if (!card.matches || !card.matches('#heroSlider, .about-console, .featured-paytrack')) {
+          card.style.transform = '';
+        }
       }
 
       card.addEventListener('pointerenter', onPointerEnter, { passive: true });

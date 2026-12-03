@@ -376,7 +376,7 @@ window.addEventListener('beforeprint',function(){
 
 /* 3D tilt with rAF throttle, untransformed coordinates, no CTA tilt (GL-11) */
 if(fine&&!reduce){
-  var tiltEls=$$('[data-tilt]:not(.cta)');
+  var tiltEls=$$('[data-tilt]:not(.cta):not(#heroSlider):not(.about-console):not(.featured-paytrack)');
   tiltEls.forEach(function(el){
     var max=2.0,rafId=null;
     el.addEventListener('pointermove',function(e){
@@ -1448,6 +1448,18 @@ $$('.peek-card').forEach(function(card){
   card.addEventListener('click', function(e){
     if(e.target.closest('a')) return;
     card.classList.toggle('is-expanded');
+  });
+});
+
+/* Services Deliverables Collapse Toggle on Mobile */
+$$('.scard-deliv-toggle').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var list = btn.previousElementSibling;
+    if(!list) return;
+    var exp = list.classList.toggle('is-expanded');
+    var count = btn.getAttribute('data-count');
+    btn.setAttribute('aria-expanded', exp ? 'true' : 'false');
+    btn.textContent = exp ? 'Show fewer deliverables' : (count ? 'Show all ' + count + ' deliverables' : 'Show all deliverables');
   });
 });
 

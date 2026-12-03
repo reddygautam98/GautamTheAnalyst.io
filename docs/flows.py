@@ -57,7 +57,7 @@ class Flow:
     # --- Rich UML 2.5 Sequence Diagram Primitives ---
     def sd_frame(s, title, meta="UML 2.5 • BA Specification"):
         w, h = s.vb
-        tag_w = min(440, max(220, len(title) * 7 + 54))
+        tag_w = min(s.vb[0] - 280, max(240, int(len(title) * 6.5) + 48))
         s.parts.append(
             f'<g class="sd-frame">'
             f'<rect x="16" y="12" width="{w-32}" height="{h-24}" rx="10" class="sd-outer"/>'

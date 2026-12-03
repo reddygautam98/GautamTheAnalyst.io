@@ -678,7 +678,7 @@ def index():
     ]
     tk = "".join(f'<div class="card kit {rv(i)}"><div class="kit-head"><h3>{g}</h3><span class="kit-sub">{sub}</span></div>{workflow_tiles(wf)}</div>' for i, (g, sub, wf) in enumerate(toolkit_cards))
     return f'''
-<section class="hero has-flow" data-bg-anim="telemetry"><div class="ascii-wave hero-ascii-wave" data-ascii-wave data-speed="0.8" aria-hidden="true"><canvas></canvas></div>{F.lifecycle("h")}<div class="wrap hero-grid">
+<section class="hero has-flow" data-bg-anim="telemetry">{F.lifecycle("h")}<div class="wrap hero-grid">
 <div>
 <div class="status rv"><i></i><span>Open to full-time, hybrid &amp; remote BA roles</span></div>
 <h1 class="{rv(1)}">Business Analyst in Bengaluru who turns requirements into <span class="grad shiny-text">testable specs.</span></h1>
@@ -719,7 +719,7 @@ def index():
 <div class="feature {rv(0)}">
 {paytrack_wireframe_svg()}
 <div><span class="cat feat-badge">Illustrative Case Study &bull; Fictional Sample</span><h3>PayTrack: payment reconciliation, from BRD to UAT</h3>
-<div class="feat-psr">
+<div class="feat-psr feat-psr-stacked">
   <div class="psr-cell"><span class="psr-lbl">Problem</span><p>Operations teams manually investigate mismatched payment records across 2 gateways, taking 48 hours to discover SLA breaches.</p></div>
   <div class="psr-cell"><span class="psr-lbl">Role</span><p>Lead BA: Authored BRD, FRD, NFRs, 10 BDD stories, STTM and REST API sequence flows; mapped 8 requirements to 15 test scenarios.</p></div>
   <div class="psr-cell"><span class="psr-lbl">Result</span><p>Specified automated 99.8% reconciliation matching target and 5-minute exception alerting NFR.</p></div>
@@ -1006,8 +1006,8 @@ def services():
             if link:
                 return f'<li><a class="deliv-link" href="{link}">{esc(x)} &rarr;</a></li>'
             return f'<li>{esc(x)}</li>'
+        toggle_btn = f'<button type="button" class="scard-deliv-toggle" aria-expanded="false" data-count="{len(tg)}">Show all {len(tg)} deliverables</button>' if len(tg) > 3 else ""
         cards += f'''<div class="card scard magic-card rv" style="--d:{(i % 3) * 0.07:.2f}s;--cat-c:{c}">
-<div class="scard-top-bar" aria-hidden="true"></div>
 <div class="scard-head">
 <span class="scard-cat-badge">{esc(cat_name)}</span>
 <h3>{esc(t)}</h3>
@@ -1017,6 +1017,7 @@ def services():
 <div class="scard-deliverables">
 <span class="scard-deliv-title">Typical deliverables:</span>
 <ul class="scard-deliv-list">''' + "".join(make_deliv_li(x) for x in tg) + f'''</ul>
+{toggle_btn}
 </div>
 <div class="actions"><a class="btn btn-ghost" href="contact.html?service={urllib.parse.quote_plus(t)}">Enquire about this &rarr;</a></div>
 </div>'''
@@ -1099,6 +1100,7 @@ def projects():
     return head("Projects", "Business analyst projects: practical analysis, visible work.", "Nine technical portfolio projects across SQL analytics, business intelligence, data pipelines, and the PayTrack case study demonstrating BRD, FRD, NFRs, STTM, and RTM traceability.", F.seq("pj")) + f'''
 <section class="sec sec--first has-flow" data-bg-anim="dotmatrix">{F.seq_projects("pj1")}<div class="wrap">
 <div class="sec-head {rv(0)}"><span class="eyebrow">01 &bull; Case Study</span><h2>Featured case study</h2></div>
+<div class="feat-stage-wrap">
 <div class="feature featured-paytrack rv" data-tilt>
 <div>
   <span class="cat feat-badge">Featured Case Study &bull; Fictional Sample</span>
@@ -1128,6 +1130,7 @@ def projects():
     <li><a href="samples/docs/02_FRD_PayTrack_Sample.pdf" target="_blank" rel="noopener noreferrer">Functional Requirements Document (FRD) <span class="sr-only">(opens in new tab)</span><span>PDF</span></a></li>
     <li><a href="samples/docs/04_RTM_Test_Cases_UAT_Plan_Sample.pdf" target="_blank" rel="noopener noreferrer">RTM, test cases and UAT plan <span class="sr-only">(opens in new tab)</span><span>PDF</span></a></li>
   </ul>
+</div>
 </div>
 </div>
 
