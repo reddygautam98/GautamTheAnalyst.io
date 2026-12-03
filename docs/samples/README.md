@@ -22,10 +22,11 @@ PayTrack is a fictional payment reconciliation and exception-management portal c
 - Editable Figma wireframes (overview dashboard + exception case detail): https://www.figma.com/design/qt1PFmcQNvtaJnLnrWxPKD
 - Editable FigJam process, API sequence and ERD diagrams: https://www.figma.com/board/N90uAbHaqe4OkCOUkNfNxX
 
-## Structured files
-- `specs/requirements_traceability.csv` — BR → FR → story → test traceability.
-- `specs/sample_test_cases.csv` — test scenarios, preconditions, steps, expected outcomes and execution status.
-- `specs/sample_user_stories.csv` — structured backlog starter.
+## Structured files & formatted specifications
+- `specs/requirements_traceability.csv` + `docs/06_Requirements_Traceability_Matrix_Sample.pdf` / `.docx` — BR -> FR -> story -> test traceability.
+- `specs/sample_test_cases.csv` + `docs/07_Sample_Test_Cases_Catalogue.pdf` / `.docx` — test scenarios, preconditions, steps, expected outcomes and execution status (`Not Run`).
+- `specs/sample_user_stories.csv` + `docs/08_Sample_User_Stories_Backlog.pdf` / `.docx` — structured JIRA/Confluence backlog starter with Gherkin BDD acceptance criteria.
+- `specs/sample_reconciliation_queries.sql` + `docs/09_SQL_Reconciliation_Validation_Spec.pdf` / `.docx` — analytical SQL queries for mismatches, orphan events, 4-hour SLA breaches, and Power BI daily KPIs.
 
 ## Using the web gallery
 Open `index.html` in a browser to view the artifact gallery. To publish it on GitHub Pages, copy the full package contents under a `samples/` directory in the portfolio repository. The gallery links are relative to that directory, with the return link targeting the website home page one level up.
