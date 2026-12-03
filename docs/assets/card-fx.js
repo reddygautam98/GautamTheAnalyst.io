@@ -66,6 +66,8 @@
     document.body.classList.remove('has-card-focused-mode');
   }
 
+  var noTiltSelector = '#heroSlider, .about-console, .featured-paytrack, .rbody, .role, .form-card, .resume-side-card, .contact-fallback-card, .faq details, .faq-item, .feature, .notfound-links-card';
+
   function initCards() {
     var cards = document.querySelectorAll(selector);
 
@@ -87,6 +89,7 @@
         raf = requestAnimationFrame(function() {
           raf = null;
           rect = card.getBoundingClientRect();
+          if (!rect || rect.width < 1 || rect.height < 1) return;
           var x = e.clientX - rect.left;
           var y = e.clientY - rect.top;
 
@@ -94,18 +97,18 @@
           card.style.setProperty('--mx', x + 'px');
           card.style.setProperty('--my', y + 'px');
 
-          // Stage elements (#heroSlider, .about-console, .featured-paytrack) own their 3D transform via CSS scroll leveling
-          if (card.matches && card.matches('#heroSlider, .about-console, .featured-paytrack')) {
+          // Large reading blocks, forms, and scroll-leveled stage panels remain distortion-free
+          if (card.matches && card.matches(noTiltSelector)) {
             return;
           }
 
-          // Subtle 3D tilt angles (max ~5-7 degrees for professional stability)
+          // Subtle 3D tilt angles (max ~5 degrees for compact cards)
           var px = (x / rect.width) - 0.5;
           var py = (y / rect.height) - 0.5;
-          var tiltX = Math.max(-8, Math.min(8, -py * 7)).toFixed(2);
-          var tiltY = Math.max(-8, Math.min(8, px * 7)).toFixed(2);
+          var tiltX = Math.max(-5, Math.min(5, -py * 5)).toFixed(2);
+          var tiltY = Math.max(-5, Math.min(5, px * 5)).toFixed(2);
 
-          card.style.transform = 'perspective(900px) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg) translateY(-4px)';
+          card.style.transform = 'perspective(900px) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg) translateY(-3px)';
         });
       }
 
@@ -124,22 +127,17 @@
       card.addEventListener('pointermove', onPointerMove, { passive: true });
       card.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
-      // Touch & Click Focus Interaction ("when I touch a card it blurs other sections")
+      // Highlight focused card cleanly without blurring/blocking neighboring sections
       card.addEventListener('click', function(e) {
         if (isPaused() || isReduced()) return;
-        // If clicking a direct interactive button, link, input, select, textarea, summary, label, etc., allow navigation/toggle without blocking
         if (e.target.closest(IGNORE_FOCUS_CLICK)) return;
-        // Strictly restrict to innermost matching card to prevent bubbling focus traps
         if (e.target.closest(selector) !== card) return;
 
         var isAlreadyFocused = card.classList.contains('is-focused-card');
         clearAllActiveCards();
 
-        if (!isAlreadyFocused) {
+        if (!isAlreadyFocused && !(card.matches && card.matches('.form-card, .rbody, .role, .resume-side-card'))) {
           card.classList.add('is-focused-card');
-          var sec = card.closest('.sec, section, .wrap, main');
-          if (sec) sec.classList.add('has-card-focused');
-          document.body.classList.add('has-card-focused-mode');
         }
       });
     });
