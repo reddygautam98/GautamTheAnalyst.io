@@ -1,0 +1,19 @@
+flowchart TB
+  portal["Operations Portal<br/>Overview / queue / case detail<br/>Role-aware UI"]
+  api["Application API<br/>AuthZ • validation<br/>Transaction / case actions"]
+  recon["Reconciliation Service<br/>Normalize and match<br/>Classify exceptions • Idempotency"]
+  db[("Operational Data Store<br/>Transactions • events • results<br/>Cases • audit events")]
+  gw["Payment Gateway<br/>External provider<br/>Integration contract TBD"]
+  adapter["Gateway Adapter<br/>Webhook or scheduled import<br/>Schema and event validation"]
+  audit["Audit & Monitoring<br/>Actions • job status • failures<br/>Alerting and operational logs"]
+  iam["Identity / Access Control<br/>Authentication and role policy<br/>Provider and groups TBD"]
+
+  portal <--> api
+  api --> recon
+  recon --> db
+  gw --> adapter
+  adapter --> recon
+  recon --> audit
+  api --> audit
+  iam --> api
+  db --> audit

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img" aria-labelledby="fj-title fj-desc">
+<title id="fj-title">PayTrack FigJam BA Collaborative Board Export</title>
+<desc id="fj-desc">Consolidated BA modeling canvas summary integrating the PayTrack Process Flow, API Sequence, and Core ERD Entities from the collaborative FigJam board.</desc>
+<defs>
+  <style>
+    .bg{fill:#f8fafc}
+    .grid{stroke:#e2e8f0;stroke-width:1}
+    .hdr{fill:#19243a}
+    .title{font:700 22px Inter,Arial,sans-serif;fill:#fff}
+    .sub{font:400 12px Inter,Arial,sans-serif;fill:#cbd5e1}
+    .tag{font:700 11px Inter,Arial,sans-serif;fill:#fde68a}
+    .zone{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.8}
+    .zTitle{font:700 15px Inter,Arial,sans-serif;fill:#19243a}
+    .zSub{font:400 11.5px Inter,Arial,sans-serif;fill:#64748b}
+    .box{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.4}
+    .boxOrg{fill:#fff7ed;stroke:#fdba74;stroke-width:1.4}
+    .boxGrn{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.4}
+    .bTxt{font:700 11.5px Inter,Arial,sans-serif;fill:#0f172a}
+    .bSub{font:400 10.5px Inter,Arial,sans-serif;fill:#475569}
+    .arr{stroke:#64748b;stroke-width:2;fill:none}
+  </style>
+  <marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b"/></marker>
+</defs>
+<rect width="1400" height="780" rx="22" class="bg"/>
+<rect x="0" y="0" width="1400" height="74" class="hdr"/>
+<text x="34" y="34" class="title">PayTrack / FigJam Collaborative BA Board Summary (Process, API &amp; ERD)</text>
+<text x="34" y="54" class="sub">Unified Workshop Modeling Canvas &#8226; High-resolution individual SVG/PNG/Mermaid artifacts linked above</text>
+<rect x="1156" y="21" width="210" height="30" rx="15" fill="#293856" stroke="#475569"/>
+<text x="1261" y="40" text-anchor="middle" class="tag">FIGJAM BOARD EXPORT</text>
+
+<!-- Zone 1: Process Flow Summary (Top) -->
+<rect x="30" y="96" width="1340" height="190" rx="14" class="zone"/>
+<rect x="30" y="96" width="1340" height="6" rx="2" fill="#e97833"/>
+<text x="52" y="128" class="zTitle">01 &#8212; End-to-End Business Process Flow (BPMN Logic)</text>
+<text x="52" y="148" class="zSub">Captures straight-through matching vs exception investigation, escalation, and immutable audit logging</text>
+
+<rect x="52" y="172" width="160" height="72" rx="10" class="box"/><text x="132" y="203" text-anchor="middle" class="bTxt">1. Capture Payment</text><text x="132" y="222" text-anchor="middle" class="bSub">Internal + Gateway Feed</text>
+<rect x="260" y="172" width="160" height="72" rx="10" class="box"/><text x="340" y="203" text-anchor="middle" class="bTxt">2. Validate Schema</text><text x="340" y="222" text-anchor="middle" class="bSub">HMAC + Required Keys</text>
+<rect x="468" y="172" width="170" height="72" rx="10" class="boxOrg"/><text x="553" y="203" text-anchor="middle" class="bTxt">3. Match Records</text><text x="553" y="222" text-anchor="middle" class="bSub">Amount + Currency + Ref</text>
+<rect x="686" y="172" width="180" height="72" rx="10" class="boxGrn"/><text x="776" y="203" text-anchor="middle" class="bTxt">4a. Mark Reconciled</text><text x="776" y="222" text-anchor="middle" class="bSub">99.8% Target Straight-Through</text>
+<rect x="914" y="172" width="190" height="72" rx="10" class="boxOrg"/><text x="1009" y="203" text-anchor="middle" class="bTxt">4b. Exception Case</text><text x="1009" y="222" text-anchor="middle" class="bSub">Assign / Comment / 4h SLA</text>
+<rect x="1152" y="172" width="192" height="72" rx="10" class="box"/><text x="1248" y="203" text-anchor="middle" class="bTxt">5. Immutable Audit Log</text><text x="1248" y="222" text-anchor="middle" class="bSub">Every State Transition</text>
+<path d="M212 208 H254 M420 208 H462 M638 208 H680 M866 208 H908 M1104 208 H1146" class="arr" marker-end="url(#ah)"/>
+
+<!-- Zone 2: API Sequence Summary (Bottom Left) -->
+<rect x="30" y="308" width="656" height="438" rx="14" class="zone"/>
+<rect x="30" y="308" width="656" height="6" rx="2" fill="#2563eb"/>
+<text x="52" y="340" class="zTitle">02 &#8212; REST API &amp; Webhook Message Sequence</text>
+<text x="52" y="360" class="zSub">Idempotent gateway webhooks + status query endpoints (Swagger / OpenAPI)</text>
+
+<rect x="62" y="392" width="120" height="36" rx="8" fill="#19243a"/><text x="122" y="414" text-anchor="middle" style="font:700 11px Inter,Arial,sans-serif;fill:#fff">Client App</text>
+<rect x="298" y="392" width="120" height="36" rx="8" fill="#19243a"/><text x="358" y="414" text-anchor="middle" style="font:700 11px Inter,Arial,sans-serif;fill:#fff">Payment API</text>
+<rect x="534" y="392" width="120" height="36" rx="8" fill="#19243a"/><text x="594" y="414" text-anchor="middle" style="font:700 11px Inter,Arial,sans-serif;fill:#fff">Gateway + DB</text>
+<line x1="122" y1="428" x2="122" y2="706" stroke="#cbd5e1" stroke-dasharray="5 5" stroke-width="2"/>
+<line x1="358" y1="428" x2="358" y2="706" stroke="#cbd5e1" stroke-dasharray="5 5" stroke-width="2"/>
+<line x1="594" y1="428" x2="594" y2="706" stroke="#cbd5e1" stroke-dasharray="5 5" stroke-width="2"/>
+
+<path d="M122 468 H352" stroke="#e97833" stroke-width="2.2" marker-end="url(#ah)"/><text x="238" y="458" text-anchor="middle" class="bSub">1. POST /payments (Idempotency-Key)</text>
+<path d="M358 518 H588" stroke="#e97833" stroke-width="2.2" marker-end="url(#ah)"/><text x="474" y="508" text-anchor="middle" class="bSub">2. Create Charge &amp; Persist TXN</text>
+<path d="M358 568 H128" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ah)"/><text x="238" y="558" text-anchor="middle" class="bSub">3. 202 Accepted (payment_id)</text>
+<path d="M594 622 H364" stroke="#e97833" stroke-width="2.2" marker-end="url(#ah)"/><text x="478" y="612" text-anchor="middle" class="bSub">4. POST Webhook (HMAC Verified)</text>
+<path d="M122 676 H352" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ah)"/><text x="238" y="666" text-anchor="middle" class="bSub">5. GET /payments/{id} -&gt; 200 OK</text>
+
+<!-- Zone 3: ERD Entity Relationships (Bottom Right) -->
+<rect x="714" y="308" width="656" height="438" rx="14" class="zone"/>
+<rect x="714" y="308" width="656" height="6" rx="2" fill="#059669"/>
+<text x="736" y="340" class="zTitle">03 &#8212; Core Logical Data Model (ERD) Entities</text>
+<text x="736" y="360" class="zSub">Normalized relational schema linking payments, gateway feeds, results, exceptions &amp; audits</text>
+
+<rect x="744" y="394" width="276" height="96" rx="10" class="box"/>
+<text x="762" y="420" class="bTxt">PAYMENT_TRANSACTION (1)</text>
+<text x="762" y="442" class="bSub">PK paymentId | UK merchantReference</text>
+<text x="762" y="462" class="bSub">amount, currency, status, createdAt</text>
+
+<rect x="1064" y="394" width="276" height="96" rx="10" class="boxGrn"/>
+<text x="1082" y="420" class="bTxt">GATEWAY_EVENT (1..*)</text>
+<text x="1082" y="442" class="bSub">PK eventId | FK paymentId</text>
+<text x="1082" y="462" class="bSub">gatewayReference, eventType, receivedAt</text>
+
+<rect x="744" y="520" width="276" height="96" rx="10" class="boxOrg"/>
+<text x="762" y="546" class="bTxt">RECONCILIATION_RESULT (1..*)</text>
+<text x="762" y="568" class="bSub">PK resultId | FK paymentId</text>
+<text x="762" y="588" class="bSub">matchStatus, mismatchCode, comparedAt</text>
+
+<rect x="1064" y="520" width="276" height="96" rx="10" class="boxOrg"/>
+<text x="1082" y="546" class="bTxt">EXCEPTION_CASE (0..*)</text>
+<text x="1082" y="568" class="bSub">PK caseId | FK paymentId</text>
+<text x="1082" y="588" class="bSub">caseStatus, assignedTo, updatedAt</text>
+
+<rect x="744" y="640" width="596" height="82" rx="10" class="box"/>
+<text x="762" y="666" class="bTxt">AUDIT_EVENT (1..* Append-Only Trail)</text>
+<text x="762" y="688" class="bSub">PK auditId | FK paymentId | FK caseId | actor, action, timestamp (100% traceability BR-04 / FR-012)</text>
+
+<path d="M1020 442 H1058 M882 490 V514 M1020 568 H1058 M882 616 V634 M1202 616 V634" class="arr" marker-end="url(#ah)"/>
+</svg>

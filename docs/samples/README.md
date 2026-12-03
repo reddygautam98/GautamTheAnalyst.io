@@ -11,16 +11,17 @@ PayTrack is a fictional payment reconciliation and exception-management portal c
 - `docs/03_User_Stories_Acceptance_Criteria_Sample.pdf` / `.docx` — prioritised user stories with Given/When/Then criteria and Definition of Ready/Done.
 - `docs/04_RTM_Test_Cases_UAT_Plan_Sample.pdf` / `.docx` — requirement traceability, test cases, UAT approach, entry/exit criteria and sign-off template.
 - `docs/05_Discovery_Workshop_MoM_Decision_Log_Sample.pdf` / `.docx` — discovery workshop minutes, decision log, action tracker and RAID log.
-- `docs/BA_Document_Pack_Payment_Reconciliation.pdf` — comprehensive 35-page Business Analysis Document Pack (PRE-2026) consolidating 17 end-to-end deliverables.
+- `docs/BA_Document_Pack_Payment_Reconciliation.pdf` / `.docx` — comprehensive consolidated Business Analysis Document Pack (PDF + editable Word).
 - `docs/PayTrack_Sample_BA_Documentation_Bundle.pdf` — combined PDF containing all five documents.
 
 ## Diagrams and design
-- `diagrams/Payment_Reconciliation_Process.svg` + `.mmd` — illustrative business process flow.
-- `diagrams/Payment_Conceptual_Architecture.svg` — conceptual component layout.
-- `diagrams/Payment_Data_Model_ERD.svg` + `.mmd` — logical data model.
-- `diagrams/Payment_API_Sequence.mmd` — editable Mermaid sequence source.
-- Editable Figma wireframes (overview dashboard + exception case detail): https://www.figma.com/design/qt1PFmcQNvtaJnLnrWxPKD
-- Editable FigJam process, API sequence and ERD diagrams: https://www.figma.com/board/N90uAbHaqe4OkCOUkNfNxX
+- `diagrams/Payment_Reconciliation_Process.svg` / `.png` / `.mmd` — illustrative business process flow.
+- `diagrams/Payment_Conceptual_Architecture.svg` / `.png` / `.mmd` — conceptual component layout.
+- `diagrams/Payment_Data_Model_ERD.svg` / `.png` / `.mmd` — logical data model.
+- `diagrams/Payment_API_Sequence.svg` / `.png` / `.mmd` — REST API and webhook sequence diagram.
+- `diagrams/Payment_PowerBI_Operations_Dashboard.svg` / `.png` + `docs/10_PowerBI_Operations_Dashboard_Spec.pdf` / `.docx` — PayTrack Power BI KPI & DAX specification.
+- `diagrams/Payment_UI_Wireframes.svg` / `.png` + `docs/11_PayTrack_UI_Wireframes_Spec.pdf` / `.docx` — offline wireframe preview & RBAC screen specification (plus Figma: https://www.figma.com/design/qt1PFmcQNvtaJnLnrWxPKD).
+- `diagrams/Payment_FigJam_Architecture_Board.svg` / `.png` — collaborative board visual summary (plus FigJam: https://www.figma.com/board/N90uAbHaqe4OkCOUkNfNxX).
 
 ## Structured files & formatted specifications
 - `specs/requirements_traceability.csv` + `docs/06_Requirements_Traceability_Matrix_Sample.pdf` / `.docx` — BR -> FR -> story -> test traceability.

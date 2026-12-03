@@ -615,6 +615,11 @@ def workflow_tiles(items):
         "SQL (Postgres)": "samples/index.html#sql",
         "Power BI &amp; DAX": "samples/index.html#power-bi",
         "Stakeholder Mgmt": "samples/index.html#discovery",
+        "AS-IS / TO-BE": "samples/index.html#process-flow",
+        "Business Rules": "samples/index.html#frd",
+        "Data Mapping": "samples/index.html#rest-api",
+        "Scope &amp; Impact": "samples/index.html#rtm",
+        "Figma &amp; Postman": "samples/index.html#figma",
     }
     for i, (name, icon, context) in enumerate(items):
         slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
@@ -979,15 +984,29 @@ DELIV_LINKS = {
     "Process maps (BPMN / UML)": "samples/index.html#process-flow",
     "Traceability (RTM)": "samples/index.html#rtm",
     "SQL data profiling": "samples/index.html#sql",
+    "Power BI requirements": "samples/index.html#power-bi",
+    "DAX measures": "samples/index.html#power-bi",
+    "Reporting user stories": "samples/index.html#user-stories-csv",
+    "KPI definition reports": "samples/index.html#power-bi",
+    "Data quality profiling": "samples/index.html#sql",
+    "Root cause analysis (fishbone / 5-Why)": "samples/index.html#discovery",
+    "Business rules & data dictionaries": "samples/index.html#frd",
+    "Confluence & Excel documentation": "samples/index.html#rtm",
+    "Findings and recommendations": "samples/index.html#discovery",
     "REST API requirements": "samples/index.html#rest-api",
     "Source-to-Target Mapping (STTM)": "samples/index.html#rest-api",
     "JSON payload schemas": "samples/index.html#rest-api",
+    "API contract review": "samples/index.html#rest-api",
     "UML system flows": "samples/index.html#process-flow",
     "UAT coordination": "samples/index.html#uat",
+    "Agile / Scrum delivery": "samples/index.html#user-stories",
     "Functional, regression and integration test cases": "samples/index.html#test-cases",
     "RTM": "samples/index.html#rtm",
+    "JIRA defect triage": "samples/index.html#test-cases",
     "Discovery workshop MoM": "samples/index.html#discovery",
     "Scope definition": "samples/index.html#brd",
+    "Backlog refinement": "samples/index.html#user-stories",
+    "Process gap audit": "samples/index.html#process-flow",
     "Custom deliverables": "samples/index.html#bundle"
 }
 
@@ -1464,6 +1483,7 @@ def samples():
         return 100
 
     sz_pack = doc_sz("BA_Document_Pack_Payment_Reconciliation.pdf")
+    sz_pack_docx = doc_sz("BA_Document_Pack_Payment_Reconciliation.docx")
     sz_bundle = doc_sz("PayTrack_Sample_BA_Documentation_Bundle.pdf")
     sz_brd_pdf = doc_sz("01_BRD_PayTrack_Sample.pdf")
     sz_frd_pdf = doc_sz("02_FRD_PayTrack_Sample.pdf")
@@ -1474,6 +1494,8 @@ def samples():
     sz_tc_cat = doc_sz("07_Sample_Test_Cases_Catalogue.pdf")
     sz_us_back = doc_sz("08_Sample_User_Stories_Backlog.pdf")
     sz_sql_spec = doc_sz("09_SQL_Reconciliation_Validation_Spec.pdf")
+    sz_pbi_spec = doc_sz("10_PowerBI_Operations_Dashboard_Spec.pdf")
+    sz_ux_spec = doc_sz("11_PayTrack_UI_Wireframes_Spec.pdf")
 
     timeline = '''<div class="phase-timeline-bar rv" role="group" aria-label="Filter deliverables by phase">
   <button type="button" class="pt-step is-active" data-phase="all" aria-pressed="true" title="Show all deliverables"><span class="pt-num">&#10038;</span><span class="pt-name">All Deliverables</span></button>
@@ -1512,7 +1534,7 @@ def samples():
   <button type="button" class="fan-doc" data-preview="stories" title="Preview User Stories &amp; Acceptance Criteria"><span class="fan-doc-badge pdf">PDF</span><b>03 Stories</b><span>BDD Criteria</span></button>
   <button type="button" class="fan-doc" data-preview="rtm" title="Preview Requirements Traceability Matrix &amp; Test Cases"><span class="fan-doc-badge pdf">PDF</span><b>04 RTM</b><span>UAT &amp; Tests</span></button>
   <button type="button" class="fan-doc" data-preview="mom" title="Preview Discovery Workshop MoM &amp; Decision Log"><span class="fan-doc-badge pdf">PDF</span><b>05 MoM</b><span>RAID Log</span></button>
-</div>""", [flink("docs/BA_Document_Pack_Payment_Reconciliation.pdf", f"Download BA Document Pack ({sz_pack} KB)", "pdf", doc_title="Complete BA Document Pack PDF"), f'<button class="file-link-btn link-btn-preview" type="button" data-preview="bundle">{ICO_EYE}<span>Preview Document Excerpts</span></button>'], "bundle", ICO_DOC_BUNDLE, featured=True, status="Consolidated", phase="all"),
+</div>""", [flink("docs/BA_Document_Pack_Payment_Reconciliation.pdf", f"Download BA Document Pack ({sz_pack} KB)", "pdf", doc_title="Complete BA Document Pack PDF"), flink("docs/BA_Document_Pack_Payment_Reconciliation.docx", f"Download Word Pack ({sz_pack_docx} KB)", "word", target_blank=False, doc_title="Complete BA Document Pack Word"), f'<button class="file-link-btn link-btn-preview" type="button" data-preview="bundle">{ICO_EYE}<span>Preview Document Excerpts</span></button>'], "bundle", ICO_DOC_BUNDLE, featured=True, status="Consolidated", phase="all"),
      sitem("Discovery Workshop MoM &amp; Decision Log", f"Phase 1 &bull; 6 pages ({sz_mom_pdf} KB) &bull; Workshop summary, discussion themes, open decisions, action tracker and RAID log.", [flink("docs/05_Discovery_Workshop_MoM_Decision_Log_Sample.pdf", "PDF", "pdf", doc_title="Discovery Workshop MoM PDF"), flink("docs/05_Discovery_Workshop_MoM_Decision_Log_Sample.docx", "Word", "word", target_blank=False, doc_title="Discovery Workshop MoM Word")], "discovery", ICO_DOC_DISCOVERY, status="Signed Off", phase="1"),
      sitem("Business Requirements Document (BRD)", f"Phase 2 &bull; 12 pages ({sz_brd_pdf} KB) &bull; Business need, objectives, scope, stakeholders, assumptions, requirements and sign-off template.", [flink("docs/01_BRD_PayTrack_Sample.pdf", "PDF", "pdf", doc_title="Business Requirements Document PDF"), flink("docs/01_BRD_PayTrack_Sample.docx", "Word", "word", target_blank=False, doc_title="Business Requirements Document Word")], "brd", ICO_DOC_BRD, status="Approved", phase="2"),
      sitem("Functional Requirements Document (FRD)", f"Phase 2 &bull; 16 pages ({sz_frd_pdf} KB) &bull; Functional behaviour, business rules, data entities, screen requirements, NFRs, error states and decisions to confirm.", [flink("docs/02_FRD_PayTrack_Sample.pdf", "PDF", "pdf", doc_title="Functional Requirements Document PDF"), flink("docs/02_FRD_PayTrack_Sample.docx", "Word", "word", target_blank=False, doc_title="Functional Requirements Document Word")], "frd", ICO_DOC_FRD, status="In Review", phase="2"),
@@ -1521,12 +1543,12 @@ def samples():
 
     dg = "".join([
      sitem("Payment reconciliation process flow", "Phase 2 &bull; Matched path, validation failure, exception creation, review, resolution or escalation, and audit trail.", [flink("diagrams/Payment_Reconciliation_Process.svg", "SVG", "img", doc_title="Process Flow SVG"), flink("diagrams/Payment_Reconciliation_Process.png", "PNG", "img", doc_title="Process Flow PNG"), flink("diagrams/Payment_Reconciliation_Process.mmd", "Mermaid", "mmd", target_blank=False, doc_title="Process Flow Mermaid")], "process-flow", ICO_DIAG_PROCESS, status="Validated", phase="2"),
-     sitem("Conceptual solution architecture", "Phase 2 &bull; Portal, API, reconciliation service, data store, gateway adapter, audit and access control.", [flink("diagrams/Payment_Conceptual_Architecture.svg", "SVG", "img", doc_title="Architecture SVG"), flink("diagrams/Payment_Conceptual_Architecture.png", "PNG", "img", doc_title="Architecture PNG")], "architecture", ICO_DIAG_ARCH, status="Draft", phase="2"),
+     sitem("Conceptual solution architecture", "Phase 2 &bull; Portal, API, reconciliation service, data store, gateway adapter, audit and access control.", [flink("diagrams/Payment_Conceptual_Architecture.svg", "SVG", "img", doc_title="Architecture SVG"), flink("diagrams/Payment_Conceptual_Architecture.png", "PNG", "img", doc_title="Architecture PNG"), flink("diagrams/Payment_Conceptual_Architecture.mmd", "Mermaid", "mmd", target_blank=False, doc_title="Architecture Mermaid")], "architecture", ICO_DIAG_ARCH, status="Draft", phase="2"),
      sitem("Logical data model (ERD)", "Phase 2 &bull; Entities and relationships for transactions, gateway events, reconciliation results, exceptions and audit events.", [flink("diagrams/Payment_Data_Model_ERD.svg", "SVG", "img", doc_title="ERD SVG"), flink("diagrams/Payment_Data_Model_ERD.png", "PNG", "img", doc_title="ERD PNG"), flink("diagrams/Payment_Data_Model_ERD.mmd", "Mermaid", "mmd", target_blank=False, doc_title="ERD Mermaid")], "erd", ICO_DIAG_ERD, status="Approved", phase="2"),
-     sitem("API sequence diagram", "Phase 2 &bull; Message flow for payment submission, gateway event, reconciliation and status query.", [flink("diagrams/Payment_API_Sequence.svg", "SVG", "img", doc_title="Sequence Diagram SVG"), flink("diagrams/Payment_API_Sequence.mmd", "Mermaid", "mmd", target_blank=False, doc_title="Sequence Diagram Mermaid")], "rest-api", ICO_DIAG_API, status="Validated", phase="2"),
-     sitem("Power BI operations dashboard (Related project)", "Phase 3 &bull; Operational KPI tracking, reconciliation exception metrics, DAX measures and executive dashboard views. Links to related HR analytics repository.", [flink("../projects.html#bi", "Power BI Projects &#8599;", "bi", target_blank=False, doc_title="Power BI Portfolio"), flink("https://github.com/reddygautam98/Hr-data-analysis", "GitHub Repo (HR Analytics) &#8599;", "gh", doc_title="GitHub HR Repository")], "power-bi", ICO_DIAG_BI, status="Sample", phase="3"),
-     sitem("Figma UI wireframes", "Phase 1 &bull; Editable overview dashboard and exception case-detail screens. Values are illustrative.", [flink("https://www.figma.com/design/qt1PFmcQNvtaJnLnrWxPKD", "Figma &#8599;", "figma", doc_title="Figma Wireframes")], "figma", ICO_DIAG_FIGMA, status="Draft", phase="1"),
-     sitem("FigJam BA diagrams", "Phase 1 &bull; Editable process, API sequence and ERD diagrams on one collaborative board.", [flink("https://www.figma.com/board/N90uAbHaqe4OkCOUkNfNxX", "FigJam &#8599;", "figjam", doc_title="FigJam Board")], "figjam", ICO_DIAG_FIGJAM, status="Draft", phase="1")])
+     sitem("API sequence diagram", "Phase 2 &bull; Message flow for payment submission, gateway event, reconciliation and status query.", [flink("diagrams/Payment_API_Sequence.svg", "SVG", "img", doc_title="Sequence Diagram SVG"), flink("diagrams/Payment_API_Sequence.png", "PNG", "img", doc_title="Sequence Diagram PNG"), flink("diagrams/Payment_API_Sequence.mmd", "Mermaid", "mmd", target_blank=False, doc_title="Sequence Diagram Mermaid")], "rest-api", ICO_DIAG_API, status="Validated", phase="2"),
+     sitem("Power BI operations dashboard (Related project)", f"Phase 3 &bull; {sz_pbi_spec} KB KPI spec &amp; wireframe &bull; Operational KPI tracking, reconciliation exception metrics, DAX measures and executive dashboard views.", [flink("docs/10_PowerBI_Operations_Dashboard_Spec.pdf", "PDF", "pdf", doc_title="Power BI Dashboard Spec PDF"), flink("docs/10_PowerBI_Operations_Dashboard_Spec.docx", "Word", "word", target_blank=False, doc_title="Power BI Dashboard Spec Word"), flink("diagrams/Payment_PowerBI_Operations_Dashboard.svg", "SVG", "img", doc_title="Power BI Dashboard SVG"), flink("diagrams/Payment_PowerBI_Operations_Dashboard.png", "PNG", "img", doc_title="Power BI Dashboard PNG"), flink("../projects.html#bi", "Power BI Projects &#8599;", "bi", target_blank=False, doc_title="Power BI Portfolio"), flink("https://github.com/reddygautam98/Hr-data-analysis", "GitHub Repo (HR Analytics) &#8599;", "gh", doc_title="GitHub HR Repository")], "power-bi", ICO_DIAG_BI, status="Sample", phase="3"),
+     sitem("Figma UI wireframes", f"Phase 1 &bull; {sz_ux_spec} KB screen spec &amp; offline wireframe board &bull; Editable overview dashboard and exception case-detail screens.", [flink("docs/11_PayTrack_UI_Wireframes_Spec.pdf", "PDF", "pdf", doc_title="UI Wireframes Spec PDF"), flink("docs/11_PayTrack_UI_Wireframes_Spec.docx", "Word", "word", target_blank=False, doc_title="UI Wireframes Spec Word"), flink("diagrams/Payment_UI_Wireframes.svg", "SVG", "img", doc_title="UI Wireframes SVG"), flink("diagrams/Payment_UI_Wireframes.png", "PNG", "img", doc_title="UI Wireframes PNG"), flink("https://www.figma.com/design/qt1PFmcQNvtaJnLnrWxPKD", "Figma &#8599;", "figma", doc_title="Figma Wireframes")], "figma", ICO_DIAG_FIGMA, status="Draft", phase="1"),
+     sitem("FigJam BA diagrams", "Phase 1 &bull; Editable process, API sequence and ERD diagrams on one collaborative board with local visual board export.", [flink("diagrams/Payment_FigJam_Architecture_Board.svg", "SVG", "img", doc_title="FigJam Board SVG"), flink("diagrams/Payment_FigJam_Architecture_Board.png", "PNG", "img", doc_title="FigJam Board PNG"), flink("https://www.figma.com/board/N90uAbHaqe4OkCOUkNfNxX", "FigJam &#8599;", "figjam", doc_title="FigJam Board")], "figjam", ICO_DIAG_FIGJAM, status="Draft", phase="1")])
 
     sp = "".join([
      sitem("Requirements traceability matrix", f"Phase 4 &bull; 2 pages ({sz_rtm_matrix} KB) &bull; Maps business requirements to functional requirements, stories and test cases.", [flink("docs/06_Requirements_Traceability_Matrix_Sample.pdf", "PDF", "pdf", doc_title="Requirements Traceability Matrix PDF"), flink("docs/06_Requirements_Traceability_Matrix_Sample.docx", "Word", "word", target_blank=False, doc_title="Requirements Traceability Matrix Word"), flink("specs/requirements_traceability.csv", "CSV", "csv", download=True, target_blank=False, doc_title="Traceability CSV")], "rtm", ICO_DATA_RTM, status="Approved", phase="4"),
