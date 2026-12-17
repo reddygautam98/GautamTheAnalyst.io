@@ -289,6 +289,7 @@ def tags(l): return '<ul class="tags">' + "".join(f"<li>{t}</li>" for t in l) + 
 # ---------------------------------------------------------------- projects
 GHIMG = "https://opengraph.githubassets.com/1/reddygautam98/"
 PROJECTS = [
+ ("analytics", "End-to-End BA Case Study", "Data-Driven Payment Gateway Requirements", "5-week payment gateway analysis (99,441 orders, R$ 14.94M GMV): locked hypotheses, DuckDB/Snowflake SQL, OpenAPI 3.0, PostgreSQL DDL, ROI &amp; 24 UAT scenarios.", ["BA Specs", "SQL", "OpenAPI"], GH + "Data-Driven-Payment-Gateway-Requirements"),
  ("analytics", "Personal Analytics Project", "Sales Data Analysis", "SQL analysis of product performance, sales by region, and high-value first-quarter transactions.", ["SQL"], GH + "Sales-data-analysis"),
  ("analytics", "Personal Analytics Project", "Loan Data Analytics", "SQL financial analysis covering loan interest rates, loan grades, default patterns and state-level risk trends.", ["SQL", "Finance"], GH + "Loan-data-analytics"),
  ("analytics", "Personal Analytics Project", "Sales Forecasting Report", "Excel reporting on monthly profit trends, sales performance and shipment metrics across business units.", ["Reporting"], GH + "Sales-Forecasting-Report"),
@@ -301,6 +302,7 @@ PROJECTS = [
 ]
 
 PROJECT_META = {
+    "Data-Driven-Payment-Gateway-Requirements": ("Analyzed 99.4K orders, locked 5 hypotheses, authored dual-gateway BRD/FRD, OpenAPI &amp; DDL", "Python, DuckDB, Snowflake SQL, OpenAPI 3.0, Excel, SVG", "9.6/10 Gate 5 readiness; modeled R$ 53.3K Net Y1 ROI (5.29 mo payback)"),
     "Sales-data-analysis": ("Regional sales and product data analysis", "PostgreSQL, Aggregate Queries", "Summary tables of top revenue drivers and regional patterns"),
     "Loan-data-analytics": ("Loan risk and repayment profiling", "SQL, Risk Analysis", "Identified risk patterns across loan grades and terms"),
     "Sales-Forecasting-Report": ("Monthly profit and sales trend analysis", "Excel, Business Reporting", "Structured quarterly metrics for operational planning"),
@@ -316,6 +318,7 @@ _n = itertools.count()
 def repo_of(u): return u[len(GH):].split("/")[0]
 
 LOCAL_PROJECT_IMAGES = {
+    "Data-Driven-Payment-Gateway-Requirements": "assets/projects/Data-Driven-Payment-Gateway-Requirements.png",
     "Sales-data-analysis": "assets/projects/Sales-data-analysis.jpg",
     "Loan-data-analytics": "assets/projects/Loan-data-analytics.jpg",
     "Sales-Forecasting-Report": "assets/projects/Sales-Forecasting-Report.jpg",
@@ -737,7 +740,7 @@ def index():
 {pcard(PROJECTS[1], 1, 0.07)}
 {pcard(PROJECTS[2], 2, 0.14)}
 </div>
-<div class="actions rv" style="margin-top:32px"><a class="btn btn-ghost" href="projects.html">View all 9 projects &rarr;</a></div>
+<div class="actions rv" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href="samples/index.html#ddpg">Explore Data-Driven Payment Case Study &rarr;</a><a class="btn btn-ghost" href="projects.html">View all 10 projects &rarr;</a></div>
 </div></section>
 
 <section class="sec band has-flow" id="toolkit">{F.pipeline("tk")}<div class="wrap">
@@ -1116,7 +1119,7 @@ def projects():
         ]
     )
     cards = "".join(pcard(c, i % 3, 0.0) for i, c in enumerate(PROJECTS))
-    return head("Projects", "Business analyst projects: practical analysis, visible work.", "Nine technical portfolio projects across SQL analytics, business intelligence, data pipelines, and the PayTrack case study demonstrating BRD, FRD, NFRs, STTM, and RTM traceability.", F.seq("pj")) + f'''
+    return head("Projects", "Business analyst projects: practical analysis, visible work.", "Ten technical portfolio projects across data-driven BA case studies, SQL analytics, business intelligence, data pipelines, and the PayTrack case study demonstrating BRD, FRD, NFRs, STTM, and RTM traceability.", F.seq("pj")) + f'''
 <section class="sec sec--first has-flow" data-bg-anim="dotmatrix">{F.seq_projects("pj1")}<div class="wrap">
 <div class="sec-head {rv(0)}"><span class="eyebrow">01 &bull; Case Study</span><h2>Featured case study</h2></div>
 <div class="feat-stage-wrap">
@@ -1153,14 +1156,14 @@ def projects():
 </div>
 </div>
 
-<div class="sec-head rv" style="--d:0.07s;margin-top:56px"><span class="eyebrow">02 &bull; Repositories</span><h2>Project portfolio</h2><p>Nine personal technical repositories across SQL analytics, dashboards, and data workflows.</p></div>
+<div class="sec-head rv" style="--d:0.07s;margin-top:56px"><span class="eyebrow">02 &bull; Repositories</span><h2>Project portfolio</h2><p>Ten personal technical repositories across data-driven BA specifications, SQL analytics, dashboards, and data workflows.</p></div>
 <div class="filter-wrapper rv">
   <div class="filters" role="group" aria-label="Filter projects">
     <span class="filter-pill" id="filterPill" aria-hidden="true"></span>
     {chips}
   </div>
 </div>
-<p class="muted small" id="count" aria-live="polite">Showing 9 of 9 projects</p>
+<p class="muted small" id="count" aria-live="polite">Showing 10 of 10 projects</p>
 <div class="grid g3" id="pgrid">{cards}</div>
 <div class="disclaimer rv" style="margin-top:32px"><b>Portfolio transparency.</b> These are personal portfolio repositories and prototypes, not paid client engagements. Each repository&rsquo;s README contains the exact specifications and source files.</div>
 </div></section>
@@ -1433,6 +1436,12 @@ def flink(href, text, ico_type="", download=False, target_blank=True, doc_title=
     elif ico_type == "bi":
         cls_extra = " link-btn-bi"
         ico_svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#d97706"/><rect x="5" y="13" width="3.5" height="7" rx="1" fill="#fde047"/><rect x="10.2" y="9" width="3.5" height="11" rx="1" fill="#fbbf24"/><rect x="15.5" y="4" width="3.5" height="16" rx="1" fill="#ffffff"/></svg>'
+    elif ico_type == "xlsx":
+        cls_extra = " link-btn-csv"
+        ico_svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#107c41"/><rect x="4" y="4" width="16" height="16" rx="2" fill="#0e6b37"/><path d="M4 10h16M4 15h16M10 4v16" stroke="#34d399" stroke-width="1.2"/><path d="m12.5 11.5 3.5 5m0-5-3.5 5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/></svg>'
+    elif ico_type == "api":
+        cls_extra = " link-btn-mmd"
+        ico_svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0284c7"/><path d="M9 7c-1.5 0-2 1-2 2v1.5c0 1-1 1.5-1.5 1.5.5 0 1.5.5 1.5 1.5V15c0 1 .5 2 2 2M15 7c1.5 0 2 1 2 2v1.5c0 1 1 1.5 1.5 1.5-.5 0-1.5.5-1.5 1.5V15c0 1-.5 2-2 2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>'
     return f'<a href="{href}"{tgt}{dl}{hint_title} class="file-link-btn{cls_extra}">{ico_svg}<span>{text}</span>{sr_title}{sr_newtab}</a>'
 
 # ---------------------------------------------------------------- samples
@@ -1473,14 +1482,18 @@ def sitem(t, d, links, item_id="", ico="", featured=False, status="", phase="all
 
 def samples():
     docs_base = "samples/docs"
-    def doc_sz(fn):
-        p = os.path.join("samples", "docs", fn)
+    def doc_sz(fn, folder="docs"):
+        p = os.path.join("samples", folder, fn)
         if os.path.exists(p):
             return round(os.path.getsize(p) / 1024)
-        p2 = os.path.join("docs", "samples", "docs", fn)
+        p2 = os.path.join("docs", "samples", folder, fn)
         if os.path.exists(p2):
             return round(os.path.getsize(p2) / 1024)
         return 100
+
+    ddpg_repo = GH + "Data-Driven-Payment-Gateway-Requirements"
+    sz_ddpg_pdf = doc_sz("W5-3_Executive_Summary.pdf", "ddpg")
+    sz_ddpg_xlsx = doc_sz("Week3_Payment_Gateway_Dashboard_and_ROI.xlsx", "ddpg")
 
     sz_pack = doc_sz("BA_Document_Pack_Payment_Reconciliation.pdf")
     sz_pack_docx = doc_sz("BA_Document_Pack_Payment_Reconciliation.docx")
@@ -1556,14 +1569,33 @@ def samples():
      sitem("Sample user stories", f"Phase 3 &bull; 3 pages ({sz_us_back} KB) &bull; JIRA and Confluence backlog starter with Agile / Scrum priority, acceptance criteria and traceability.", [flink("docs/08_Sample_User_Stories_Backlog.pdf", "PDF", "pdf", doc_title="Sample User Stories Backlog PDF"), flink("docs/08_Sample_User_Stories_Backlog.docx", "Word", "word", target_blank=False, doc_title="Sample User Stories Backlog Word"), flink("specs/sample_user_stories.csv", "CSV", "csv", download=True, target_blank=False, doc_title="User Stories CSV")], "user-stories-csv", ICO_DATA_STORIES, status="Sprint Ready", phase="3"),
      sitem("SQL reconciliation and data validation queries", f"Phase 3 &bull; 4 pages ({sz_sql_spec} KB) &bull; Analytical SQL queries to detect amount mismatches, orphan gateway events and 4-hour SLA breach exceptions.", [flink("docs/09_SQL_Reconciliation_Validation_Spec.pdf", "PDF", "pdf", doc_title="SQL Reconciliation Validation Spec PDF"), flink("docs/09_SQL_Reconciliation_Validation_Spec.docx", "Word", "word", target_blank=False, doc_title="SQL Reconciliation Validation Spec Word"), flink("specs/sample_reconciliation_queries.sql", "SQL", "sql", download=True, target_blank=False, doc_title="Reconciliation Queries SQL"), flink("../projects.html#analytics", "SQL Projects &#8599;", "sql", target_blank=False, doc_title="SQL Projects Portfolio")], "sql", ICO_DATA_SQL, status="Validated", phase="3")])
 
+    ddpg_items = "".join([
+     sitem("Data-Driven Payment Gateway Requirements &amp; Integration (GitHub Case Study)", f"""Executed 5-Week Case Study &bull; <b>9.6 / 10 Senior BA Audit Rating</b> &bull; Analyzed <b>99,441 orders</b> (605 days; R$ 14.94M GMV) pairing real Kaggle Olist customer keys with simulated companion order &amp; settlement layers (<b>Gate 2 PASSED 8/8</b>, DuckDB 100% Pandas parity, 6/6 pytest passed). Quantified Boleto 14.11% SLA breach (85.57x vs. card), top-decile P90 lag (&gt;= R$ 302.80, 1.40x), and split-payment +4.07 pp breach &mdash; delivering BR-01..BR-06, FR-01..FR-10, OpenAPI 3.0.3 YAML, PostgreSQL 15+ DDL, 24 UAT cases, and modeled Net Year-1 ROI <b>R$ 53,271</b> (5.29-mo payback).
+<div class="ddpg-metrics-row" role="group" aria-label="Executed case study key metrics">
+  <div class="ddpg-kpi"><b>99,441</b><span>Orders &bull; R$ 14.94M GMV</span></div>
+  <div class="ddpg-kpi"><b>9.6 / 10</b><span>Gate 5 Build-Ready Audit</span></div>
+  <div class="ddpg-kpi"><b>14.11%</b><span>Boleto SLA Breach (H1)</span></div>
+  <div class="ddpg-kpi"><b>R$ 53.3K</b><span>Modeled Net Y1 ROI (5.29m)</span></div>
+  <div class="ddpg-kpi"><b>24 UAT</b><span>OpenAPI 3.0 + PG DDL</span></div>
+</div>""", [flink("ddpg/W5-3_Executive_Summary.pdf", f"Executive Summary PDF ({sz_ddpg_pdf} KB)", "pdf", doc_title="Data-Driven Payment Gateway Executive Summary PDF"), flink("ddpg/Week3_Payment_Gateway_Dashboard_and_ROI.xlsx", f"ROI Dashboard (.xlsx, {sz_ddpg_xlsx} KB)", "xlsx", download=True, target_blank=False, doc_title="Week 3 Excel ROI Workbook"), flink("ddpg/W4-2_openapi.yaml", "OpenAPI 3.0 YAML", "api", doc_title="OpenAPI 3.0 Specification"), flink("ddpg/W4-2_Database_Schema.sql", "PostgreSQL DDL", "sql", doc_title="PostgreSQL Schema DDL"), flink(ddpg_repo, "GitHub Repository &#8599;", "gh", doc_title="Data-Driven Payment Gateway Requirements Repository")], "ddpg", ICO_DOC_BUNDLE, featured=True, status="Validated", phase="all"),
+     sitem("Scope, Hypotheses &amp; AS-IS Payment Flow (Week 1)", "Phase 1 &bull; Defines KPI-1..KPI-6, locked H1&ndash;H5 rules, pain points P1&ndash;P7 across 4 raw tables, Gate 1 closure, and AS-IS 5-swimlane BPMN flow.", [flink("ddpg/W1-4_AS-IS_Payment_Flow.svg", "AS-IS BPMN SVG", "img", doc_title="AS-IS Payment Flow Diagram"), flink(f"{ddpg_repo}/tree/main/01_Scope_and_Hypotheses", "Week 1 Docs (GitHub) &#8599;", "gh", doc_title="Week 1 Scope and Hypotheses Folder")], "ddpg-w1", ICO_DOC_DISCOVERY, status="Signed Off", phase="1"),
+     sitem("Dual-Gateway BRD/FRD, OpenAPI 3.0 &amp; PostgreSQL Architecture (Week 4)", "Phase 2 &bull; BR-01..BR-06, FR-01..FR-10, HMAC-SHA256 webhook spec, idempotent retries, atomic split compensation, TO-BE BPMN &amp; canonical State Machine.", [flink("ddpg/W4-3_TO-BE_Payment_Flow_Figma.svg", "TO-BE BPMN SVG", "img", doc_title="TO-BE Dual Gateway Flow SVG"), flink("ddpg/W4-5_Payment_State_Machine.svg", "State Machine SVG", "img", doc_title="Order & Payment State Machine SVG"), flink("ddpg/W4-1_BRD_FRD_and_Hero_Traceability.md", "BRD / FRD (.md)", "word", doc_title="Week 4 BRD FRD Traceability"), flink(f"{ddpg_repo}/blob/main/04_BA_Deliverables/W4-2_API_Spec_and_Field_Mapping.md", "API Mapping &#8599;", "gh", doc_title="Week 4 API Field Mapping on GitHub")], "ddpg-w4-arch", ICO_DOC_BRD, status="Approved", phase="2"),
+     sitem("DuckDB / Snowflake SQL Validation &amp; Excel ROI Model (Weeks 2&ndash;3)", "Phase 3 &bull; Python + DuckDB &amp; Snowflake parity queries (100% match across 99,441 orders &amp; 100,853 simulated txns; 6/6 pytest passed) and 5-tab ROI workbook.", [flink("ddpg/Week3_Payment_Gateway_Dashboard_and_ROI.xlsx", "Excel ROI (.xlsx)", "xlsx", download=True, target_blank=False, doc_title="Week 3 Excel Dashboard and ROI"), flink(f"{ddpg_repo}/tree/main/02_Data_and_SLA_Analysis", "SQL &amp; Python Tests &#8599;", "gh", doc_title="Week 2 DuckDB & Snowflake SQL Suite")], "ddpg-w23", ICO_DATA_SQL, status="Validated", phase="3"),
+     sitem("Postman API Suite, 24-Case UAT Plan &amp; Gate 5 Audit (Weeks 4&ndash;5)", "Phase 4 &bull; 7 automated Postman contract/negative tests (400/409/402/401), 24-scenario trace-linked UAT matrix, Decision Log D-01..D-09, and 9.6/10 readiness audit.", [flink("ddpg/W4-4_UAT_Plan_24_Test_Cases.csv", "24-Case UAT CSV", "csv", download=True, target_blank=False, doc_title="24-Case UAT Plan CSV"), flink("ddpg/W4-2_Payment_Gateway_Postman_Collection.json", "Postman JSON", "api", download=True, target_blank=False, doc_title="Postman Test Collection"), flink("ddpg/W5-5_Senior_BA_Audit_and_Build_Readiness.md", "Audit 9.6/10 (.md)", "word", doc_title="Senior BA Build Readiness Audit"), flink(f"{ddpg_repo}/blob/main/05_Executive_and_Governance/W5-1_Decision_Log.md", "Decision Log &#8599;", "gh", doc_title="Week 5 Decision Log on GitHub")], "ddpg-w4-uat", ICO_DATA_TESTS, status="Sprint Ready", phase="4")])
+
     return head("BA samples", "Business analyst sample documents: requirements, models and test evidence.", "One connected, fictional case study that shows how a business problem becomes functional requirements, NFRs, Source-to-Target Mappings (STTM), prioritised Agile stories, test coverage (RTM), and process models.", F.seq("sm"), "../") + f'''
 <section class="sec sec--first has-flow" data-bg-anim="rtm">{F.seq_samples("sm1")}<div class="wrap">
-<div class="disclaimer rv" style="margin:0 0 28px"><b>Sample only, fictional case study.</b> PayTrack is an invented payment reconciliation and exception-management portal. Names, IDs, amounts, targets and scenarios are illustrative. Test cases have not been executed and no client outcome is claimed.</div>
+<div class="disclaimer rv" style="margin:0 0 28px"><b>Sample work &amp; transparency.</b> This page includes both the fictional <b>PayTrack</b> BA deliverable suite and the executed <b>Data-Driven Payment Gateway Requirements</b> case study (real Kaggle Olist customer keys paired with simulated order &amp; settlement layers; ROI figures are modeled estimates).</div>
 {timeline}
 <div class="samples-ctrl-row rv">{legend}{view_toggle}</div>
 
+<div class="file-sec" id="sec-ddpg">
+  <h2 class="rv sec-title-with-ico sec-title-docs" style="margin-bottom:20px"><span class="sec-hdr-ico sec-hdr-docs">{ICO_SEC_DOCS}</span><span class="sec-title-text">Executed Case Study: Data-Driven Payment Gateway Requirements</span></h2>
+  <ul class="file-list">{ddpg_items}</ul>
+</div>
+
 <div class="file-sec" id="sec-docs">
-  <h2 class="rv sec-title-with-ico sec-title-docs" style="margin-bottom:20px"><span class="sec-hdr-ico sec-hdr-docs">{ICO_SEC_DOCS}</span><span class="sec-title-text">Documents</span></h2>
+  <h2 class="rv sec-title-with-ico sec-title-docs" style="margin:56px 0 20px"><span class="sec-hdr-ico sec-hdr-docs">{ICO_SEC_DOCS}</span><span class="sec-title-text">Documents (PayTrack Sample Suite)</span></h2>
   <ul class="file-list">{docs}</ul>
 </div>
 

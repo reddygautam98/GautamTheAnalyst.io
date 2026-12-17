@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Dual Payment Gateway Integration (Week 4 - Core #2)",
+    "description": "Importable Postman v2.1 test suite covering happy paths (POST /payments, GET /payments/{id}, POST /webhooks/gateway, POST /refunds) plus negative validation tests (400 SPLIT_SUM_MISMATCH, 401 INVALID_SIGNATURE, 409 IDEMPOTENCY_CONFLICT).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://api.payments-demo.internal/v1" },
+    { "key": "token", "value": "REPLACE_WITH_BEARER_TOKEN" },
+    { "key": "paymentId", "value": "pay_01J9X7K2" },
+    { "key": "idempotencyKey", "value": "{{$guid}}" }
+  ],
+  "item": [
+    {
+      "name": "1. POST /payments (Split Payment: Boleto + Voucher, H3/H4)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201 or 200 replay', () => pm.expect([200, 201]).to.include(pm.response.code));",
+              "const res = pm.response.json();",
+              "pm.test('Routed to primary Gateway A for >= R$ 302.80', () => pm.expect(res.gateway_used).to.eql('gateway_a_t1'));",
+              "pm.test('Split async order holds in partial_pending with 72h SLA', () => { pm.expect(res.status).to.eql('partial_pending'); pm.expect(res.sla_target_hours).to.eql(72); });",
+              "if (res.payment_id) { pm.collectionVariables.set('paymentId', res.payment_id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": \"ord_br_94821\",\n  \"currency\": \"BRL\",\n  \"order_total\": 420.5,\n  \"customer_unique_id\": \"cust_u_8921a\",\n  \"routing_hint\": \"PRIMARY_HIGH_VALUE\",\n  \"legs\": [\n    { \"seq\": 1, \"method\": \"boleto\", \"installments\": 1, \"amount\": 300.0 },\n    { \"seq\": 2, \"method\": \"voucher\", \"installments\": 1, \"amount\": 120.5 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/payments",
+          "host": ["{{baseUrl}}"],
+          "path": ["payments"]
+        }
+      }
+    },
+    {
+      "name": "2. GET /payments/{paymentId} (Async Boleto Polling, H1)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+              "const res = pm.response.json();",
+              "pm.test('Contains payment_id and legs array', () => { pm.expect(res).to.have.property('payment_id'); pm.expect(res.legs).to.be.an('array'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/payments/{{paymentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["payments", "{{paymentId}}"]
+        }
+      }
+    },
+    {
+      "name": "3. POST /webhooks/gateway (HMAC-Signed Approval Event)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Webhook ack <= 2000ms (NFR-02)', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+              "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Gateway-Signature", "value": "sha256=HMAC_HEX_DIGEST_HERE" },
+          { "key": "X-Gateway-Timestamp", "value": "{{$timestamp}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt_20261217_001\",\n  \"payment_id\": \"{{paymentId}}\",\n  \"order_id\": \"ord_br_94821\",\n  \"payment_sequential\": 1,\n  \"gateway\": \"gateway_a_t1\",\n  \"event_type\": \"payment.approved\",\n  \"gross_amount\": 300.0,\n  \"mdr_fee\": 3.5,\n  \"net_amount\": 296.5,\n  \"settlement_date\": \"2026-12-18\",\n  \"occurred_at\": \"2026-12-17T10:30:00Z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/webhooks/gateway",
+          "host": ["{{baseUrl}}"],
+          "path": ["webhooks", "gateway"]
+        }
+      }
+    },
+    {
+      "name": "4. POST /refunds (Idempotent Refund on Original Gateway)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201 or 200 replay', () => pm.expect([200, 201]).to.include(pm.response.code));",
+              "const res = pm.response.json();",
+              "pm.test('Refund stays on originating gateway', () => pm.expect(res.gateway_used).to.eql('gateway_a_t1'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": \"ord_br_94821\",\n  \"payment_id\": \"{{paymentId}}\",\n  \"amount\": 300.0,\n  \"reason\": \"customer_cancellation\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/refunds",
+          "host": ["{{baseUrl}}"],
+          "path": ["refunds"]
+        }
+      }
+    },
+    {
+      "name": "5. [NEG] POST /payments -> 400 SPLIT_SUM_MISMATCH (UAT-12)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rejects mismatched split sum with HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Returns SPLIT_SUM_MISMATCH', () => pm.expect(pm.response.json().error_code).to.eql('SPLIT_SUM_MISMATCH'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": \"ord_br_bad_sum\",\n  \"currency\": \"BRL\",\n  \"order_total\": 420.0,\n  \"customer_unique_id\": \"cust_u_8921a\",\n  \"legs\": [\n    { \"seq\": 1, \"method\": \"credit_card\", \"installments\": 1, \"amount\": 350.0 },\n    { \"seq\": 2, \"method\": \"voucher\", \"installments\": 1, \"amount\": 50.0 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/payments",
+          "host": ["{{baseUrl}}"],
+          "path": ["payments"]
+        }
+      }
+    },
+    {
+      "name": "6. [NEG] POST /webhooks/gateway -> 401 INVALID_SIGNATURE (UAT-13)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rejects invalid HMAC / stale timestamp with 401', () => pm.response.to.have.status(401));",
+              "pm.test('Returns INVALID_SIGNATURE', () => pm.expect(pm.response.json().error_code).to.eql('INVALID_SIGNATURE'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Gateway-Signature", "value": "sha256=0000000000000000badsignature" },
+          { "key": "X-Gateway-Timestamp", "value": "1700000000" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt_bad_sig\",\n  \"payment_id\": \"{{paymentId}}\",\n  \"order_id\": \"ord_br_94821\",\n  \"payment_sequential\": 1,\n  \"gateway\": \"gateway_a_t1\",\n  \"event_type\": \"payment.approved\",\n  \"occurred_at\": \"2026-12-17T10:30:00Z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/webhooks/gateway",
+          "host": ["{{baseUrl}}"],
+          "path": ["webhooks", "gateway"]
+        }
+      }
+    },
+    {
+      "name": "7. [NEG] POST /payments -> 409 IDEMPOTENCY_CONFLICT (FR-03)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rejects reused Idempotency-Key with altered payload (409)', () => pm.response.to.have.status(409));",
+              "pm.test('Returns IDEMPOTENCY_CONFLICT', () => pm.expect(pm.response.json().error_code).to.eql('IDEMPOTENCY_CONFLICT'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": \"ord_br_94821\",\n  \"currency\": \"BRL\",\n  \"order_total\": 999.0,\n  \"customer_unique_id\": \"cust_u_8921a\",\n  \"legs\": [\n    { \"seq\": 1, \"method\": \"credit_card\", \"installments\": 1, \"amount\": 999.0 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/payments",
+          "host": ["{{baseUrl}}"],
+          "path": ["payments"]
+        }
+      }
+    }
+  ]
+}
