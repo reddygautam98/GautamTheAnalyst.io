@@ -1401,7 +1401,10 @@ tr.is-source{background:var(--accent-soft)!important;transition:background-color
 .pcard:hover .pbody p{color:var(--ink-secondary,#334155)}
 [data-theme=dark] .pcard:hover .pbody p{color:#cbd5e1}
 .pbody .more{margin-top:auto;padding-top:8px;font-weight:600;font-size:.97rem;transition:transform .2s ease}
-.pbody .pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.pbody .pcard-foot{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.pbody .pcard-foot-links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pbody .pcard-downloads{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pbody .pcard-downloads .file-link-btn{font-size:.76rem;padding:5px 10px}
 .pbody .pcard-foot .more{margin-top:0;padding-top:0}
 .pcard:hover .more{transform:translateX(2px)}
 .pcard.out,.js .pcard.out.in{opacity:0;scale:.96}

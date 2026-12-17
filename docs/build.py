@@ -298,8 +298,61 @@ PROJECTS = [
  ("bi", "BI Dashboard Prototype", "GameZone Business Intelligence", "A business-intelligence dashboard for exploring player retention, user lifecycle and monetization metrics.", ["BI"], GH + "gamezone-business-intelligence"),
  ("data", "Data Pipeline Project", "MetaLayer", "A staged data-engineering workflow organised around structured ingestion, transformation and validation layers.", ["Pipelines"], GH + "MetaLayer"),
  ("ai", "Experimental AI Prototype", "ClinChat-style RAG App", "An experimental retrieval-augmented generation prototype with chunk reference retrieval. Not a clinical product.", ["RAG", "Prototype"], GH + "ClinChat-style-RAG-app"),
- ("writing", "Writing & BA Notes", "Daily Posts & Notes", "Knowledge-sharing notes, analysis patterns and reusable documentation templates.", ["Notes"], GH + "daily_post/blob/main/read.md"),
+ ("writing", "Writing & BA Notes", "Daily Posts & Notes", "Knowledge-sharing notes, BA Field Guide, Excel dashboard workbook, and automated Python EDA profiler.", ["Notes", "Excel"], GH + "daily_post"),
 ]
+
+PROJECT_FILES = {
+    "Data-Driven-Payment-Gateway-Requirements": [
+        ("samples/ddpg/DDPG_Complete_Case_Study_Pack.zip", "Complete Pack (.zip)", "zip", True),
+        ("samples/ddpg/W5-3_Executive_Summary.pdf", "Summary PDF", "pdf", True),
+        ("samples/ddpg/Week3_Payment_Gateway_Dashboard_and_ROI.xlsx", "ROI (.xlsx)", "xlsx", True),
+        ("samples/ddpg/W4-2_openapi.yaml", "OpenAPI (.yaml)", "api", True),
+        ("samples/ddpg/W4-2_Database_Schema.sql", "PG Schema (.sql)", "sql", True),
+    ],
+    "Sales-data-analysis": [
+        ("samples/projects/Sales-data-analysis/Sales_Data_Analysis_Brief.pdf", "Brief PDF", "pdf", True),
+        ("samples/projects/Sales-data-analysis/Sales_Data_SQL_Scripts.zip", "50 SQL Scripts (.zip)", "zip", True),
+        ("samples/projects/Sales-data-analysis/problem_10_sample.sql", "Sample (.sql)", "sql", True),
+    ],
+    "Loan-data-analytics": [
+        ("samples/projects/Loan-data-analytics/Loan_Data_Analytics_Brief.pdf", "Brief PDF", "pdf", True),
+        ("samples/projects/Loan-data-analytics/Loan_Data_SQL_Scripts.zip", "38 SQL Scripts (.zip)", "zip", True),
+    ],
+    "Sales-Forecasting-Report": [
+        ("samples/projects/Sales-Forecasting-Report/Sales_Forecasting_Report_Brief.pdf", "Brief PDF", "pdf", True),
+        ("samples/projects/Sales-Forecasting-Report/Sales_Forecasting_Report.pbix", "Power BI (.pbix)", "bi", True),
+        ("samples/projects/Sales-Forecasting-Report/sales_data.csv", "Dataset (.csv)", "csv", True),
+    ],
+    "Hr-data-analysis": [
+        ("samples/projects/Hr-data-analysis/Hr_Data_Analysis_Brief.pdf", "Brief PDF", "pdf", True),
+        ("samples/projects/Hr-data-analysis/Hr_Data_Analysis.pbix", "Power BI (.pbix)", "bi", True),
+    ],
+    "Business_Insights_Report": [
+        ("samples/projects/Business_Insights_Report/Business_Insights_Report_Brief.pdf", "Brief PDF", "pdf", True),
+        ("samples/projects/Business_Insights_Report/business-sql-analysis.sql", "SQL (.sql)", "sql", True),
+        ("samples/projects/Business_Insights_Report/business-analysis.py", "Python (.py)", "api", True),
+        ("samples/projects/Business_Insights_Report/Business_Insights_Report.pbix", "Power BI (.pbix)", "bi", True),
+    ],
+    "gamezone-business-intelligence": [
+        ("samples/projects/gamezone-business-intelligence/GameZone_BI_Executive_Brief.pdf", "Brief PDF", "pdf", True),
+        ("samples/projects/gamezone-business-intelligence/GameZone_BI_Package.zip", "BI Package (.zip)", "zip", True),
+        ("samples/projects/gamezone-business-intelligence/analytics_queries_foundational.sql", "SQL (.sql)", "sql", True),
+    ],
+    "MetaLayer": [
+        ("samples/projects/MetaLayer/MetaLayer_Architecture_Brief.pdf", "Brief PDF", "pdf", True),
+        ("samples/projects/MetaLayer/MetaLayer_DAGs_and_Configs.zip", "DAGs & Configs (.zip)", "zip", True),
+    ],
+    "ClinChat-style-RAG-app": [
+        ("samples/projects/ClinChat-style-RAG-app/ClinChat_RAG_Architecture_Brief.pdf", "Brief PDF", "pdf", True),
+        ("samples/projects/ClinChat-style-RAG-app/ClinChat_RAG_Source_Pack.zip", "Source Pack (.zip)", "zip", True),
+    ],
+    "daily_post": [
+        ("samples/projects/daily_post/Daily_Posts_Workflow_Brief.pdf", "Brief PDF", "pdf", True),
+        ("samples/projects/daily_post/BA_Field_Guide.pdf", "BA Field Guide PDF", "pdf", True),
+        ("samples/projects/daily_post/excel_dashboards.xlsx", "Excel (.xlsx)", "xlsx", True),
+        ("samples/projects/daily_post/analysis.py", "Python (.py)", "api", True),
+    ],
+}
 
 PROJECT_META = {
     "Data-Driven-Payment-Gateway-Requirements": ("Analyzed 99.4K orders, locked 5 hypotheses, authored dual-gateway BRD/FRD, OpenAPI &amp; DDL", "Python, DuckDB, Snowflake SQL, OpenAPI 3.0, Excel, SVG", "9.6/10 Gate 5 readiness; modeled R$ 53.3K Net Y1 ROI (5.29 mo payback)"),
@@ -350,7 +403,13 @@ def pcard(c, i=0, base=0.0):
 </div>'''
     sample_href = "samples/index.html#ddpg" if repo == "Data-Driven-Payment-Gateway-Requirements" else ("samples/index.html#power-bi" if repo == "Hr-data-analysis" else "")
     extra_link = f'<a class="more" href="{sample_href}" style="color:var(--accent-2)">BA deliverables &rarr;</a>' if sample_href else ""
-    foot_html = f'<div class="pcard-foot"><a class="more" href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{lbl}">{txt} <span class="sr-only">(opens in new tab)</span>&#8599;</a>{extra_link}</div>'
+    dl_items = PROJECT_FILES.get(repo, [])
+    dl_btns = "".join(
+        flink(href, label, ico_t, download=dl, target_blank=not dl, doc_title=f"{t} - {label}")
+        for href, label, ico_t, dl in dl_items
+    )
+    dl_bar = f'<div class="pcard-downloads" role="group" aria-label="Downloadable files for {esc(t)}">{dl_btns}</div>' if dl_btns else ""
+    foot_html = f'<div class="pcard-foot"><div class="pcard-foot-links"><a class="more" href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{lbl}">GitHub URL &#8599;<span class="sr-only"> (opens in new tab)</span></a>{extra_link}</div>{dl_bar}</div>'
     return f'''<article class="card pcard magic-card {rv(i, base)}" data-cat="{k}"><div class="thumb browser-frame"><div class="bf-bar" aria-hidden="true"><span class="bf-dot red"></span><span class="bf-dot yellow"></span><span class="bf-dot green"></span><span class="bf-url">{repo}</span></div><div class="bf-viewport"><span class="ph">{F.mini("m" + str(next(_n)))}<em>{esc(t)}</em></span>{img}</div></div><div class="pbody"><span class="project-transparency-badge">Repository Sample</span><span class="cat">{esc(cat)}</span><h3>{esc(t)}</h3><p>{d}</p>{meta_html}{tags(tg)}{foot_html}</div></article>'''
 
 TRACE = [
@@ -1479,6 +1538,9 @@ def flink(href, text, ico_type="", download=False, target_blank=True, doc_title=
     elif ico_type == "api":
         cls_extra = " link-btn-mmd"
         ico_svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0284c7"/><path d="M9 7c-1.5 0-2 1-2 2v1.5c0 1-1 1.5-1.5 1.5.5 0 1.5.5 1.5 1.5V15c0 1 .5 2 2 2M15 7c1.5 0 2 1 2 2v1.5c0 1 1 1.5 1.5 1.5-.5 0-1.5.5-1.5 1.5V15c0 1-.5 2-2 2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>'
+    elif ico_type == "zip":
+        cls_extra = " link-btn-pdf"
+        ico_svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#7c3aed"/><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#6d28d9"/><path d="M11 5h2v2h-2zm0 3h2v2h-2zm0 3h2v2h-2zm-1 3h4v4h-4z" fill="#fde047"/></svg>'
     return f'<a href="{href}"{tgt}{dl}{hint_title} class="file-link-btn{cls_extra}">{ico_svg}<span>{text}</span>{sr_title}{sr_newtab}</a>'
 
 # ---------------------------------------------------------------- samples
@@ -1531,6 +1593,7 @@ def samples():
     ddpg_repo = GH + "Data-Driven-Payment-Gateway-Requirements"
     sz_ddpg_pdf = doc_sz("W5-3_Executive_Summary.pdf", "ddpg")
     sz_ddpg_xlsx = doc_sz("Week3_Payment_Gateway_Dashboard_and_ROI.xlsx", "ddpg")
+    sz_ddpg_zip = doc_sz("DDPG_Complete_Case_Study_Pack.zip", "ddpg")
 
     sz_pack = doc_sz("BA_Document_Pack_Payment_Reconciliation.pdf")
     sz_pack_docx = doc_sz("BA_Document_Pack_Payment_Reconciliation.docx")
@@ -1614,7 +1677,7 @@ def samples():
   <div class="ddpg-kpi"><b>14.11%</b><span>Boleto SLA Breach (H1)</span></div>
   <div class="ddpg-kpi"><b>R$ 53.3K</b><span>Modeled Net Y1 ROI (5.29m)</span></div>
   <div class="ddpg-kpi"><b>24 UAT</b><span>OpenAPI 3.0 + PG DDL</span></div>
-</div>""", [flink("ddpg/W5-3_Executive_Summary.pdf", f"Executive Summary PDF ({sz_ddpg_pdf} KB)", "pdf", doc_title="Data-Driven Payment Gateway Executive Summary PDF"), flink("ddpg/Week3_Payment_Gateway_Dashboard_and_ROI.xlsx", f"ROI Dashboard (.xlsx, {sz_ddpg_xlsx} KB)", "xlsx", download=True, target_blank=False, doc_title="Week 3 Excel ROI Workbook"), flink("ddpg/W4-2_openapi.yaml", "OpenAPI 3.0 YAML", "api", doc_title="OpenAPI 3.0 Specification"), flink("ddpg/W4-2_Database_Schema.sql", "PostgreSQL DDL", "sql", doc_title="PostgreSQL Schema DDL"), flink(ddpg_repo, "GitHub Repository &#8599;", "gh", doc_title="Data-Driven Payment Gateway Requirements Repository")], "ddpg", ICO_DOC_BUNDLE, featured=True, status="Validated", phase="all"),
+</div>""", [flink("ddpg/DDPG_Complete_Case_Study_Pack.zip", f"Complete Pack (.zip, {sz_ddpg_zip} KB)", "zip", download=True, target_blank=False, doc_title="Data-Driven Payment Gateway Complete Case Study ZIP"), flink("ddpg/W5-3_Executive_Summary.pdf", f"Executive Summary PDF ({sz_ddpg_pdf} KB)", "pdf", download=True, target_blank=False, doc_title="Data-Driven Payment Gateway Executive Summary PDF"), flink("ddpg/Week3_Payment_Gateway_Dashboard_and_ROI.xlsx", f"ROI Dashboard (.xlsx, {sz_ddpg_xlsx} KB)", "xlsx", download=True, target_blank=False, doc_title="Week 3 Excel ROI Workbook"), flink("ddpg/W4-2_openapi.yaml", "OpenAPI 3.0 YAML", "api", download=True, target_blank=False, doc_title="OpenAPI 3.0 Specification"), flink("ddpg/W4-2_Database_Schema.sql", "PostgreSQL DDL", "sql", download=True, target_blank=False, doc_title="PostgreSQL Schema DDL"), flink(ddpg_repo, "GitHub Repository &#8599;", "gh", doc_title="Data-Driven Payment Gateway Requirements Repository")], "ddpg", ICO_DOC_BUNDLE, featured=True, status="Validated", phase="all"),
      sitem("Scope, Hypotheses &amp; AS-IS Payment Flow (Week 1)", "Phase 1 &bull; Defines KPI-1..KPI-6, locked H1&ndash;H5 rules, pain points P1&ndash;P7 across 4 raw tables, Gate 1 closure, and AS-IS 5-swimlane BPMN flow.", [flink("ddpg/W1-4_AS-IS_Payment_Flow.svg", "AS-IS BPMN SVG", "img", doc_title="AS-IS Payment Flow Diagram"), flink(f"{ddpg_repo}/tree/main/01_Scope_and_Hypotheses", "Week 1 Docs (GitHub) &#8599;", "gh", doc_title="Week 1 Scope and Hypotheses Folder")], "ddpg-w1", ICO_DOC_DISCOVERY, status="Signed Off", phase="1"),
      sitem("Dual-Gateway BRD/FRD, OpenAPI 3.0 &amp; PostgreSQL Architecture (Week 4)", "Phase 2 &bull; BR-01..BR-06, FR-01..FR-10, HMAC-SHA256 webhook spec, idempotent retries, atomic split compensation, TO-BE BPMN &amp; canonical State Machine.", [flink("ddpg/W4-3_TO-BE_Payment_Flow_Figma.svg", "TO-BE BPMN SVG", "img", doc_title="TO-BE Dual Gateway Flow SVG"), flink("ddpg/W4-5_Payment_State_Machine.svg", "State Machine SVG", "img", doc_title="Order & Payment State Machine SVG"), flink("ddpg/W4-1_BRD_FRD_and_Hero_Traceability.md", "BRD / FRD (.md)", "word", doc_title="Week 4 BRD FRD Traceability"), flink(f"{ddpg_repo}/blob/main/04_BA_Deliverables/W4-2_API_Spec_and_Field_Mapping.md", "API Mapping &#8599;", "gh", doc_title="Week 4 API Field Mapping on GitHub")], "ddpg-w4-arch", ICO_DOC_BRD, status="Approved", phase="2"),
      sitem("DuckDB / Snowflake SQL Validation &amp; Excel ROI Model (Weeks 2&ndash;3)", "Phase 3 &bull; Python + DuckDB &amp; Snowflake parity queries (100% match across 99,441 orders &amp; 100,853 simulated txns; 6/6 pytest passed) and 5-tab ROI workbook.", [flink("ddpg/Week3_Payment_Gateway_Dashboard_and_ROI.xlsx", "Excel ROI (.xlsx)", "xlsx", download=True, target_blank=False, doc_title="Week 3 Excel Dashboard and ROI"), flink(f"{ddpg_repo}/tree/main/02_Data_and_SLA_Analysis", "SQL &amp; Python Tests &#8599;", "gh", doc_title="Week 2 DuckDB & Snowflake SQL Suite")], "ddpg-w23", ICO_DATA_SQL, status="Validated", phase="3"),
