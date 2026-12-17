@@ -348,7 +348,10 @@ def pcard(c, i=0, base=0.0):
 <div class="pcard-meta-row"><span class="pcard-meta-label">Tools:</span><span>{tls}</span></div>
 <div class="pcard-meta-row"><span class="pcard-meta-label">Outcome:</span><span>{outc}</span></div>
 </div>'''
-    return f'''<article class="card pcard magic-card {rv(i, base)}" data-cat="{k}"><div class="thumb browser-frame"><div class="bf-bar" aria-hidden="true"><span class="bf-dot red"></span><span class="bf-dot yellow"></span><span class="bf-dot green"></span><span class="bf-url">{repo}</span></div><div class="bf-viewport"><span class="ph">{F.mini("m" + str(next(_n)))}<em>{esc(t)}</em></span>{img}</div></div><div class="pbody"><span class="project-transparency-badge">Repository Sample</span><span class="cat">{esc(cat)}</span><h3>{esc(t)}</h3><p>{d}</p>{meta_html}{tags(tg)}<a class="more" href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{lbl}">{txt} <span class="sr-only">(opens in new tab)</span>&#8599;</a></div></article>'''
+    sample_href = "samples/index.html#ddpg" if repo == "Data-Driven-Payment-Gateway-Requirements" else ("samples/index.html#power-bi" if repo == "Hr-data-analysis" else "")
+    extra_link = f'<a class="more" href="{sample_href}" style="color:var(--accent-2)">BA deliverables &rarr;</a>' if sample_href else ""
+    foot_html = f'<div class="pcard-foot"><a class="more" href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{lbl}">{txt} <span class="sr-only">(opens in new tab)</span>&#8599;</a>{extra_link}</div>'
+    return f'''<article class="card pcard magic-card {rv(i, base)}" data-cat="{k}"><div class="thumb browser-frame"><div class="bf-bar" aria-hidden="true"><span class="bf-dot red"></span><span class="bf-dot yellow"></span><span class="bf-dot green"></span><span class="bf-url">{repo}</span></div><div class="bf-viewport"><span class="ph">{F.mini("m" + str(next(_n)))}<em>{esc(t)}</em></span>{img}</div></div><div class="pbody"><span class="project-transparency-badge">Repository Sample</span><span class="cat">{esc(cat)}</span><h3>{esc(t)}</h3><p>{d}</p>{meta_html}{tags(tg)}{foot_html}</div></article>'''
 
 TRACE = [
     ("BR-01", "Single operational view", ["FR-002", "FR-004"], ["US-01", "US-03"], ["TC-001", "TC-002"]),
@@ -1121,7 +1124,7 @@ def projects():
     cards = "".join(pcard(c, i % 3, 0.0) for i, c in enumerate(PROJECTS))
     return head("Projects", "Business analyst projects: practical analysis, visible work.", "Ten technical portfolio projects across data-driven BA case studies, SQL analytics, business intelligence, data pipelines, and the PayTrack case study demonstrating BRD, FRD, NFRs, STTM, and RTM traceability.", F.seq("pj")) + f'''
 <section class="sec sec--first has-flow" data-bg-anim="dotmatrix">{F.seq_projects("pj1")}<div class="wrap">
-<div class="sec-head {rv(0)}"><span class="eyebrow">01 &bull; Case Study</span><h2>Featured case study</h2></div>
+<div class="sec-head {rv(0)}"><span class="eyebrow">01 &bull; Case Studies</span><h2>Featured case studies</h2></div>
 <div class="feat-stage-wrap">
 <div class="feature featured-paytrack rv" data-tilt>
 <div>
@@ -1151,6 +1154,40 @@ def projects():
     <li><a href="samples/docs/01_BRD_PayTrack_Sample.pdf" target="_blank" rel="noopener noreferrer">Business Requirements Document (BRD) <span class="sr-only">(opens in new tab)</span><span>PDF</span></a></li>
     <li><a href="samples/docs/02_FRD_PayTrack_Sample.pdf" target="_blank" rel="noopener noreferrer">Functional Requirements Document (FRD) <span class="sr-only">(opens in new tab)</span><span>PDF</span></a></li>
     <li><a href="samples/docs/04_RTM_Test_Cases_UAT_Plan_Sample.pdf" target="_blank" rel="noopener noreferrer">RTM, test cases and UAT plan <span class="sr-only">(opens in new tab)</span><span>PDF</span></a></li>
+  </ul>
+</div>
+</div>
+</div>
+
+<div class="feat-stage-wrap" style="margin-top:28px">
+<div class="feature featured-paytrack rv" data-tilt>
+<div>
+  <span class="cat feat-badge">Executed Case Study &bull; 9.6 / 10 Gate 5 Audit</span>
+  <h3>Data-Driven Payment Gateway Requirements &amp; Integration</h3>
+  <div class="feat-psr">
+    <div class="psr-cell"><span class="psr-lbl">Problem</span><p>Single-gateway flow lacked retry, idempotency &amp; timeout controls, leaving 14.11% Boleto SLA breaches &amp; manual month-end reconciliation.</p></div>
+    <div class="psr-cell"><span class="psr-lbl">Role</span><p>Lead BA &amp; Architect: Analyzed 99,441 orders (DuckDB/Snowflake, 6/6 pytest), locked 5 hypotheses, specified BR-01..06, FR-01..10, OpenAPI 3.0 &amp; PG DDL.</p></div>
+    <div class="psr-cell"><span class="psr-lbl">Result</span><p>Specified Gateway A/B failover (&gt;= R$ 302.80), atomic split-pay compensation &amp; HMAC webhooks; modeled R$ 53,271 Net Y1 ROI (5.29 mo).</p></div>
+  </div>
+  <div class="mini-dash-stats">
+    <div class="mini-stat"><b>99,441</b><span>Orders Analyzed*</span></div>
+    <div class="mini-stat"><b>14.11%</b><span>Boleto Breach (H1)</span></div>
+    <div class="mini-stat"><b>R$ 53.3K</b><span>Modeled Net Y1 ROI</span></div>
+  </div>
+  <div class="disclaimer"><b>Data provenance.</b> * Uses real Kaggle Olist customer keys with simulated companion order &amp; settlement layers (Gate 2 8/8 PASS); ROI figures are modeled estimates.</div>
+  <div class="actions" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href="samples/index.html#ddpg">Open sample deliverables &rarr;</a><a class="btn btn-ghost" href="{GH}Data-Driven-Payment-Gateway-Requirements" target="_blank" rel="noopener noreferrer">View GitHub repo &#8599;</a></div>
+</div>
+<div class="feat-side">
+  <div class="thumb browser-frame">
+    <div class="bf-bar" aria-hidden="true"><span class="bf-dot red"></span><span class="bf-dot yellow"></span><span class="bf-dot green"></span><span class="bf-url">ops.ddpg.internal/to-be-flow</span></div>
+    <div class="bf-viewport">
+      <a class="feat-img" href="assets/projects/Data-Driven-Payment-Gateway-Requirements.png" data-full="assets/projects/Data-Driven-Payment-Gateway-Requirements.png" data-caption="TO-BE Dual-Gateway Payment &amp; 3-Way Reconciliation Flow (Fixes P1-P7)" aria-label="Open the TO-BE payment flow diagram in high-resolution lightbox" title="Click to inspect high-resolution diagram"><img src="samples/ddpg/W4-3_TO-BE_Payment_Flow_Figma.svg" alt="TO-BE Dual-Gateway Payment and Reconciliation Flow BPMN diagram" width="1760" height="1060" loading="lazy"><span class="feat-zoom-hint" aria-hidden="true">{ZOOM_ICO} Click or tap to expand TO-BE Flow</span></a>
+    </div>
+  </div>
+  <ul class="feat-links">
+    <li><a href="samples/ddpg/W5-3_Executive_Summary.pdf" target="_blank" rel="noopener noreferrer">Executive Summary (W5-3) <span class="sr-only">(opens in new tab)</span><span>PDF</span></a></li>
+    <li><a href="samples/ddpg/W4-2_openapi.yaml" target="_blank" rel="noopener noreferrer">OpenAPI 3.0 Spec (W4-2) <span class="sr-only">(opens in new tab)</span><span>YAML</span></a></li>
+    <li><a href="samples/ddpg/W4-4_UAT_Plan_24_Test_Cases.csv" download>24-Case UAT Plan (W4-4) <span>CSV</span></a></li>
   </ul>
 </div>
 </div>
