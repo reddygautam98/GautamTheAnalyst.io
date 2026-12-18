@@ -7,6 +7,7 @@
 
 const ALLOWED_ORIGINS = new Set([
   "https://reddygautam98.github.io",
+  "https://gautam-portfolio.gautam-the-analyst.workers.dev",
   "http://localhost:8000",
   "http://127.0.0.1:8000"
 ]);
