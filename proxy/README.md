@@ -8,20 +8,12 @@ Use this serverless Worker proxy to keep your **Gemini Developer API** (`AIza...
 If an API key was ever pasted into chat, logs, or unencrypted client code, **revoke and regenerate it** in Google AI Studio / Google Cloud Console before deploying.
 
 ## 2. Deploy the Cloudflare Worker (Free Tier)
-```bash
-npm install -g wrangler
-wrangler login
-```
-Create a minimal `wrangler.toml` inside `proxy/`:
-```toml
-name = "gautam-portfolio-agent-proxy"
-main = "gemini-worker.js"
-compatibility_date = "2026-01-01"
-```
-Store your key securely as an encrypted Worker secret (never in code or `wrangler.toml`):
-```bash
-wrangler secret put GEMINI_API_KEY
-wrangler deploy
+`proxy/wrangler.toml` is already configured. Run these commands from `proxy/`:
+```powershell
+cd proxy
+npx wrangler login
+npx wrangler secret put GEMINI_API_KEY
+npx wrangler deploy
 ```
 
 ## 3. Connect the Proxy to Your Website
