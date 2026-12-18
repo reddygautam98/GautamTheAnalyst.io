@@ -1,0 +1,9 @@
+mapping_id,source_system,source_field,source_type,target_table,target_column,transformation_rule,null_and_exception_rule,traceability
+STTM-01,INTERNAL_ORDER,payment_id,UUID / VARCHAR(64),PAYMENT_TRANSACTION,payment_id,Trim & uppercase UUID normalization,Reject null PK -> dead-letter queue,BR-01 / FR-002
+STTM-02,INTERNAL_ORDER,order_amount_cents,BIGINT,PAYMENT_TRANSACTION,amount_brl,"Divide by 100.0 (NUMERIC(12,2))",Reject <= 0; flag AMOUNT_MISMATCH,BR-02 / FR-005
+STTM-03,STRIPE_WEBHOOK,data.object.id,STRING,GATEWAY_EVENT,gateway_txn_id,Prefix 'stripe:' + external_id,Deduplicate on event_id,BR-02 / FR-004
+STTM-04,RAZORPAY_WEBHOOK,payload.payment.entity.status,ENUM,GATEWAY_EVENT,normalized_status,Map captured->SETTLED; failed->FAILED,Literal 'Unavailable' if null/missing,FR-004 / US-03
+STTM-05,GATEWAY_SETTLEMENT,settled_at_utc,ISO-8601,GATEWAY_EVENT,settled_at,Convert gateway local TZ -> UTC,Flag SLA_BREACH if > 4h delay,BR-02 / FR-007
+STTM-06,RECON_ENGINE,internal vs gateway match,COMPUTED,RECON_RESULT,match_state,Exact match -> MATCHED else MISMATCH,Tolerance +/- 0.01 rounding diff,FR-005 / US-03
+STTM-07,EXCEPTION_UI,resolution_reason_code,VARCHAR(32),EXCEPTION_CASE,reason_code,Validate enum against lookup table,Reject blank save (400 Bad Request),FR-010 / TC-007
+STTM-08,AUDIT_STREAM,actor_role + resolved_at,JSONB + TIMESTAMPTZ,AUDIT_LOG,audit_payload,Append immutable JSON snapshot,Block UPDATE/DELETE at DB level,FR-012 / US-06

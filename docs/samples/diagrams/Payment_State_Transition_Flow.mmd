@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> PENDING_MATCH: Order Payment Captured
+    PENDING_MATCH --> MATCHED: Exact Amount & Status Match
+    PENDING_MATCH --> MISMATCH_DETECTED: Delta > 0.01 or Missing Event
+    MISMATCH_DETECTED --> ASSIGNED: Auto-route Exception Queue (4h SLA)
+    ASSIGNED --> IN_REVIEW: Ops Analyst Investigation
+    IN_REVIEW --> RESOLVED: Reason Code + Note + Audit Trail
+    IN_REVIEW --> ESCALATED: > 4h SLA Breach or Value > $50k
+    ESCALATED --> RESOLVED: Ops Lead Dual Approval
+    RESOLVED --> [*]

@@ -1,0 +1,16 @@
+{
+  "event_id": "evt_pt_2026_09841",
+  "gateway": "stripe",
+  "event_type": "payment_intent.succeeded",
+  "payment_id": "TXN_9841",
+  "amount_minor": 142000,
+  "currency": "USD",
+  "settled_at": "2026-12-17T14:22:09Z",
+  "signature_verified": true,
+  "recon_match": {
+    "state": "WARN_AMOUNT_MISMATCH",
+    "delta_minor": 1500,
+    "exception_case_id": "EXC-4091",
+    "sla_due_at": "2026-12-17T18:22:09Z"
+  }
+}

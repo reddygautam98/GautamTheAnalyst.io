@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: PayTrack Payment Reconciliation & Exception API (Sample)
+  version: 1.0.0
+  description: Sample API contract for batch reconciliation triggers, exception triage, and webhook ingestion.
+paths:
+  /api/v1/reconciliations/run:
+    post:
+      summary: Trigger idempotent reconciliation batch run
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '202': { description: Batch accepted for asynchronous execution }
+        '409': { description: Duplicate idempotency key in flight }
+  /api/v1/exceptions:
+    get:
+      summary: Query open or breached payment exceptions
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [OPEN, IN_REVIEW, RESOLVED, ESCALATED] }
+      responses:
+        '200': { description: Paginated exception records }
+  /api/v1/cases/{caseId}/resolve:
+    post:
+      summary: Submit resolution decision with mandatory reason & audit trail
+      responses:
+        '200': { description: Exception marked RESOLVED and audit entry written }
+        '400': { description: Missing resolution_reason_code or note }
+        '403': { description: Support Read-Only persona forbidden }

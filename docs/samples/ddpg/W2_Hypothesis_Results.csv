@@ -1,0 +1,6 @@
+id,threshold_scale,claim,decision_rule,n_a,n_b,effect,p_value,ci_low,ci_high,outcome,note,data_origin
+H1,1.0,Boleto median approval lag >= 3x credit card median,ratio >= 3.0 and p < 0.01,18941,72556,85.56521739130433,0.0,84.52173913043477,86.82608695652173,Held,"median boleto 32.80 h, card 0.38 h",REAL
+H2,1.0,Breach rate is higher in the 3 busiest purchase hours,gap >= 0.02 and p < 0.01,20717,77215,0.00034505889460209604,0.3954017133136466,-0.002213143279976958,0.0029032610691811503,Not held,"peak hours [11, 14, 15]; breach 0.0287 vs 0.0284",REAL
+H3,1.0,Top-decile order value has P90 lag >= 1.25x the rest,ratio >= 1.25 and 95% interval excludes 1.0,9784,88040,1.4036796536796536,,1.3275673334950504,1.480548229029641,Held,value cut-off 302.80 BRL,REAL
+H4,1.0,Split payments breach more often than single payments,gap >= 0.02 and p < 0.01,3232,94700,0.040653248402981804,7.62380401625852e-43,0.03192669395020862,0.04937980285575499,Held,breach 0.0678 vs 0.0271,REAL
+H5,1.0,"Negative control: breach rate is the same inside and outside SP, RJ, MG",passed if |gap| < 0.01; failed if |gap| >= 0.02,65205,32727,0.0003225237111364916,0.7745926461635668,-0.0018808683445647972,0.0025259157668377804,Control passed,breach 0.0286 vs 0.0282,REAL
