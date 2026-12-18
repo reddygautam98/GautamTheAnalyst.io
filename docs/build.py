@@ -248,10 +248,43 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
       <div class="agent-head-l">
         <span class="agent-spark-pill">&#10022; Agentic AI Search</span>
         <h2 id="agentTitle">Portfolio &amp; Project Discovery Agent</h2>
+        <span class="agent-mode-badge" id="agentModeBadge" data-mode="local">Local Agent</span>
       </div>
       <div class="agent-head-actions">
+        <button class="btn btn-sm btn-ghost" id="agentConfigBtn" type="button" aria-expanded="false" aria-controls="agentConfigPanel">AI Settings</button>
         <button class="btn btn-sm btn-ghost" id="agentClear" type="button">Reset</button>
         <button class="icon-btn" id="agentClose" type="button" aria-label="Close AI Agent search">&times;</button>
+      </div>
+    </div>
+    <div class="agent-config" id="agentConfigPanel" hidden>
+      <p class="agent-config-note">
+        <strong>Security &amp; AI Mode:</strong> Retrieval is always instant and grounded in the portfolio index.
+        For enhanced LLM synthesis on GitHub Pages, point to your server-side proxy Worker URL (keeps keys off client JS) or enter a temporary browser-session API key (stored in <code>sessionStorage</code> only, cleared when tab closes).
+      </p>
+      <div class="agent-config-grid">
+        <div class="agent-config-field">
+          <label for="agentProxyInput">Serverless Proxy Endpoint URL (Recommended for Production)</label>
+          <div class="agent-config-row">
+            <input id="agentProxyInput" type="url" placeholder="https://portfolio-ai-proxy.your-name.workers.dev" autocomplete="off">
+            <button class="btn btn-sm btn-ghost" id="agentSaveProxy" type="button">Save URL</button>
+          </div>
+        </div>
+        <div class="agent-config-field">
+          <label for="agentKeyInput">Session-Only Gemini / Vertex Express Key + Model</label>
+          <div class="agent-config-row">
+            <input id="agentKeyInput" type="password" placeholder="Temporary session key (never saved to repo)..." autocomplete="off">
+            <select id="agentModelSelect" aria-label="Gemini model">
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+            </select>
+            <button class="btn btn-sm btn-primary" id="agentSaveKey" type="button">Use Session Key</button>
+            <button class="btn btn-sm btn-ghost" id="agentClearKey" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="agent-config-foot">
+        <span class="agent-config-status" id="agentConfigStatus">Mode: Local Grounded Agent (offline-safe).</span>
+        <button class="btn btn-sm btn-ghost" id="agentTestConn" type="button">Test Connection</button>
       </div>
     </div>
     <div class="agent-feed" id="agentFeed" aria-live="polite" data-lenis-prevent></div>

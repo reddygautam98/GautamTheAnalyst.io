@@ -390,12 +390,343 @@
     });
   }
 
+  var STORAGE_PROXY_KEY = "gr_agent_endpoint";
+  var STORAGE_MODEL_KEY = "gr_agent_model";
+  var SESSION_API_KEY = "gr_agent_session_key";
+  var DEFAULT_AI_MODEL = "gemini-2.5-flash";
+
+  function aiEsc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeStorageGet(store, key) {
+    try { return (store && store.getItem(key)) || ""; } catch (_) { return ""; }
+  }
+
+  function safeStorageSet(store, key, val) {
+    try {
+      if (!store) return;
+      if (val) store.setItem(key, val);
+      else store.removeItem(key);
+    } catch (_) {}
+  }
+
+  function isValidEndpointUrl(urlStr) {
+    if (!urlStr) return false;
+    try {
+      var u = new URL(urlStr);
+      if (u.protocol === "https:") return true;
+      if (u.protocol === "http:" && (u.hostname === "localhost" || u.hostname === "127.0.0.1")) return true;
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function getAiConfig() {
+    var globalEndpoint = typeof window !== "undefined" && typeof window.GR_AGENT_ENDPOINT === "string"
+      ? window.GR_AGENT_ENDPOINT.trim()
+      : "";
+    var storedEndpoint = safeStorageGet(window.localStorage, STORAGE_PROXY_KEY).trim();
+    var proxyUrl = isValidEndpointUrl(storedEndpoint)
+      ? storedEndpoint
+      : (isValidEndpointUrl(globalEndpoint) ? globalEndpoint : "");
+    var sessionKey = safeStorageGet(window.sessionStorage, SESSION_API_KEY).trim();
+    var model = safeStorageGet(window.localStorage, STORAGE_MODEL_KEY).trim() || DEFAULT_AI_MODEL;
+    var mode = proxyUrl ? "proxy" : (sessionKey ? "session" : "local");
+    return {
+      proxyUrl: proxyUrl,
+      sessionKey: sessionKey,
+      model: model,
+      mode: mode
+    };
+  }
+
+  function updateConfigUi(statusText, statusTone) {
+    var cfg = getAiConfig();
+    var badge = document.getElementById("agentModeBadge");
+    var statusEl = document.getElementById("agentConfigStatus");
+    var proxyInput = document.getElementById("agentProxyInput");
+    var keyInput = document.getElementById("agentKeyInput");
+    var modelSel = document.getElementById("agentModelSelect");
+    if (badge) {
+      badge.setAttribute("data-mode", cfg.mode);
+      badge.textContent = cfg.mode === "proxy"
+        ? "Cloud AI Proxy"
+        : (cfg.mode === "session" ? "Session Key Active" : "Local Agent");
+    }
+    if (modelSel && modelSel.value !== cfg.model) {
+      modelSel.value = cfg.model;
+    }
+    if (proxyInput && document.activeElement !== proxyInput) {
+      proxyInput.value = cfg.proxyUrl;
+    }
+    if (keyInput && document.activeElement !== keyInput) {
+      keyInput.value = cfg.sessionKey;
+    }
+    if (statusEl) {
+      statusEl.className = "agent-config-status" + (statusTone ? " " + statusTone : "");
+      if (statusText) {
+        statusEl.textContent = statusText;
+      } else if (cfg.mode === "proxy") {
+        statusEl.textContent = "Mode: Cloud AI Proxy connected (" + cfg.model + ").";
+      } else if (cfg.mode === "session") {
+        var keyKind = cfg.sessionKey.indexOf("AQ.") === 0 ? "Vertex Express key" : "Gemini API key";
+        statusEl.textContent = "Mode: Browser sessionStorage active (" + keyKind + ", " + cfg.model + "). Cleared when tab closes.";
+      } else {
+        statusEl.textContent = "Mode: Local Grounded Agent (instant, zero external keys).";
+      }
+    }
+  }
+
+  function buildAiPayload(res) {
+    var topItems = (res && Array.isArray(res.results) ? res.results : []).slice(0, 6).map(function (r) {
+      return {
+        title: r.title,
+        domain: r.domain || "",
+        category: r.category || "",
+        roleScope: r.roleScope || "",
+        statusNote: r.statusNote || "",
+        metrics: r.metrics || "",
+        summary: r.summary || "",
+        url: r.url || "",
+        downloads: Array.isArray(r.downloads)
+          ? r.downloads.slice(0, 4).map(function (d) { return d.label + ": " + d.url; })
+          : []
+      };
+    });
+    var sysPrompt = [
+      "You are Gautam Reddy's interactive Portfolio & Project Discovery Assistant.",
+      "Answer the visitor query concisely in 2 to 4 crisp, plain-English sentences helpful to a hiring manager or recruiter.",
+      "STRICT GROUNDING RULES:",
+      "1. ONLY cite project names, metrics, roles, tools, and downloadable artifacts provided in MATCHED_PORTFOLIO_ITEMS below.",
+      "2. Keep persona and roles exact: Gautam Reddy is a Business Analyst (preserve company roles and do not invent experience or employers).",
+      "3. Be completely transparent on simulation boundaries: state that PayTrack BA sample deliverables are illustrative artifacts, and Data-Driven Payment Gateway Requirements uses Kaggle public customer keys paired with simulated gateway/ledger layers.",
+      "4. Name the exact matching project(s) or deliverables the visitor should inspect in the cards below."
+    ].join("\n");
+    var userPrompt = "Visitor Query: " + res.query + "\n\nMATCHED_PORTFOLIO_ITEMS:\n" + JSON.stringify(topItems, null, 2);
+    return {
+      systemInstruction: { parts: [{ text: sysPrompt }] },
+      contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+      generationConfig: {
+        temperature: 0.25,
+        maxOutputTokens: 320
+      },
+      proxyBody: {
+        query: res.query,
+        model: DEFAULT_AI_MODEL,
+        intents: (res.intents || []).map(function (it) { return it.id; }),
+        context: topItems,
+        systemInstruction: sysPrompt
+      }
+    };
+  }
+
+  function resolveDirectEndpoint(key, model) {
+    var safeModel = encodeURIComponent(model || DEFAULT_AI_MODEL);
+    if (String(key || "").indexOf("AQ.") === 0) {
+      return "https://aiplatform.googleapis.com/v1/publishers/google/models/" + safeModel + ":generateContent";
+    }
+    return "https://generativelanguage.googleapis.com/v1beta/models/" + safeModel + ":generateContent";
+  }
+
+  function extractAiText(data) {
+    if (!data) return "";
+    if (typeof data.text === "string" && data.text.trim()) return data.text.trim();
+    var cands = data.candidates;
+    if (Array.isArray(cands) && cands[0] && cands[0].content && Array.isArray(cands[0].content.parts)) {
+      var parts = cands[0].content.parts.map(function (p) { return (p && p.text) || ""; }).join("").trim();
+      if (parts) return parts;
+    }
+    return "";
+  }
+
+  function formatSafeReplyHtml(raw) {
+    var out = aiEsc(String(raw || "").trim());
+    out = out.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    out = out.replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>");
+    return out;
+  }
+
+  async function requestAiSynthesis(res, cfg) {
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
+    var signal = controller ? controller.signal : undefined;
+    try {
+      var built = buildAiPayload(res);
+      built.proxyBody.model = cfg.model;
+      var resp;
+      if (cfg.proxyUrl) {
+        resp = await fetch(cfg.proxyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(built.proxyBody),
+          signal: signal
+        });
+      } else {
+        var endpoint = resolveDirectEndpoint(cfg.sessionKey, cfg.model);
+        resp = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": cfg.sessionKey
+          },
+          body: JSON.stringify({
+            systemInstruction: built.systemInstruction,
+            contents: built.contents,
+            generationConfig: built.generationConfig
+          }),
+          signal: signal
+        });
+      }
+      var rawText = await resp.text();
+      var parsed = null;
+      try { parsed = rawText ? JSON.parse(rawText) : null; } catch (_) {}
+      if (!resp.ok) {
+        var errDetail = (parsed && parsed.error && parsed.error.message) ? parsed.error.message : ("HTTP " + resp.status);
+        throw new Error(errDetail);
+      }
+      var aiText = extractAiText(parsed);
+      if (!aiText) throw new Error("Empty model response");
+      return { text: aiText, model: (parsed && parsed.model) || cfg.model };
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        throw new Error("Timed out after 12s");
+      }
+      if (err && err.name === "TypeError") {
+        throw new Error("Network/CORS blocked from static origin (use serverless Proxy URL)");
+      }
+      throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function synthesizeTurnWithAi(res, turnEl) {
+    var cfg = getAiConfig();
+    if ((!cfg.proxyUrl && !cfg.sessionKey) || !turnEl) return;
+    var hdrEl = turnEl.querySelector(".agent-ans-hdr");
+    var pEl = turnEl.querySelector(".agent-answer p");
+    if (!hdrEl || !pEl) return;
+    var metaEl = document.createElement("span");
+    metaEl.className = "agent-ai-meta";
+    metaEl.textContent = "Synthesizing (" + cfg.model + ")...";
+    hdrEl.appendChild(metaEl);
+
+    requestAiSynthesis(res, cfg).then(function (out) {
+      pEl.innerHTML = formatSafeReplyHtml(out.text);
+      metaEl.textContent = "AI Enhanced (" + out.model + ") • Grounded";
+    }).catch(function (err) {
+      metaEl.className = "agent-ai-meta is-fallback";
+      var msg = (err && err.message) ? err.message : "Unavailable";
+      if (msg.length > 78) msg = msg.slice(0, 75) + "...";
+      metaEl.textContent = "Local fallback (" + msg + ")";
+    });
+  }
+
+  function initAgentConfig() {
+    var cfgBtn = document.getElementById("agentConfigBtn");
+    var panel = document.getElementById("agentConfigPanel");
+    var proxyInput = document.getElementById("agentProxyInput");
+    var keyInput = document.getElementById("agentKeyInput");
+    var modelSel = document.getElementById("agentModelSelect");
+    var saveProxyBtn = document.getElementById("agentSaveProxy");
+    var saveKeyBtn = document.getElementById("agentSaveKey");
+    var clearKeyBtn = document.getElementById("agentClearKey");
+    var testBtn = document.getElementById("agentTestConn");
+    if (!cfgBtn || !panel) return;
+
+    updateConfigUi();
+
+    cfgBtn.addEventListener("click", function () {
+      var nextHidden = !panel.hidden;
+      panel.hidden = nextHidden;
+      cfgBtn.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+      if (!nextHidden) updateConfigUi();
+    });
+
+    if (modelSel) {
+      modelSel.addEventListener("change", function () {
+        safeStorageSet(window.localStorage, STORAGE_MODEL_KEY, modelSel.value);
+        updateConfigUi("Saved preferred model: " + modelSel.value, "is-ok");
+      });
+    }
+
+    if (saveProxyBtn && proxyInput) {
+      saveProxyBtn.addEventListener("click", function () {
+        var val = proxyInput.value.trim();
+        if (!val) {
+          safeStorageSet(window.localStorage, STORAGE_PROXY_KEY, "");
+          updateConfigUi("Cleared Proxy Endpoint URL.", "");
+          return;
+        }
+        if (!isValidEndpointUrl(val)) {
+          updateConfigUi("Invalid Proxy URL — use https://... (or http://localhost for local testing).", "is-err");
+          return;
+        }
+        safeStorageSet(window.localStorage, STORAGE_PROXY_KEY, val);
+        updateConfigUi("Saved Proxy Endpoint URL (" + val + ").", "is-ok");
+      });
+    }
+
+    if (saveKeyBtn && keyInput) {
+      saveKeyBtn.addEventListener("click", function () {
+        var val = keyInput.value.trim();
+        if (!val) {
+          updateConfigUi("Paste a Gemini or Vertex Express key above, or use Proxy URL.", "is-err");
+          return;
+        }
+        safeStorageSet(window.sessionStorage, SESSION_API_KEY, val);
+        var kind = val.indexOf("AQ.") === 0 ? "Vertex Express" : "Gemini";
+        updateConfigUi("Session-only " + kind + " key stored in sessionStorage (not saved to git or disk).", "is-ok");
+      });
+    }
+
+    if (clearKeyBtn) {
+      clearKeyBtn.addEventListener("click", function () {
+        safeStorageSet(window.sessionStorage, SESSION_API_KEY, "");
+        if (keyInput) keyInput.value = "";
+        updateConfigUi("Cleared temporary session API key.", "");
+      });
+    }
+
+    if (testBtn) {
+      testBtn.addEventListener("click", function () {
+        var cfg = getAiConfig();
+        if (!cfg.proxyUrl && !cfg.sessionKey) {
+          updateConfigUi("Enter a Proxy URL or Session Key first before testing.", "is-err");
+          return;
+        }
+        updateConfigUi("Testing AI endpoint (" + cfg.model + ")...", "");
+        var pingRes = runAgentSearch("Data Analyst SQL and Power BI projects");
+        requestAiSynthesis(pingRes, cfg).then(function (out) {
+          updateConfigUi("Connected cleanly via " + (cfg.proxyUrl ? "Proxy URL" : "Session Key") + " (" + out.model + ").", "is-ok");
+        }).catch(function (err) {
+          updateConfigUi("Connection check failed: " + ((err && err.message) || "Unknown error") + ". Local grounded agent remains active.", "is-err");
+        });
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAgentConfig);
+  } else {
+    initAgentConfig();
+  }
+
   function executeQuery(qText) {
     var q = String(qText || "").trim();
     if (!q) return;
     if (feed.querySelector(".agent-welcome")) feed.innerHTML = "";
     var res = runAgentSearch(q);
     renderTurn(res);
+    synthesizeTurnWithAi(res, feed.lastElementChild);
     if (input) input.value = "";
   }
 
