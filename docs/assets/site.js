@@ -1290,7 +1290,7 @@ $$('.zoomable-img, .img-zoom-btn, [data-full]').forEach(function(el){
 
 /* Samples Stepper / Phase Filter with section visibility and live announcements (SM-1, SM-4) */
 var ptSteps=$$('.pt-step'),sItems=$$('.file-item'),fileSections=$$('.file-sec'),samplesLive=$('#samplesLive'),phaseReset=$('#phaseResetBtn');
-function applySamplesPhase(phase){
+function applySamplesPhase(phase,triggerBtn){
   var activePhase=phase||'all';
   ptSteps.forEach(function(b){
     var on=(b.dataset.phase||'all')===activePhase;
@@ -1310,20 +1310,20 @@ function applySamplesPhase(phase){
   });
   if(phaseReset)phaseReset.hidden=(activePhase==='all');
   if(samplesLive){
-    var activeBtn=ptSteps.find(function(b){return (b.dataset.phase||'all')===activePhase;});
-    var label=activeBtn?((activeBtn.querySelector('.pt-name')||activeBtn).textContent.trim()):activePhase;
+    var btn=triggerBtn||ptSteps.find(function(b){return (b.dataset.phase||'all')===activePhase;});
+    var label=btn?(btn.querySelector('.pt-name')||btn).textContent.trim():activePhase;
     samplesLive.textContent='Showing '+matchCount+' deliverables for '+label;
   }
 }
 if(ptSteps.length&&sItems.length){
   ptSteps.forEach(function(btn){
     btn.addEventListener('click',function(){
-      applySamplesPhase(btn.dataset.phase||'all');
+      applySamplesPhase(btn.dataset.phase||'all',btn);
     });
   });
   if(phaseReset){
     phaseReset.addEventListener('click',function(){
-      applySamplesPhase('all');
+      applySamplesPhase('all',ptSteps[0]);
       if(ptSteps[0])ptSteps[0].focus();
     });
   }

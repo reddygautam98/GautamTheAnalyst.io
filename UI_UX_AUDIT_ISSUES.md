@@ -182,3 +182,34 @@
 1. **Accessibility & Functional Bugs:** Add `role="button"`, `tabindex="0"`, keyboard `Enter`/`Space`, and `aria-expanded` to `.peek-card` (**SV-04**); fix `#theme` dynamic `aria-label` (**G-05**); add `flex-shrink: 0` on `.reply-dot-static` (**CT-01**); add `max-height: calc(100vh - 112px); overflow-y: auto` on `.resume-sidebar` (**RS-02**); raise wireframe/badge fonts to `>= 12px` (**H-07, AB-03**) and deepen `.shiny-text` light-mode gradient stops (**H-01**).
 2. **Visual & Layout Cleanup:** Remove overlapping `.steps::after` chevron collision (**H-06, SV-02**); fix `.bgflow` aspect scaling (`preserveAspectRatio="none"` or repeat-contained SVG sizing) in tall sections (**S-03, RS-03**); fix card `border-top` pinched corners (**G-04**); isolate `#marqToggle` with opaque gutter (**H-04**); resolve Project Grid `3×3+1` orphan (`featured`/full-width span or balanced grid, **P-02**) and card row height mismatches (**H-09, P-04**); replace 2 GitHub OG social thumbnails with real project visuals (**P-03**).
 3. **Motion & JS Consolidation:** Remove sticky `.is-focused-card` paragraph locking (**G-03**); deduplicate `pointermove` tilt/spotlight handlers (**G-02**); respect `html.is-anim-paused` across FLIP/lens transitions (**G-06**); replace `<img id="ilbImg">` empty placeholder (**G-07**); tone down CTA `ascii-wave` clutter & light shadow (**H-11**).
+
+
+---
+
+## Resolution & Verification Ledger
+
+**Status:** Resolved across `docs/build.py`, `docs/assets/style.css`, `docs/assets/site.js`, `docs/assets/card-fx.js`, `docs/assets/globe.js`, `docs/assets/projects/gamezone-business-intelligence.png`, `docs/assets/projects/MetaLayer.png`, and the 8 regenerated HTML pages (`built 8`).
+
+- **Global (`G-01` – `G-07`):**
+  - `G-01` / `G-02` / `G-03`: Unified pointer spotlight coordinates to pixels (`px`) in `card-fx.js` / `site.js` / `style.css`; removed click-locking `.is-focused-card` on non-interactive paragraph clicks (`clickOnParagraphTriggeredFocusedCard: 0`) and cleaned dead `has-card-focused` / `has-card-focused-mode` rules.
+  - `G-04`: Removed `transform-style: preserve-3d` and child `translateZ()` transforms inside `overflow: hidden` clipped cards (`preserve3dOnClipped: []` across all 8 pages).
+  - `G-05`: Dynamic `#theme` `aria-label` (`Switch to dark theme` / `Switch to light theme`) and consistent `currentColor` stroke SVG icons between `build.py` and `site.js` for `#theme` and `#menu`.
+  - `G-06`: Motion-pause (`html.is-anim-paused`) now disables Projects FLIP transitions, card tilt, `.lens-glass`, and `.cad-hud` overlays cleanly.
+  - `G-07`: `#ilbImg` mounts dynamically on `openImgLightbox` and unmounts on `closeImgLightbox` (`brokenImgs: 0` across all 32 viewport/theme runs).
+- **Home (`H-01` – `H-12`):**
+  - `H-01`: `.s-dot` sized directly at `24x24px` interactive hit area with centered `::before` dot (`overflowX: False`, `clipped: 0`).
+  - `H-02` / `H-03`: Hero Slide 3 `.api-pipeline` wraps node paths cleanly (`truncated: false` for `/payments/verify`, `webhook.captured`, `Daily Batch Recon`) and keeps `Copy JSON` single-line (`128x44px`).
+  - `H-04` / `H-05`: Marquee toggle updates dynamic `aria-label` (`Pause/Resume marquee animation`) with solid surface gutter outside the fade mask.
+  - `H-06` / `SV-02`: Removed `.steps::before` and `.steps::after` (`travel-packet`) geometry intersecting step card borders; kept inter-card directional arrows.
+  - `H-07` / `H-08`: Raised PayTrack wireframe font floor to `>= 12px` (`smallsBelow12px: 0`) and converted non-functional `Resolve Case` / `Export CSV` `<button disabled>` controls into static mockup spans (`disabledBtns: 0`).
+  - `H-09` – `H-12`: Added non-breaking hyphens (`AS&#8209;IS / TO&#8209;BE`), concise toolkit subtitles, `.exp-label` text toggling (`Key accomplishments & metrics` <-> `Hide accomplishments & metrics`), and restored concentric `.role .node` sizing/alignment.
+- **Projects (`P-01` – `P-04`) & Samples (`S-01` – `S-05`):**
+  - `P-02` / `S-01`: Already resolved by commit `9676f48` (`9` cards in `3x3` grid, PayTrack single sample case study).
+  - `P-01` / `P-03`: Switched Projects `.feat-psr` to `feat-psr-stacked` and replaced GitHub OG thumbnails for `GameZone Business Intelligence` and `MetaLayer` with custom `1200x750` dashboard/architecture PNGs rendered from repo facts.
+  - `S-02` / `S-03` / `S-04` / `S-05`: Fixed `.file-item-featured[hidden]` specificity so phase filtering hides `#bundle` and empty sections (`p1BundleHidden: true`, `p1DataSecHidden: true`), added `#phaseResetBtn`, capped non-hero `.bgflow` height (`min(100%, 720px)`) to stop 113px SVG text magnification, and updated `#sec-diag` heading gradient away from `#ec4899` / `#f472b6`.
+- **Services (`SV-01` – `SV-06`), About (`AB-01` – `AB-03`), Resume (`RS-01` – `RS-03`), Contact (`CT-01` – `CT-04`), 404 (`NF-01`):**
+  - Converted `.peek-handle` to an accessible `<button type="button" aria-expanded>` without nested links, faded underlying card `<p>` cleanly on drawer open, rotated `.peek-handle-arr`, refined light-mode 3D globe contrast (`globe.js`), removed `"NDA Aligned"` from `"A role at my company"` (`CT-04`), removed dead `#printResumeBtn` JS/CSS (`RS-01`), tightened mobile `.about-console` / `.contact-rail` / `.globe-card` padding (`overflowX: False` on `390x844`), and removed duplicate `.ascii-wave` behind `404.html` (`NF-01`).
+- **Verification (Post-Final Edit):**
+  - `unittest discover -s tests -v`: `Ran 5 tests in 0.490s -> OK`.
+  - `verify_all_project_downloads.py`: `76 HTTP 200 OK`, `9` project cards, `0` clipped elements (`1440px` & `390px`).
+  - `verify_fixes_live.py` (Headless Chrome CDP): Verified Slide 3 non-truncation, Wireframe `disabledBtns: 0` & `smallsBelow12px: 0`, `.peek-handle` ARIA/button expansion (`beforeExp: "false"`, `afterExp: "true"`, `nestedLinks: 0`), Samples Phase 1 filter + Grid `overlaps: []`, Contact role scoping pill (`hasNdaAligned: false`), and role expander label toggle.
