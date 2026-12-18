@@ -52,7 +52,7 @@ ICO_LI = '<svg class="ico-li" viewBox="0 0 24 24" width="20" height="20" aria-hi
 ICO_GH = '<svg class="ico-gh" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="12" fill="#24292f"/><circle cx="18" cy="6" r="3" fill="#8b5cf6" fill-opacity="0.4"/><path fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd" d="M12 4C7.58 4 4 7.58 4 12c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0020 12c0-4.42-3.58-8-8-8z"/></svg>'
 ICO_HR = '<svg class="ico-hr" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#00EA64"/><circle cx="19" cy="5" r="2" fill="#facc15"/><path fill="#0b0f19" d="M9.95 8.002h1.805c.061 0 .111.05.111.111v7.767c0 .061-.05.111-.11.111H9.95c-.061 0-.111-.05-.111-.11v-2.87H7.894v2.87c0 .06-.05.11-.11.11H5.976a.11.11 0 01-.11-.11V8.112c0-.06.05-.11.11-.11h1.806c.061 0 .11.05.11.11v2.869H9.84v-2.87c0-.06.05-.11.11-.11zm2.999 0h5.778c.061 0 .111.05.111.11v7.767a.11.11 0 01-.11.112h-5.78a.11.11 0 01-.11-.11V8.111c0-.06.05-.11.11-.11z"/></svg>'
 ICO_LOC = '<svg class="ico-loc" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ef4444" fill-opacity="0.15"/><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#ef4444"/><circle cx="12" cy="9" r="3.5" fill="#ffffff"/><circle cx="12" cy="9" r="1.8" fill="#06b6d4"/></svg>'
-MENU_ICO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="2.5" rx="1.25" fill="#2563eb"/><rect x="3" y="11" width="18" height="2.5" rx="1.25" fill="#8b5cf6"/><rect x="3" y="17" width="18" height="2.5" rx="1.25" fill="#10b981"/></svg>'
+MENU_ICO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>'
 
 def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, max-image-preview:large, max-snippet:-1"):
     url = SITE if path == "index.html" else SITE + path
@@ -221,7 +221,7 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
 <nav class="nav" id="nav" aria-label="Main">{nav}<a href="{p}resume.html" class="nav-resume-btn"{res_cur}>Resume</a></nav>
 <div class="tools">
 <button class="icon-btn" id="animToggle" type="button" aria-label="Pause motion" aria-pressed="false" title="Pause motion"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
-<button class="icon-btn" id="theme" type="button" aria-label="Toggle dark theme" aria-pressed="false" title="Toggle dark theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#1e1b4b" fill-opacity="0.25"/><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#3b82f6"/><circle cx="18" cy="6" r="1.5" fill="#fbbf24"/><circle cx="8" cy="7" r="1" fill="#fde047"/><circle cx="15" cy="17" r="1" fill="#a78bfa"/></svg></button>
+<button class="icon-btn" id="theme" type="button" aria-label="Toggle dark theme" aria-pressed="false" title="Toggle dark theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
 <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation menu">{MENU_ICO}</button>
 </div></div></header><div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 <main id="main" tabindex="-1">
@@ -236,8 +236,7 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
       <button class="icon-btn ilb-close" id="ilbClose" type="button" aria-label="Close image viewer">&times;</button>
     </div>
     <div class="ilb-body">
-      <img id="ilbImg" alt="Full resolution preview" width="1600" height="1000">
-      <p class="ilb-caption" id="ilbCaption"></p>
+      <p class="ilb-caption" id="ilbCaption" hidden></p>
     </div>
   </div>
 </aside>
@@ -516,7 +515,7 @@ def trace():
         <div class="schema-head term-head">
           <div class="term-dots" aria-hidden="true"><span class="t-red"></span><span class="t-yellow"></span><span class="t-green"></span></div>
           <span class="kwd-tag kwd-api">PAYLOAD CONTRACT</span>
-          <span class="mono-meta">application/json &bull; Response schema</span>
+          <span class="mono-meta">application/json</span>
           <button class="btn btn-ghost copy-btn" id="copyJsonBtn" type="button" aria-label="Copy JSON schema" data-target="#schemaJsonCode">Copy JSON</button>
         </div>
         <pre class="schema-json" tabindex="0" role="region" aria-label="JSON Response Schema"><code id="schemaJsonCode">&#123;
@@ -632,7 +631,7 @@ BA_WORKFLOW = [
 ]
 
 PROCESS_WORKFLOW = [
-    ("AS-IS / TO-BE", '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="3" fill="#ef4444"/><path d="M9 12h8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/><polygon points="16 9 20 12 16 15" fill="#10b981"/><circle cx="20" cy="12" r="1.5" fill="#ffffff"/></svg>', "Saved 2 weeks per improvement cycle using Lean and Six Sigma methods"),
+    ("AS&#8209;IS / TO&#8209;BE", '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="3" fill="#ef4444"/><path d="M9 12h8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/><polygon points="16 9 20 12 16 15" fill="#10b981"/><circle cx="20" cy="12" r="1.5" fill="#ffffff"/></svg>', "Saved 2 weeks per improvement cycle using Lean and Six Sigma methods"),
     ("Process Mapping (BPMN / UML)", '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><circle cx="5" cy="5" r="3" fill="#f43f5e"/><polygon points="14 2 17 5 14 8 11 5" fill="#f59e0b"/><rect x="12" y="12" width="7" height="6" rx="1.5" fill="#10b981"/><path d="M8 5h3M14 8v4" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/></svg>', "Mapped AS-IS / TO-BE business processes and UML system flows"),
     ("Root Cause Analysis", '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c026d3" fill-opacity="0.15" stroke="#c026d3" stroke-width="2"/><line x1="6" y1="12" x2="18" y2="12" stroke="#d946ef" stroke-width="2"/><polyline points="10 7 12 12 10 17" stroke="#f59e0b" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="#facc15"/></svg>', "Fishbone &amp; 5-Why root cause analysis on recurring SLA shortfalls"),
     ("Business Rules", '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#2563eb"/><polyline points="14 2 14 8 20 8" fill="#93c5fd"/><path d="M8 14l2.5 2.5 5.5-5.5" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', "Maintained business rules and data dictionaries in Confluence and Excel"),
@@ -670,7 +669,7 @@ def workflow_tiles(items):
         "SQL (Postgres)": "samples/index.html#sql",
         "Power BI &amp; DAX": "samples/index.html#power-bi",
         "Stakeholder Mgmt": "samples/index.html#discovery",
-        "AS-IS / TO-BE": "samples/index.html#process-flow",
+        "AS&#8209;IS / TO&#8209;BE": "samples/index.html#process-flow",
         "Business Rules": "samples/index.html#frd",
         "Data Mapping": "samples/index.html#rest-api",
         "Scope &amp; Impact": "samples/index.html#rtm",
@@ -695,7 +694,7 @@ def paytrack_wireframe_svg():
   <div class="wf-browser">
     <div class="wf-browser-bar">
       <div class="wf-browser-dots"><span class="wf-dot red"></span><span class="wf-dot yellow"></span><span class="wf-dot green"></span></div>
-      <div class="wf-browser-addr"><span>https://ops.paytrack.internal/reconciliation</span></div>
+      <div class="wf-browser-addr"><span>ops.paytrack.internal/reconciliation</span></div>
       <div class="wf-browser-badge">Illustrative Mock-up</div>
     </div>
     <div class="wf-screen">
@@ -711,7 +710,7 @@ def paytrack_wireframe_svg():
       <div class="wf-main">
         <div class="wf-main-head">
           <div><div class="wf-main-title">Reconciliation Exceptions</div><div class="wf-main-sub">FR-005 &bull; Real-time settlement reconciliation (Fictional Sample &bull; Multi-currency USD / INR)</div></div>
-          <div class="wf-main-actions"><button type="button" class="wf-btn" id="wfPauseBtn" aria-label="Pause row cycling" aria-pressed="false">Pause cycle</button><button type="button" class="wf-btn wf-btn-primary" disabled>Resolve Case</button><button type="button" class="wf-btn" disabled>Export CSV</button></div>
+          <div class="wf-main-actions"><button type="button" class="wf-btn" id="wfPauseBtn" aria-label="Pause row cycling" aria-pressed="false">Pause cycle</button><span class="wf-btn wf-btn-primary" aria-hidden="true">Resolve Case</span><span class="wf-btn" aria-hidden="true">Export CSV</span></div>
         </div>
         <div class="wf-kpis">
           <div class="wf-kpi-card"><span class="wf-kpi-val">14.2K</span><span class="wf-kpi-lbl">Daily Txns*</span></div>
@@ -731,10 +730,10 @@ def paytrack_wireframe_svg():
 
 def index():
     toolkit_cards = [
-        ("Business Analysis", "Chronological Lifecycle: Elicitation &rarr; Analysis &rarr; Specs &rarr; Agile &rarr; Sign-off", BA_WORKFLOW),
-        ("Process Analysis &amp; Documentation", "Process Stream: AS-IS Discovery &rarr; Root Cause &rarr; BPMN Modelling &rarr; Specs", PROCESS_WORKFLOW),
-        ("Agile, Testing &amp; Delivery", "Delivery Sprint: SDLC &rarr; Planning &rarr; Testing &rarr; UAT &amp; Release", AGILE_WORKFLOW),
-        ("Technical Skills &amp; Tools", "Toolchain: Design &rarr; APIs &amp; Contracts &rarr; Analysis &amp; BI", TECH_WORKFLOW)
+        ("Business Analysis", "Elicitation &rarr; Analysis &rarr; Specs &rarr; Agile &rarr; Sign-off", BA_WORKFLOW),
+        ("Process Analysis &amp; Documentation", "AS&#8209;IS Discovery &rarr; Root Cause &rarr; BPMN &rarr; Specs", PROCESS_WORKFLOW),
+        ("Agile, Testing &amp; Delivery", "SDLC &rarr; Planning &rarr; Testing &rarr; UAT &amp; Release", AGILE_WORKFLOW),
+        ("Technical Skills &amp; Tools", "Design &rarr; APIs &amp; Contracts &rarr; Analysis &amp; BI", TECH_WORKFLOW)
     ]
     tk = "".join(f'<div class="card kit {rv(i)}"><div class="kit-head"><h3>{g}</h3><span class="kit-sub">{sub}</span></div>{workflow_tiles(wf)}</div>' for i, (g, sub, wf) in enumerate(toolkit_cards))
     return f'''
@@ -803,10 +802,10 @@ def index():
 <section class="sec has-flow" id="experience">{F.seq("e")}<div class="wrap">
 {sh(5, "Experience", "Professional Business Analyst Experience", "Requirements analysis, stakeholder workshops, system integration, and UAT delivery across past roles.")}
 <div class="roles">
-<div class="role {rv(0)}"><div class="node" aria-hidden="true"></div><div class="rbody"><h3>Business Analyst &ndash; Marolix Technology Solutions</h3><div class="org">Marolix Technology Solutions Pvt Ltd &bull; Hyderabad, India</div><ul><li>Aligned 13+ stakeholders across Business, Operations, Product, Compliance and PMO on scope through 20+ requirements workshops, and documented the outcome as BRDs, FRDs, SRS, use cases and BDD acceptance criteria.</li><li>Wrote requirements for 2 payment gateway integrations that Engineering and QA could build and test from: REST API requirements, API documentation, UML workflow diagrams, data models and field-level data mappings (Visio, Lucidchart). Reviewed the API contracts and JSON payloads and tested the APIs in Postman.</li><li>Found 3 recurring SLA breach patterns in 100,000+ transaction records using SQL and Python on Azure, and reported them in Power BI. The findings fed process-improvement actions.</li><li>Coordinated UAT and functional, regression and integration testing across 350+ test cases with QA and Engineering. Logged and triaged defects in JIRA and supported go-live and user training. No critical defects were reported.</li></ul><button class="role-expander" type="button" aria-expanded="false" aria-controls="role-metrics-0"><span>Key accomplishments &amp; metrics</span> <span class="exp-arr" aria-hidden="true">&#9662;</span></button><div class="role-metrics" id="role-metrics-0" hidden><div class="role-metrics-grid"><div><b>100K+</b><span>Transactions validated</span></div><div><b>350+</b><span>Test cases cleared</span></div><div><b>0</b><span>Critical defects</span></div><div><b>12+</b><span>Change requests (2 SAFe releases)</span></div></div></div></div></div>
-<div class="role {rv(1)}"><div class="node" aria-hidden="true"></div><div class="rbody"><h3>Business Analyst &ndash; Vmoksha Technologies</h3><div class="org">Vmoksha Technologies Pvt. Ltd &bull; Bengaluru, India</div><ul><li>Cut error recurrence and rework, saving 2 weeks per cycle. Analyzed AS-IS and TO-BE processes with SQL, fishbone and 5-Why root-cause analysis on recurring SLA shortfalls, and applied Lean and Six Sigma methods.</li></ul><button class="role-expander" type="button" aria-expanded="false" aria-controls="role-metrics-1"><span>Key accomplishments &amp; metrics</span> <span class="exp-arr" aria-hidden="true">&#9662;</span></button><div class="role-metrics" id="role-metrics-1" hidden><div class="role-metrics-grid"><div><b>2 wks</b><span>Cycle time saved</span></div><div><b>5-Why</b><span>Fishbone &amp; SQL RCA</span></div><div><b>Lean / 6&sigma;</b><span>AS-IS &amp; TO-BE mapping</span></div></div></div></div></div>
-<div class="role {rv(2)}"><div class="node" aria-hidden="true"></div><div class="rbody"><h3>Business Analyst &ndash; Iinfocomm IT Services</h3><div class="org">Iinfocomm IT Services Private Limited &bull; Bengaluru, India</div><ul><li>Delivered 3 concurrent modules on time. Ran Three Amigos sessions with Product, Engineering and QA and converted stakeholder needs into functional requirements and BDD acceptance criteria.</li><li>Ran gap analysis across 4 business units and documented functional requirements (SRS), business rules and control requirements in Confluence. Reviewed API contracts against them and maintained the RTM and RACI.</li><li>Coordinated UAT, smoke, sanity and regression testing across 50+ JIRA-tracked test cases with QA and Engineering. The delivered modules had no reported post-launch incidents.</li></ul><button class="role-expander" type="button" aria-expanded="false" aria-controls="role-metrics-2"><span>Key accomplishments &amp; metrics</span> <span class="exp-arr" aria-hidden="true">&#9662;</span></button><div class="role-metrics" id="role-metrics-2" hidden><div class="role-metrics-grid"><div><b>3</b><span>Concurrent modules</span></div><div><b>4</b><span>Business units</span></div><div><b>50+</b><span>JIRA test cases</span></div></div></div></div></div>
-<div class="role {rv(3)}"><div class="node" aria-hidden="true"></div><div class="rbody"><h3>Associate Software Engineer &ndash; Iinfocomm IT Services</h3><div class="org">Iinfocomm IT Services Private Limited &bull; Bengaluru, India</div><ul><li>Took 3 reporting features from elicitation through stakeholder acceptance. Promoted to Business Analyst after 17 months, six months ahead of the expected timeline.</li><li>Defined Power BI reporting requirements, data models and BDD user stories from the input of 15+ Finance and Operations stakeholders.</li><li>Won executive approval for a reporting automation business case projecting 3+ hours of weekly manual-effort savings.</li></ul><button class="role-expander" type="button" aria-expanded="false" aria-controls="role-metrics-3"><span>Key accomplishments &amp; metrics</span> <span class="exp-arr" aria-hidden="true">&#9662;</span></button><div class="role-metrics" id="role-metrics-3" hidden><div class="role-metrics-grid"><div><b>17 mos</b><span>Promoted 6 mos early</span></div><div><b>15+</b><span>Finance &amp; Ops stakeholders</span></div><div><b>3+ hrs</b><span>Weekly savings business case</span></div></div></div></div></div>
+<div class="role {rv(0)}"><div class="node" aria-hidden="true"></div><div class="rbody"><h3>Business Analyst &ndash; Marolix Technology Solutions</h3><div class="org">Marolix Technology Solutions Pvt Ltd &bull; Hyderabad, India</div><ul><li>Aligned 13+ stakeholders across Business, Operations, Product, Compliance and PMO on scope through 20+ requirements workshops, and documented the outcome as BRDs, FRDs, SRS, use cases and BDD acceptance criteria.</li><li>Wrote requirements for 2 payment gateway integrations that Engineering and QA could build and test from: REST API requirements, API documentation, UML workflow diagrams, data models and field-level data mappings (Visio, Lucidchart). Reviewed the API contracts and JSON payloads and tested the APIs in Postman.</li><li>Found 3 recurring SLA breach patterns in 100,000+ transaction records using SQL and Python on Azure, and reported them in Power BI. The findings fed process-improvement actions.</li><li>Coordinated UAT and functional, regression and integration testing across 350+ test cases with QA and Engineering. Logged and triaged defects in JIRA and supported go-live and user training. No critical defects were reported.</li></ul><button class="role-expander" type="button" aria-expanded="false" aria-controls="role-metrics-0"><span class="exp-label">Key accomplishments &amp; metrics</span> <span class="exp-arr" aria-hidden="true">&#9662;</span></button><div class="role-metrics" id="role-metrics-0" hidden><div class="role-metrics-grid"><div><b>100K+</b><span>Transactions validated</span></div><div><b>350+</b><span>Test cases cleared</span></div><div><b>0</b><span>Critical defects</span></div><div><b>12+</b><span>Change requests (2 SAFe releases)</span></div></div></div></div></div>
+<div class="role {rv(1)}"><div class="node" aria-hidden="true"></div><div class="rbody"><h3>Business Analyst &ndash; Vmoksha Technologies</h3><div class="org">Vmoksha Technologies Pvt. Ltd &bull; Bengaluru, India</div><ul><li>Cut error recurrence and rework, saving 2 weeks per cycle. Analyzed AS-IS and TO-BE processes with SQL, fishbone and 5-Why root-cause analysis on recurring SLA shortfalls, and applied Lean and Six Sigma methods.</li></ul><button class="role-expander" type="button" aria-expanded="false" aria-controls="role-metrics-1"><span class="exp-label">Key accomplishments &amp; metrics</span> <span class="exp-arr" aria-hidden="true">&#9662;</span></button><div class="role-metrics" id="role-metrics-1" hidden><div class="role-metrics-grid"><div><b>2 wks</b><span>Cycle time saved</span></div><div><b>5-Why</b><span>Fishbone &amp; SQL RCA</span></div><div><b>Lean / 6&sigma;</b><span>AS-IS &amp; TO-BE mapping</span></div></div></div></div></div>
+<div class="role {rv(2)}"><div class="node" aria-hidden="true"></div><div class="rbody"><h3>Business Analyst &ndash; Iinfocomm IT Services</h3><div class="org">Iinfocomm IT Services Private Limited &bull; Bengaluru, India</div><ul><li>Delivered 3 concurrent modules on time. Ran Three Amigos sessions with Product, Engineering and QA and converted stakeholder needs into functional requirements and BDD acceptance criteria.</li><li>Ran gap analysis across 4 business units and documented functional requirements (SRS), business rules and control requirements in Confluence. Reviewed API contracts against them and maintained the RTM and RACI.</li><li>Coordinated UAT, smoke, sanity and regression testing across 50+ JIRA-tracked test cases with QA and Engineering. The delivered modules had no reported post-launch incidents.</li></ul><button class="role-expander" type="button" aria-expanded="false" aria-controls="role-metrics-2"><span class="exp-label">Key accomplishments &amp; metrics</span> <span class="exp-arr" aria-hidden="true">&#9662;</span></button><div class="role-metrics" id="role-metrics-2" hidden><div class="role-metrics-grid"><div><b>3</b><span>Concurrent modules</span></div><div><b>4</b><span>Business units</span></div><div><b>50+</b><span>JIRA test cases</span></div></div></div></div></div>
+<div class="role {rv(3)}"><div class="node" aria-hidden="true"></div><div class="rbody"><h3>Associate Software Engineer &ndash; Iinfocomm IT Services</h3><div class="org">Iinfocomm IT Services Private Limited &bull; Bengaluru, India</div><ul><li>Took 3 reporting features from elicitation through stakeholder acceptance. Promoted to Business Analyst after 17 months, six months ahead of the expected timeline.</li><li>Defined Power BI reporting requirements, data models and BDD user stories from the input of 15+ Finance and Operations stakeholders.</li><li>Won executive approval for a reporting automation business case projecting 3+ hours of weekly manual-effort savings.</li></ul><button class="role-expander" type="button" aria-expanded="false" aria-controls="role-metrics-3"><span class="exp-label">Key accomplishments &amp; metrics</span> <span class="exp-arr" aria-hidden="true">&#9662;</span></button><div class="role-metrics" id="role-metrics-3" hidden><div class="role-metrics-grid"><div><b>17 mos</b><span>Promoted 6 mos early</span></div><div><b>15+</b><span>Finance &amp; Ops stakeholders</span></div><div><b>3+ hrs</b><span>Weekly savings business case</span></div></div></div></div></div>
 </div>
 <div class="actions"><a class="btn btn-ghost" href="resume.html">Full resume &rarr;</a></div>
 </div></section>
@@ -1114,7 +1113,8 @@ def services():
   <div class="peek-badge">DELIVERABLE SPECIFICATION</div>
   <h3>Requirements packs</h3>
   <p>BRDs, FRDs, data dictionaries and Given/When/Then user stories ready for engineering estimation.</p>
-  <div class="peek-drawer">
+  <div class="peek-drawer" id="peek-drawer-0">
+    <button type="button" class="peek-handle" aria-expanded="false" aria-controls="peek-drawer-0"><span>Inspect sample extract</span><span class="peek-handle-arr" aria-hidden="true">&#8593;</span></button>
     <div class="peek-drawer-header">Sample artifact extract</div>
     <div class="peek-artifact-meta">
       <span class="peek-file-name">01_BRD_PayTrack_Sample.pdf</span>
@@ -1127,7 +1127,8 @@ def services():
   <div class="peek-badge">SYSTEM INTERFACE &amp; WORKFLOW</div>
   <h3>Process &amp; API models</h3>
   <p>BPMN workflows, swimlanes, ERDs and REST API sequence flows that bridge business rules and system design.</p>
-  <div class="peek-drawer">
+  <div class="peek-drawer" id="peek-drawer-1">
+    <button type="button" class="peek-handle" aria-expanded="false" aria-controls="peek-drawer-1"><span>Inspect sample extract</span><span class="peek-handle-arr" aria-hidden="true">&#8593;</span></button>
     <div class="peek-drawer-header">Sample artifact extract</div>
     <div class="peek-artifact-meta">
       <span class="peek-file-name">Payment_API_Sequence.svg</span>
@@ -1140,7 +1141,8 @@ def services():
   <div class="peek-badge">QUALITY &amp; VERIFICATION</div>
   <h3>Traceability &amp; UAT plans</h3>
   <p>Requirements Traceability Matrix (RTM) linking requirements to test cases with acceptance criteria and sign-off tracking.</p>
-  <div class="peek-drawer">
+  <div class="peek-drawer" id="peek-drawer-2">
+    <button type="button" class="peek-handle" aria-expanded="false" aria-controls="peek-drawer-2"><span>Inspect sample extract</span><span class="peek-handle-arr" aria-hidden="true">&#8593;</span></button>
     <div class="peek-drawer-header">Sample artifact extract</div>
     <div class="peek-artifact-meta">
       <span class="peek-file-name">04_RTM_Test_Cases_UAT_Plan_Sample.pdf</span>
@@ -1179,7 +1181,7 @@ def projects():
 <div>
   <span class="cat feat-badge">Featured Case Study &bull; Fictional Sample</span>
   <h3>PayTrack: payment reconciliation, from BRD to UAT</h3>
-  <div class="feat-psr">
+  <div class="feat-psr feat-psr-stacked">
     <div class="psr-cell"><span class="psr-lbl">Problem</span><p>Operations teams manually investigate mismatched payment records across 2 gateways, taking 48 hours to discover SLA breaches.</p></div>
     <div class="psr-cell"><span class="psr-lbl">Role</span><p>Lead BA: Authored BRD, FRD, NFRs, 10 BDD stories, STTM and REST API sequence flows; mapped 8 requirements to 15 test scenarios.</p></div>
     <div class="psr-cell"><span class="psr-lbl">Result</span><p>Specified automated 99.8% reconciliation matching target and 5-minute exception alerting NFR.</p></div>
@@ -1583,6 +1585,7 @@ def samples():
 </div>'''
 
     view_toggle = '''<div class="samples-view-bar">
+  <button type="button" class="phase-reset-btn" id="phaseResetBtn" hidden>Show all phases &times;</button>
   <span class="svb-label">Layout:</span>
   <div class="svb-toggles" role="group" aria-label="Choose layout view">
     <button type="button" class="svb-btn is-active" id="viewList" aria-pressed="true" title="List View"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><rect x="7" y="5" width="14" height="2.5" rx="1.25" fill="#3b82f6"/><rect x="7" y="11" width="14" height="2.5" rx="1.25" fill="#8b5cf6"/><rect x="7" y="17" width="14" height="2.5" rx="1.25" fill="#10b981"/><circle cx="4" cy="6.25" r="1.5" fill="#ef4444"/><circle cx="4" cy="12.25" r="1.5" fill="#f59e0b"/><circle cx="4" cy="18.25" r="1.5" fill="#10b981"/></svg> List</button>
@@ -1689,7 +1692,7 @@ pages = [
 for path, t, d, b, p, cur, ld in pages:
     open(path, "w", encoding="utf-8", newline="\n").write(page(path, t, d, b, p, cur, ld))
 
-NOT_FOUND = f'''<section class="sec notfound-sec has-flow">{F.seq_404("nf")}<div class="ascii-wave notfound-wave" data-ascii-wave data-speed="0.8" aria-hidden="true"><canvas aria-hidden="true"></canvas></div><div class="wrap notfound-wrap">
+NOT_FOUND = f'''<section class="sec notfound-sec has-flow">{F.seq_404("nf")}<div class="wrap notfound-wrap">
 <div class="notfound-badge">404 &bull; MISSING REQUIREMENT</div>
 <h1>Path not found in specification</h1>
 <p class="lead" style="margin-top:16px">Page not found. The requested URL does not match any route or documented artifact in this portfolio.</p>

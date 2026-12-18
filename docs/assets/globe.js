@@ -14,7 +14,7 @@
  */
 import createGlobe from './cobe.js';
 
-(function() {
+(function () {
   'use strict';
 
   var globeCard = document.getElementById('globeCard');
@@ -69,7 +69,7 @@ import createGlobe from './cobe.js';
     str = str.trim();
     if (str.indexOf('#') === 0) {
       var hex = str.slice(1);
-      if (hex.length === 3) hex = hex.split('').map(function(c) { return c + c; }).join('');
+      if (hex.length === 3) hex = hex.split('').map(function (c) { return c + c; }).join('');
       if (hex.length === 6) {
         var num = parseInt(hex, 16);
         return [((num >> 16) & 255) / 255, ((num >> 8) & 255) / 255, (num & 255) / 255];
@@ -85,12 +85,12 @@ import createGlobe from './cobe.js';
   function getThemeColors() {
     var isDark = document.documentElement.dataset.theme === 'dark';
     var cs = window.getComputedStyle(document.documentElement);
-    var bgCol = parseRgb01(cs.getPropertyValue('--bg')) || (isDark ? [11/255, 15/255, 25/255] : [248/255, 250/255, 252/255]);
-    var accentCol = parseRgb01(cs.getPropertyValue('--accent')) || (isDark ? [59/255, 130/255, 246/255] : [37/255, 99/255, 235/255]);
-    var accent2Col = parseRgb01(cs.getPropertyValue('--accent-2')) || (isDark ? [56/255, 189/255, 248/255] : [3/255, 105/255, 161/255]);
+    var bgCol = parseRgb01(cs.getPropertyValue('--bg')) || (isDark ? [11 / 255, 15 / 255, 25 / 255] : [248 / 255, 250 / 255, 252 / 255]);
+    var accentCol = parseRgb01(cs.getPropertyValue('--accent')) || (isDark ? [59 / 255, 130 / 255, 246 / 255] : [37 / 255, 99 / 255, 235 / 255]);
+    var accent2Col = parseRgb01(cs.getPropertyValue('--accent-2')) || (isDark ? [56 / 255, 189 / 255, 248 / 255] : [3 / 255, 105 / 255, 161 / 255]);
 
-    var softCol = parseRgb01(cs.getPropertyValue('--soft')) || (isDark ? [22/255, 32/255, 54/255] : [241/255, 245/255, 249/255]);
-    var lineCol = parseRgb01(cs.getPropertyValue('--line')) || (isDark ? [30/255, 41/255, 59/255] : [226/255, 232/255, 240/255]);
+    var softCol = parseRgb01(cs.getPropertyValue('--soft')) || (isDark ? [22 / 255, 32 / 255, 54 / 255] : [241 / 255, 245 / 255, 249 / 255]);
+    var lineCol = parseRgb01(cs.getPropertyValue('--line')) || (isDark ? [30 / 255, 41 / 255, 59 / 255] : [226 / 255, 232 / 255, 240 / 255]);
 
     if (isDark) {
       return {
@@ -105,18 +105,14 @@ import createGlobe from './cobe.js';
       return {
         dark: 0,
         baseColor: [
-          bgCol[0] * 0.85 + softCol[0] * 0.15,
-          bgCol[1] * 0.88 + softCol[1] * 0.12,
-          bgCol[2] * 0.95 + softCol[2] * 0.05
+          bgCol[0] * 0.72 + accentCol[0] * 0.14,
+          bgCol[1] * 0.80 + accentCol[1] * 0.14,
+          bgCol[2] * 0.92 + accentCol[2] * 0.08
         ],
-        markerColor: accentCol, // Blue 600 (#2563eb)
-        glowColor: [
-          bgCol[0] * 0.95 + softCol[0] * 0.05,
-          bgCol[1] * 0.95 + softCol[1] * 0.05,
-          bgCol[2] * 0.98 + softCol[2] * 0.02
-        ],
-        mapBaseBrightness: 0.08,
-        mapBrightness: 8
+        markerColor: [0.09, 0.28, 0.85], // High-contrast Blue 700
+        glowColor: [0.58, 0.75, 0.98], // Crisp cool azure halo
+        mapBaseBrightness: 0.18,
+        mapBrightness: 9.5
       };
     }
   }
@@ -167,7 +163,7 @@ import createGlobe from './cobe.js';
         glowColor: colors.glowColor,
         markers: MARKERS,
         scale: scale,
-        onRender: function(state) {
+        onRender: function (state) {
           var c = cachedColors || getThemeColors();
           state.dark = c.dark;
           state.baseColor = c.baseColor;
@@ -211,7 +207,7 @@ import createGlobe from './cobe.js';
       if (!shouldRun()) {
         globeInstance.render();
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   function loop(timestamp) {
@@ -254,17 +250,17 @@ import createGlobe from './cobe.js';
   }
 
   // Pointer interactions (mouse and touch drag)
-  canvas.addEventListener('pointerdown', function(e) {
+  canvas.addEventListener('pointerdown', function (e) {
     pointerInteracting = true;
     pointerStartX = e.clientX;
     pointerStartY = e.clientY;
     phiStart = targetPhi;
     thetaStart = targetTheta;
-    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) { }
     globeCard.classList.add('is-dragging');
   });
 
-  canvas.addEventListener('pointermove', function(e) {
+  canvas.addEventListener('pointermove', function (e) {
     if (!pointerInteracting) return;
     var deltaX = e.clientX - pointerStartX;
     var deltaY = e.clientY - pointerStartY;
@@ -283,7 +279,7 @@ import createGlobe from './cobe.js';
   function stopPointer(e) {
     if (pointerInteracting) {
       pointerInteracting = false;
-      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) { }
       globeCard.classList.remove('is-dragging');
     }
   }
@@ -292,7 +288,7 @@ import createGlobe from './cobe.js';
   canvas.addEventListener('pointercancel', stopPointer);
 
   // Wheel zoom with clamping
-  globeCard.addEventListener('wheel', function(e) {
+  globeCard.addEventListener('wheel', function (e) {
     if (e.target === canvas) {
       e.preventDefault();
       var zoomDelta = e.deltaY * -0.0015;
@@ -305,12 +301,12 @@ import createGlobe from './cobe.js';
 
   // Reset button: smooth pan back to Bengaluru
   if (resetBtn) {
-    resetBtn.addEventListener('click', function() {
+    resetBtn.addEventListener('click', function () {
       targetPhi = BENGALURU_PHI;
       targetTheta = BENGALURU_THETA;
       targetScale = 1.0;
       resetBtn.classList.add('is-active');
-      setTimeout(function() {
+      setTimeout(function () {
         resetBtn.classList.remove('is-active');
       }, 400);
       checkState();
@@ -328,7 +324,7 @@ import createGlobe from './cobe.js';
   document.addEventListener('visibilitychange', checkState);
 
   // Sync theme changes with MutationObserver on data-theme
-  var themeObserver = new MutationObserver(function() {
+  var themeObserver = new MutationObserver(function () {
     cachedColors = getThemeColors();
     if (globeInstance) {
       renderFrame(1 / 60);
@@ -337,22 +333,22 @@ import createGlobe from './cobe.js';
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
 
   // WebGL context lost & restored resilience
-  canvas.addEventListener('webglcontextlost', function(e) {
+  canvas.addEventListener('webglcontextlost', function (e) {
     e.preventDefault();
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
     }
   });
-  canvas.addEventListener('webglcontextrestored', function() {
+  canvas.addEventListener('webglcontextrestored', function () {
     initGlobe();
     checkState();
   });
 
   // IntersectionObserver: pause rendering offscreen
   if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
         isVisible = entry.isIntersecting;
         checkState();
       });
@@ -365,23 +361,23 @@ import createGlobe from './cobe.js';
 
   // Window resize handler
   var resizeTimer;
-  window.addEventListener('resize', function() {
+  window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function() {
+    resizeTimer = setTimeout(function () {
       var newW = canvas.clientWidth;
       var newH = canvas.clientHeight;
       if (newW && newH && globeInstance) {
         canvas.width = newW * dpr;
         canvas.height = newH * dpr;
         if (typeof globeInstance.resize === 'function') {
-          try { globeInstance.resize(); } catch (_) {}
+          try { globeInstance.resize(); } catch (_) { }
         }
         renderFrame(1 / 60);
       }
     }, 150);
   });
 
-  window.addEventListener('pagehide', function() {
+  window.addEventListener('pagehide', function () {
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
@@ -391,7 +387,7 @@ import createGlobe from './cobe.js';
   });
 
   // Expose rafId state checker for verification/tests
-  window._getGlobeRafId = function() { return rafId; };
+  window._getGlobeRafId = function () { return rafId; };
 
   // Initialize
   initGlobe();
