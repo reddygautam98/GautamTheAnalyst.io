@@ -288,6 +288,7 @@ def tags(l): return '<ul class="tags">' + "".join(f"<li>{t}</li>" for t in l) + 
 # ---------------------------------------------------------------- projects
 GHIMG = "https://opengraph.githubassets.com/1/reddygautam98/"
 PROJECTS = [
+ ("case-study", "Executed BA Case Study \u2022 9.6 / 10 Audit", "Data-Driven Payment Gateway Requirements & Integration", "Analyzed 99,441 orders in DuckDB and Snowflake (6/6 pytest passed), specified BR-01..06, FR-01..10, OpenAPI 3.0 and PG DDL, and modeled R$ 53,271 Net Y1 ROI.", ["Requirements", "OpenAPI 3.0", "SQL & Python", "UAT"], GH + "Data-Driven-Payment-Gateway-Requirements"),
  ("analytics", "Personal Analytics Project", "Sales Data Analysis", "SQL analysis of product performance, sales by region, and high-value first-quarter transactions.", ["SQL"], GH + "Sales-data-analysis"),
  ("analytics", "Personal Analytics Project", "Loan Data Analytics", "SQL financial analysis covering loan interest rates, loan grades, default patterns and state-level risk trends.", ["SQL", "Finance"], GH + "Loan-data-analytics"),
  ("analytics", "Personal Analytics Project", "Sales Forecasting Report", "Excel reporting on monthly profit trends, sales performance and shipment metrics across business units.", ["Reporting"], GH + "Sales-Forecasting-Report"),
@@ -300,6 +301,13 @@ PROJECTS = [
 ]
 
 PROJECT_FILES = {
+    "Data-Driven-Payment-Gateway-Requirements": [
+        ("samples/ddpg/W5-3_Executive_Summary.pdf", "Exec Summary PDF", "pdf", True),
+        ("samples/ddpg/DDPG_Complete_Case_Study_Pack.zip", "Complete Pack (.zip)", "zip", True),
+        ("samples/ddpg/W4-2_openapi.yaml", "OpenAPI (.yaml)", "api", True),
+        ("samples/ddpg/W4-2_Database_Schema.sql", "SQL DDL (.sql)", "sql", True),
+        ("samples/ddpg/W4-4_UAT_Plan_24_Test_Cases.csv", "24 UAT Cases (.csv)", "csv", True),
+    ],
     "Sales-data-analysis": [
         ("samples/projects/Sales-data-analysis/Sales_Data_Analysis_Brief.pdf", "Brief PDF", "pdf", True),
         ("samples/projects/Sales-data-analysis/Sales_Data_SQL_Scripts.zip", "50 SQL Scripts (.zip)", "zip", True),
@@ -346,6 +354,7 @@ PROJECT_FILES = {
 }
 
 PROJECT_META = {
+    "Data-Driven-Payment-Gateway-Requirements": ("Analyzed 99,441 orders (DuckDB/Snowflake) &amp; authored BR-01..06, FR-01..10, OpenAPI 3.0 &amp; PG DDL", "SQL, Python, OpenAPI 3.0, BPMN", "Gateway failover &gt;= R$ 302.80, split-pay recovery &amp; modeled R$ 53,271 Net Y1 ROI"),
     "Sales-data-analysis": ("Regional sales and product data analysis", "PostgreSQL, Aggregate Queries", "Summary tables of top revenue drivers and regional patterns"),
     "Loan-data-analytics": ("Loan risk and repayment profiling", "SQL, Risk Analysis", "Identified risk patterns across loan grades and terms"),
     "Sales-Forecasting-Report": ("Monthly profit and sales trend analysis", "Excel, Business Reporting", "Structured quarterly metrics for operational planning"),
@@ -361,6 +370,7 @@ _n = itertools.count()
 def repo_of(u): return u[len(GH):].split("/")[0]
 
 LOCAL_PROJECT_IMAGES = {
+    "Data-Driven-Payment-Gateway-Requirements": "assets/projects/Data-Driven-Payment-Gateway-Requirements.png",
     "Sales-data-analysis": "assets/projects/Sales-data-analysis.jpg",
     "Loan-data-analytics": "assets/projects/Loan-data-analytics.jpg",
     "Sales-Forecasting-Report": "assets/projects/Sales-Forecasting-Report.jpg",
@@ -390,7 +400,7 @@ def pcard(c, i=0, base=0.0):
 <div class="pcard-meta-row"><span class="pcard-meta-label">Tools:</span><span>{tls}</span></div>
 <div class="pcard-meta-row"><span class="pcard-meta-label">Outcome:</span><span>{outc}</span></div>
 </div>'''
-    sample_href = "samples/index.html#power-bi" if repo == "Hr-data-analysis" else ""
+    sample_href = "samples/index.html#ddpg" if k == "case-study" else ("samples/index.html#power-bi" if repo == "Hr-data-analysis" else "")
     extra_link = f'<a class="more" href="{sample_href}" style="color:var(--accent-2)">BA deliverables &rarr;</a>' if sample_href else ""
     dl_items = PROJECT_FILES.get(repo, [])
     dl_btns = "".join(
@@ -399,7 +409,9 @@ def pcard(c, i=0, base=0.0):
     )
     dl_bar = f'<div class="pcard-downloads" role="group" aria-label="Downloadable files for {esc(t)}">{dl_btns}</div>' if dl_btns else ""
     foot_html = f'<div class="pcard-foot"><div class="pcard-foot-links"><a class="more" href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{lbl}">GitHub URL &#8599;<span class="sr-only"> (opens in new tab)</span></a>{extra_link}</div>{dl_bar}</div>'
-    return f'''<article class="card pcard magic-card {rv(i, base)}" data-cat="{k}"><div class="thumb browser-frame"><div class="bf-bar" aria-hidden="true"><span class="bf-dot red"></span><span class="bf-dot yellow"></span><span class="bf-dot green"></span><span class="bf-url">{repo}</span></div><div class="bf-viewport"><span class="ph">{F.mini("m" + str(next(_n)))}<em>{esc(t)}</em></span>{img}</div></div><div class="pbody"><span class="project-transparency-badge">Repository Sample</span><span class="cat">{esc(cat)}</span><h3>{esc(t)}</h3><p>{d}</p>{meta_html}{tags(tg)}{foot_html}</div></article>'''
+    lead_cls = " pcard-lead" if k == "case-study" else ""
+    badge_html = '<span class="project-transparency-badge badge-executed">Executed GitHub Case Study</span>' if k == "case-study" else '<span class="project-transparency-badge">Repository Sample</span>'
+    return f'''<article class="card pcard{lead_cls} magic-card {rv(i, base)}" data-cat="{k}"><div class="thumb browser-frame"><div class="bf-bar" aria-hidden="true"><span class="bf-dot red"></span><span class="bf-dot yellow"></span><span class="bf-dot green"></span><span class="bf-url">{repo}</span></div><div class="bf-viewport"><span class="ph">{F.mini("m" + str(next(_n)))}<em>{esc(t)}</em></span>{img}</div></div><div class="pbody">{badge_html}<span class="cat">{esc(cat)}</span><h3>{esc(t)}</h3><p>{d}</p>{meta_html}{tags(tg)}{foot_html}</div></article>'''
 
 TRACE = [
     ("BR-01", "Single operational view", ["FR-002", "FR-004"], ["US-01", "US-03"], ["TC-001", "TC-002"]),
@@ -751,7 +763,7 @@ def ddpg_feature_card(wrapper_style="margin-top:24px"):
 </div>
 <div class="feat-side">
   <div class="thumb browser-frame">
-    <div class="bf-bar" aria-hidden="true"><span class="bf-dot red"></span><span class="bf-dot yellow"></span><span class="bf-dot green"></span><span class="bf-url">ops.ddpg.internal/to-be-flow</span></div>
+    <div class="bf-bar" aria-hidden="true"><span class="bf-dot red"></span><span class="bf-dot yellow"></span><span class="bf-dot green"></span><span class="bf-url">github.com/reddygautam98/Data-Driven-Payment-Gateway-Requirements</span></div>
     <div class="bf-viewport">
       <a class="feat-img" href="assets/projects/Data-Driven-Payment-Gateway-Requirements.png" data-full="assets/projects/Data-Driven-Payment-Gateway-Requirements.png" data-caption="TO-BE Dual-Gateway Payment &amp; 3-Way Reconciliation Flow (Fixes P1-P7)" aria-label="Open the TO-BE payment flow diagram in high-resolution lightbox" title="Click to inspect high-resolution diagram"><img src="samples/ddpg/W4-3_TO-BE_Payment_Flow_Figma.svg" alt="TO-BE Dual-Gateway Payment and Reconciliation Flow BPMN diagram" width="1760" height="1060" loading="lazy"><span class="feat-zoom-hint" aria-hidden="true">{ZOOM_ICO} Click or tap to expand TO-BE Flow</span></a>
     </div>
@@ -812,8 +824,9 @@ def index():
 <ol class="steps">{make_steps(METHOD_STEPS)}</ol></div></section>
 
 <section class="sec has-flow" id="work">{F.erd("w")}<div class="wrap">
-{sh(3, "Selected work", "Case studies and projects", "Fictional and executed end-to-end BA case studies, plus personal analytics and data projects.")}
-<div class="feature {rv(0)}">
+{sh(3, "Selected work", "Case studies and projects", "Executed payment gateway BA case study, fictional end-to-end BA sample, and personal analytics and data projects.")}
+{ddpg_feature_card("")}
+<div class="feature {rv(0)}" style="margin-top:24px">
 {paytrack_wireframe_svg()}
 <div><span class="cat feat-badge">Illustrative Case Study &bull; Fictional Sample</span><h3>PayTrack: payment reconciliation, from BRD to UAT</h3>
 <div class="feat-psr feat-psr-stacked">
@@ -824,11 +837,10 @@ def index():
 <div class="disclaimer"><b>Fictional sample.</b> * Illustrative targets and metrics for the PayTrack case study scenario. No executed-test evidence is claimed.</div>
 <div class="actions"><a class="btn btn-primary" href="samples/index.html">View case study artifacts &rarr;</a></div></div>
 </div>
-{ddpg_feature_card("margin-top:24px")}
 <div class="grid g3" style="margin-top:24px">
-{pcard(PROJECTS[0], 0, 0.0)}
-{pcard(PROJECTS[1], 1, 0.07)}
-{pcard(PROJECTS[2], 2, 0.14)}
+{pcard(PROJECTS[1], 0, 0.0)}
+{pcard(PROJECTS[2], 1, 0.07)}
+{pcard(PROJECTS[3], 2, 0.14)}
 </div>
 <div class="actions rv" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href="samples/index.html#ddpg">Explore Payment Gateway Case Study &rarr;</a><a class="btn btn-ghost" href="projects.html">View all 10 projects &rarr;</a></div>
 </div></section>
@@ -1204,6 +1216,7 @@ def projects():
     chips = f'<button class="chip is-active" id="all" type="button" data-f="all" aria-pressed="true">All ({len(PROJECTS)})</button>' + "".join(
         f'<button class="chip" id="{k}" type="button" data-f="{k}" aria-pressed="false">{n} ({cat_counts.get(k, 0)})</button>'
         for k, n in [
+            ("case-study", "BA Case Study"),
             ("analytics", "Analytics"),
             ("bi", "Business intelligence"),
             ("data", "Data engineering"),
@@ -1211,11 +1224,14 @@ def projects():
             ("writing", "Writing")
         ]
     )
-    cards = "".join(pcard(c, i % 3, 0.0) for i, c in enumerate(PROJECTS))
+    lead_card = pcard(PROJECTS[0], 0, 0.0)
+    repo_cards = "".join(pcard(c, i % 3, 0.0) for i, c in enumerate(PROJECTS[1:]))
+    cards = lead_card + repo_cards
     return head("Projects", "Business analyst projects: practical analysis, visible work.", "Ten technical portfolio projects across data-driven BA case studies, SQL analytics, business intelligence, data pipelines, and the PayTrack case study demonstrating BRD, FRD, NFRs, STTM, and RTM traceability.", F.seq("pj")) + f'''
 <section class="sec sec--first has-flow" data-bg-anim="dotmatrix">{F.seq_projects("pj1")}<div class="wrap">
 <div class="sec-head {rv(0)}"><span class="eyebrow">01 &bull; Case Studies</span><h2>Featured case studies</h2></div>
-<div class="feat-stage-wrap">
+{ddpg_feature_card("")}
+<div class="feat-stage-wrap" style="margin-top:28px">
 <div class="feature featured-paytrack rv" data-tilt>
 <div>
   <span class="cat feat-badge">Featured Case Study &bull; Fictional Sample</span>
@@ -1249,16 +1265,14 @@ def projects():
 </div>
 </div>
 
-{ddpg_feature_card("margin-top:28px")}
-
-<div class="sec-head rv" style="--d:0.07s;margin-top:56px"><span class="eyebrow">02 &bull; Repositories</span><h2>Project portfolio</h2><p>Nine additional technical repositories across SQL analytics, dashboards, and data workflows (alongside the executed Dual-Gateway Payment Requirements case study above).</p></div>
+<div class="sec-head rv" style="--d:0.07s;margin-top:56px"><span class="eyebrow">02 &bull; Repositories</span><h2>Project portfolio</h2><p>All {len(PROJECTS)} portfolio repositories and executed case studies across requirements engineering, SQL analytics, dashboards, and data workflows.</p></div>
 <div class="filter-wrapper rv">
   <div class="filters" role="group" aria-label="Filter projects">
     <span class="filter-pill" id="filterPill" aria-hidden="true"></span>
     {chips}
   </div>
 </div>
-<p class="muted small" id="count" aria-live="polite">Showing 9 of 9 projects</p>
+<p class="muted small" id="count" aria-live="polite">Showing {len(PROJECTS)} of {len(PROJECTS)} projects</p>
 <div class="grid g3" id="pgrid">{cards}</div>
 <div class="disclaimer rv" style="margin-top:32px"><b>Portfolio transparency.</b> These are personal portfolio repositories and prototypes, not paid client engagements. Each repository&rsquo;s README contains the exact specifications and source files.</div>
 </div></section>
@@ -1737,8 +1751,7 @@ LD_ABOUT = ldscript({"@type": "ProfilePage", "url": SITE + "about.html", "name":
 LD_SERVICES = ldscript({"@type": "ProfessionalService", "name": "Gautam Reddy - Business Analysis Services", "url": SITE + "services.html", "provider": {"@id": PERSON_ID},
     "areaServed": "Worldwide (remote) and Bengaluru, India", "serviceType": [item[0] for item in SERV]}, crumbs("Services", "services.html"))
 LD_PROJECTS = ldscript({"@type": "CollectionPage", "url": SITE + "projects.html", "name": "Business analyst projects", "mainEntity": {"@type": "ItemList", "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Data-Driven Payment Gateway Requirements", "url": GH + "Data-Driven-Payment-Gateway-Requirements"}] + [
-    {"@type": "ListItem", "position": i + 2, "name": c[2], "url": c[5]} for i, c in enumerate(PROJECTS)]}}, crumbs("Projects", "projects.html"))
+    {"@type": "ListItem", "position": i + 1, "name": c[2], "url": c[5]} for i, c in enumerate(PROJECTS)]}}, crumbs("Projects", "projects.html"))
 LD_RESUME = ldscript({"@type": "ProfilePage", "url": SITE + "resume.html", "name": "Gautam Reddy resume", "mainEntity": {"@id": PERSON_ID}}, crumbs("Resume", "resume.html"))
 LD_CONTACT = ldscript({"@type": "ContactPage", "url": SITE + "contact.html", "name": "Contact Gautam Reddy", "mainEntity": {"@id": PERSON_ID}}, crumbs("Contact", "contact.html"))
 LD_SAMPLES = ldscript({"@type": "CollectionPage", "url": SITE + "samples/index.html", "name": "PayTrack BA sample documents (fictional)", "author": {"@id": PERSON_ID}},

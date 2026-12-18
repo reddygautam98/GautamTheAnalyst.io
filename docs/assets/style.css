@@ -4982,9 +4982,52 @@ p,li{text-wrap:pretty}
   border-radius: 4px;
   background: var(--soft);
   border: 1px solid var(--line);
-  font: 500 max(11px, .72rem) var(--mono);
+  font: 500 max(12px, .75rem) var(--mono);
   color: var(--muted);
   margin-bottom: 6px;
+}
+.project-transparency-badge.badge-executed {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+  font-weight: 600;
+}
+[data-theme=dark] .project-transparency-badge.badge-executed {
+  background: #064e3b;
+  border-color: #10b981;
+  color: #a7f3d0;
+}
+@media (min-width: 721px) {
+  .pcard.pcard-lead:not([hidden]) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: stretch;
+  }
+  .pcard.pcard-lead .thumb.browser-frame {
+    height: 100%;
+    min-height: 290px;
+    aspect-ratio: auto;
+    border-radius: 12px 0 0 12px;
+    border: 0;
+    border-right: 1px solid var(--line);
+  }
+  .pcard.pcard-lead .pbody {
+    padding: 24px 28px;
+  }
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .pcard.pcard-lead:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pcard.pcard-lead .thumb.browser-frame {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px 12px 0 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
 }
 
 /* 8. Resume: Skills Match Quick Filter & Sticky Sidebar */
