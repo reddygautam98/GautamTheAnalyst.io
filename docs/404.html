@@ -31,15 +31,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap">
-<link rel="stylesheet" href="assets/style.css?v=099ad697">
+<link rel="stylesheet" href="assets/style.css?v=100d3440">
 </head>
-<body>
+<body data-root="">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="./"><img src="assets/mark.svg" alt="" aria-hidden="true" width="30" height="30">Gautam Reddy</a>
 <nav class="nav" id="nav" aria-label="Main"><a href="projects.html">Projects</a><a href="samples/index.html">BA samples</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="resume.html" class="nav-resume-btn">Resume</a></nav>
 <div class="tools">
+<button class="agent-trigger-btn" id="agentTrigger" type="button" aria-haspopup="dialog" aria-controls="agentModal" aria-label="Search portfolio with AI Agent (Ctrl+K)" title="Ask Portfolio Agent (Ctrl+K)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><circle cx="19" cy="19" r="2"/></svg><span class="agent-trigger-lbl">Ask AI</span><kbd class="agent-kbd" aria-hidden="true">Ctrl K</kbd></button>
 <button class="icon-btn" id="animToggle" type="button" aria-label="Pause motion" aria-pressed="false" title="Pause motion"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
 <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark theme" aria-pressed="false" title="Toggle dark theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
 <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
@@ -86,6 +87,27 @@
     </div>
   </div>
 </aside>
+<aside id="agentModal" class="agent-modal" role="dialog" aria-modal="true" aria-labelledby="agentTitle" data-lenis-prevent hidden>
+  <div class="agent-backdrop" id="agentBackdrop" aria-hidden="true"></div>
+  <div class="agent-dialog">
+    <div class="agent-head">
+      <div class="agent-head-l">
+        <span class="agent-spark-pill">&#10022; Agentic AI Search</span>
+        <h2 id="agentTitle">Portfolio &amp; Project Discovery Agent</h2>
+      </div>
+      <div class="agent-head-actions">
+        <button class="btn btn-sm btn-ghost" id="agentClear" type="button">Reset</button>
+        <button class="icon-btn" id="agentClose" type="button" aria-label="Close AI Agent search">&times;</button>
+      </div>
+    </div>
+    <div class="agent-feed" id="agentFeed" aria-live="polite" data-lenis-prevent></div>
+    <form class="agent-foot-form" id="agentForm">
+      <label class="sr-only" for="agentInput">Ask the Portfolio Agent to find projects or deliverables</label>
+      <input id="agentInput" type="search" placeholder="Ask e.g. Show Data Analyst SQL projects, Payment Gateway BRD, Power BI..." autocomplete="off">
+      <button class="btn btn-primary btn-sm" type="submit">Ask Agent &rarr;</button>
+    </form>
+  </div>
+</aside>
 <footer class="site-footer"><div class="wrap foot">
 <div class="foot-main">
   <div class="foot-copy">&copy; <span data-year>2026</span> Gautam Reddy &bull; Business Analyst, Bengaluru, India (IST / UTC+5:30).<br>Sample artifacts on this site are fictional and are labelled as such.</div>
@@ -104,6 +126,8 @@
 
 <script src="assets/vendor/lenis.min.js?v=35780133" defer></script>
 <script src="assets/site.js?v=3406038b" defer></script>
+<script src="assets/agent-index.js?v=9f53afd8" defer></script>
+<script src="assets/agent-search.js?v=8eb69199" defer></script>
 
 <script src="assets/card-fx.js?v=5d006459" defer></script>
 </body>

@@ -213,13 +213,14 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{p}assets/style.css?v={asset_hash('assets/style.css')}">
 {ld}</head>
-<body>
+<body data-root="{p}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="{home}"><img src="{p}assets/mark.svg" alt="" aria-hidden="true" width="30" height="30">Gautam Reddy</a>
 <nav class="nav" id="nav" aria-label="Main">{nav}<a href="{p}resume.html" class="nav-resume-btn"{res_cur}>Resume</a></nav>
 <div class="tools">
+<button class="agent-trigger-btn" id="agentTrigger" type="button" aria-haspopup="dialog" aria-controls="agentModal" aria-label="Search portfolio with AI Agent (Ctrl+K)" title="Ask Portfolio Agent (Ctrl+K)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><circle cx="19" cy="19" r="2"/></svg><span class="agent-trigger-lbl">Ask AI</span><kbd class="agent-kbd" aria-hidden="true">Ctrl K</kbd></button>
 <button class="icon-btn" id="animToggle" type="button" aria-label="Pause motion" aria-pressed="false" title="Pause motion"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
 <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark theme" aria-pressed="false" title="Toggle dark theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
 <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation menu">{MENU_ICO}</button>
@@ -240,6 +241,27 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
     </div>
   </div>
 </aside>
+<aside id="agentModal" class="agent-modal" role="dialog" aria-modal="true" aria-labelledby="agentTitle" data-lenis-prevent hidden>
+  <div class="agent-backdrop" id="agentBackdrop" aria-hidden="true"></div>
+  <div class="agent-dialog">
+    <div class="agent-head">
+      <div class="agent-head-l">
+        <span class="agent-spark-pill">&#10022; Agentic AI Search</span>
+        <h2 id="agentTitle">Portfolio &amp; Project Discovery Agent</h2>
+      </div>
+      <div class="agent-head-actions">
+        <button class="btn btn-sm btn-ghost" id="agentClear" type="button">Reset</button>
+        <button class="icon-btn" id="agentClose" type="button" aria-label="Close AI Agent search">&times;</button>
+      </div>
+    </div>
+    <div class="agent-feed" id="agentFeed" aria-live="polite" data-lenis-prevent></div>
+    <form class="agent-foot-form" id="agentForm">
+      <label class="sr-only" for="agentInput">Ask the Portfolio Agent to find projects or deliverables</label>
+      <input id="agentInput" type="search" placeholder="Ask e.g. Show Data Analyst SQL projects, Payment Gateway BRD, Power BI..." autocomplete="off">
+      <button class="btn btn-primary btn-sm" type="submit">Ask Agent &rarr;</button>
+    </form>
+  </div>
+</aside>
 <footer class="site-footer"><div class="wrap foot">
 <div class="foot-main">
   <div class="foot-copy">&copy; <span data-year>2026</span> Gautam Reddy &bull; Business Analyst, Bengaluru, India (IST / UTC+5:30).<br>Sample artifacts on this site are fictional and are labelled as such.</div>
@@ -258,6 +280,8 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
 
 <script src="{p}assets/vendor/lenis.min.js?v={asset_hash('assets/vendor/lenis.min.js')}" defer></script>
 <script src="{p}assets/site.js?v={asset_hash('assets/site.js')}" defer></script>
+<script src="{p}assets/agent-index.js?v={asset_hash('assets/agent-index.js')}" defer></script>
+<script src="{p}assets/agent-search.js?v={asset_hash('assets/agent-search.js')}" defer></script>
 {extra_scripts}
 </body>
 </html>'''
@@ -784,6 +808,27 @@ def ddpg_feature_card(wrapper_style="margin-top:24px"):
 </div>
 </div>'''
 
+def agent_inline_bar(input_id="inlineAgentInput", title="Search Portfolio by AI Agent", sub="Ask naturally for Data Analyst SQL work, Power BI dashboards, Payment Gateway specs, BRDs, or UAT evidence."):
+    return f'''<div class="agent-inline-bar rv" role="search" aria-label="Search portfolio with AI Agent">
+  <div class="agent-inline-head">
+    <span class="agent-inline-title"><span class="agent-spark-pill">&#10022; AI Agent</span> {title}</span>
+    <span class="agent-inline-sub">{sub}</span>
+  </div>
+  <form class="agent-inline-form">
+    <label class="sr-only" for="{input_id}">{title}</label>
+    <input id="{input_id}" type="search" placeholder="Try: Show Data Analyst projects &amp; SQL work, Payment Gateway BRD, Power BI..." autocomplete="off">
+    <button class="btn btn-primary btn-sm" type="submit">Search by Agent &rarr;</button>
+  </form>
+  <div class="agent-inline-chips">
+    <span class="agent-chip-lbl">Quick prompts:</span>
+    <button type="button" class="agent-chip" data-open-agent="Show Data Analyst projects and SQL work">Data Analyst / SQL</button>
+    <button type="button" class="agent-chip" data-open-agent="Power BI dashboards and forecasting reports">Power BI &amp; Excel</button>
+    <button type="button" class="agent-chip" data-open-agent="Payment Gateway integration OpenAPI and BRD">Payment Gateway Case Study</button>
+    <button type="button" class="agent-chip" data-open-agent="Business Analyst BRD FRD STTM and RTM samples">BA Docs &amp; STTM</button>
+    <button type="button" class="agent-chip" data-open-agent="UAT test cases and QA validation work">UAT &amp; Testing</button>
+  </div>
+</div>'''
+
 def index():
     toolkit_cards = [
         ("Business Analysis", "Elicitation &rarr; Analysis &rarr; Specs &rarr; Agile &rarr; Sign-off", BA_WORKFLOW),
@@ -831,6 +876,7 @@ def index():
 
 <section class="sec has-flow" id="work">{F.erd("w")}<div class="wrap">
 {sh(3, "Selected work", "Case studies and projects", "Executed payment gateway BA case study, fictional end-to-end BA sample, and personal analytics and data projects.")}
+{agent_inline_bar("homeAgentInput", "Search Projects &amp; Case Studies by AI Agent", "Looking for Data Analyst, SQL, Power BI, or Business Analyst demos? Ask the Portfolio Agent to surface exact matching projects and files.")}
 {ddpg_feature_card("")}
 <div class="feature {rv(0)}" style="margin-top:24px">
 {paytrack_wireframe_svg()}
@@ -1272,6 +1318,7 @@ def projects():
 </div>
 
 <div class="sec-head rv" style="--d:0.07s;margin-top:56px"><span class="eyebrow">02 &bull; Repositories</span><h2>Project portfolio</h2><p>All {len(PROJECTS)} portfolio repositories and executed case studies across requirements engineering, SQL analytics, dashboards, and data workflows.</p></div>
+{agent_inline_bar("projAgentInput", "Find Matching Demo Projects by AI Agent", "Type a role (Data Analyst, Business Analyst, BI) or tool (SQL, DuckDB, Power BI, OpenAPI) to pull instant project cards and downloads.")}
 <div class="filter-wrapper rv">
   <div class="filters" role="group" aria-label="Filter projects">
     <span class="filter-pill" id="filterPill" aria-hidden="true"></span>
@@ -1733,6 +1780,7 @@ def samples():
 <div class="disclaimer rv" style="margin:0 0 24px"><b>Sample work &amp; transparency.</b> This page includes both the fictional <b>PayTrack</b> BA deliverable suite and the executed <b>Data-Driven Payment Gateway Requirements</b> case study (real Kaggle Olist customer keys paired with simulated order &amp; settlement layers; ROI figures are modeled estimates).</div>
 {timeline}
 {jump_bar}
+{agent_inline_bar("samplesAgentInput", "Locate Deliverables &amp; Templates by AI Agent", "Ask for BRD, FRD, STTM mapping, SQL validation queries, OpenAPI 3.0 contracts, Excel ROI, or 24-case UAT plans.")}
 <div class="samples-ctrl-row rv">{legend}{view_toggle}</div>
 
 <div class="file-sec" id="sec-ddpg">
@@ -1790,6 +1838,214 @@ LD_SAMPLES = ldscript({"@type": "CollectionPage", "url": SITE + "samples/index.h
     {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": "BA samples", "item": SITE + "samples/index.html"}]})
+
+def write_agent_index():
+    """Compile a grounded client-side Knowledge Base (docs/assets/agent-index.js) directly from repo data."""
+    kb = []
+    intent_by_cat = {
+        "case-study": ["api_payments", "business_analyst", "data_analyst", "qa_testing"],
+        "analytics": ["data_analyst", "bi_reporting"],
+        "bi": ["bi_reporting", "data_analyst"],
+        "data": ["data_eng_ai", "data_analyst"],
+        "ai": ["data_eng_ai"],
+        "writing": ["business_analyst", "data_analyst"],
+    }
+    kw_extra = {
+        "Data-Driven-Payment-Gateway-Requirements": ["duckdb", "snowflake", "pytest", "boleto", "split payment", "hmac", "webhook", "openapi", "postgresql", "roi", "99441", "olist", "gate 5", "data analyst"],
+        "Sales-data-analysis": ["data analyst", "sql queries", "postgresql", "cte", "window functions", "region", "product sales", "cost per box", "timezone", "zip"],
+        "Loan-data-analytics": ["data analyst", "sql queries", "financial analytics", "loan grade", "interest rate", "default rate", "statewise", "risk"],
+        "Sales-Forecasting-Report": ["data analyst", "excel", "power bi", "pbix", "sales forecasting", "profit margin", "shipment", "csv dataset"],
+        "Hr-data-analysis": ["data analyst", "power bi", "pbix", "dax", "hr analytics", "turnover", "retention", "workforce", "star schema"],
+        "Business_Insights_Report": ["data analyst", "power bi", "sql", "python", "kpi", "profit margin", "typescript"],
+        "gamezone-business-intelligence": ["data analyst", "sql", "business intelligence", "player retention", "21670 orders", "monetization", "star schema"],
+        "MetaLayer": ["airflow", "etl", "medallion", "bronze", "silver", "gold", "scd type 2", "python", "grafana", "data pipeline"],
+        "ClinChat-style-RAG-app": ["rag", "ai prototype", "fastapi", "faiss", "vector search", "llm", "python", "react"],
+        "daily_post": ["data analyst", "excel dashboard", "python eda", "ba field guide", "templates", "correlation heatmap"],
+    }
+    for cat, cat_lbl, title, desc, tg, url in PROJECTS:
+        repo = repo_of(url)
+        did, tls, outc = PROJECT_META.get(repo, ("", "", ""))
+        files = [
+            {"href": h, "label": lbl, "download": bool(dl)}
+            for h, lbl, _ico, dl in PROJECT_FILES.get(repo, [])
+        ]
+        target_hash = "case-study" if cat == "case-study" else cat
+        summary_txt = desc if repo == "Data-Driven-Payment-Gateway-Requirements" else f"{desc} Outcome: {outc}"
+        kb.append({
+            "id": f"proj-{repo}",
+            "kind": "project",
+            "featured": repo in {"Data-Driven-Payment-Gateway-Requirements", "Sales-data-analysis", "Loan-data-analytics", "Hr-data-analysis", "gamezone-business-intelligence"},
+            "category": cat_lbl,
+            "title": title,
+            "summary": summary_txt.replace("&amp;", "&").replace("&gt;=", ">="),
+            "metrics": f"Tools: {tls}".replace("&amp;", "&"),
+            "statusNote": "Executed GitHub Case Study" if cat == "case-study" else "Portfolio Repo + Downloads",
+            "tags": tg,
+            "keywords": kw_extra.get(repo, []),
+            "intents": intent_by_cat.get(cat, ["data_analyst"]),
+            "url": f"projects.html#{target_hash}",
+            "repoUrl": url,
+            "thumb": LOCAL_PROJECT_IMAGES.get(repo, ""),
+            "files": files,
+        })
+
+    ddpg_repo = GH + "Data-Driven-Payment-Gateway-Requirements"
+    ddpg_modules = [
+        ("ddpg-w1", "DDPG Week 1 • Phase 1 Discovery", "Scope, Locked Hypotheses & AS-IS Flow (Week 1)",
+         "Defines KPI-1..KPI-6, pre-registered hypotheses H1-H5, AS-IS pain points P1-P7 across 4 raw tables, RACI matrix, Gate 1 sign-off, and AS-IS 5-swimlane BPMN.",
+         "6 KPIs | H1-H5 Lock | Gate 1 Signed Off", ["Discovery", "H1-H5", "AS-IS BPMN", "RACI"], ["business_analyst", "api_payments", "data_analyst"],
+         ddpg_repo + "/tree/main/01_Scope_and_Hypotheses",
+         [{"href": "samples/ddpg/W1_Scope_Hypotheses_and_Governance.pdf", "label": "PDF", "download": True},
+          {"href": "samples/ddpg/W1_Scope_Hypotheses_and_Governance.docx", "label": "Word", "download": True},
+          {"href": "samples/ddpg/W1-4_AS-IS_Payment_Flow.png", "label": "AS-IS PNG", "download": True}]),
+        ("ddpg-w2", "DDPG Week 2 • Data & SQL Validation", "DuckDB / Snowflake SQL & Gate 2 Validation Report (Week 2)",
+         "Executed Python + DuckDB & Snowflake parity queries across 99,441 orders and 100,853 simulated transactions: 14.11% Boleto SLA breach (85.57x), top-decile lag 1.40x, and split-pay +4.07 pp breach.",
+         "Gate 2 8/8 PASS | 6/6 pytest | 100% Parity", ["DuckDB", "Snowflake SQL", "Python Pandas", "Hypotheses"], ["data_analyst", "api_payments", "qa_testing"],
+         ddpg_repo + "/tree/main/02_Data_and_SLA_Analysis",
+         [{"href": "samples/ddpg/W2_Data_Validation_and_Hypotheses_Report.pdf", "label": "Report PDF", "download": True},
+          {"href": "samples/ddpg/DDPG_Week2_SQL_and_Validation_Suite.zip", "label": "SQL Suite (.zip)", "download": True},
+          {"href": "samples/ddpg/W2_Hypothesis_Results.csv", "label": "Results CSV", "download": True}]),
+        ("ddpg-w3", "DDPG Week 3 • Financial & ROI Model", "Financial Model & Cost-Benefit ROI Guide (Week 3)",
+         "5-tab Excel analytical dashboard (Orders, SLA buckets, Gateway A/B late rates, Sensitivity matrix & Payback model) demonstrating modeled R$ 53,271 Net Year-1 ROI (5.29 mo payback).",
+         "Modeled Net Y1 ROI R$ 53.3K | 5.29 mo Payback", ["Excel (.xlsx)", "ROI Model", "Sensitivity", "KPIs"], ["data_analyst", "bi_reporting", "business_analyst"],
+         ddpg_repo + "/tree/main/03_Dashboard_and_ROI",
+         [{"href": "samples/ddpg/W3_ROI_Cost_Benefit_and_Dashboard_Guide.pdf", "label": "ROI Guide PDF", "download": True},
+          {"href": "samples/ddpg/Week3_Payment_Gateway_Dashboard_and_ROI.xlsx", "label": "Excel (.xlsx)", "download": True}]),
+        ("ddpg-w4-brd", "DDPG Week 4 • Requirements Spec", "Dual-Gateway BRD, FRD & Traceability (Week 4)",
+         "Specifies BR-01..BR-06, FR-01..FR-10, NFR-01..NFR-04, Gateway A/B failover rules (>= R$ 302.80), atomic split compensation, and hypothesis-to-requirement traceability.",
+         "6 BRs | 10 FRs | 4 NFRs", ["BRD", "FRD", "Traceability", "Failover"], ["business_analyst", "api_payments"],
+         ddpg_repo + "/tree/main/04_BA_Deliverables",
+         [{"href": "samples/ddpg/W4-1_BRD_FRD_and_Hero_Traceability.pdf", "label": "BRD/FRD PDF", "download": True},
+          {"href": "samples/ddpg/W4-1_BRD_FRD_and_Hero_Traceability.docx", "label": "Word", "download": True}]),
+        ("ddpg-w4-arch", "DDPG Week 4 • APIs & State Architecture", "OpenAPI 3.0, PostgreSQL DDL & TO-BE Architecture (Week 4)",
+         "REST endpoint specs, HMAC-SHA256 webhook verification, PostgreSQL 15+ schema DDL, field-level mapping, TO-BE dual-gateway flow, and canonical payment state machine.",
+         "OpenAPI 3.0.3 | PG 15+ DDL | TO-BE BPMN", ["OpenAPI", "PostgreSQL DDL", "HMAC Webhooks", "State Machine"], ["api_payments", "business_analyst", "data_analyst"],
+         ddpg_repo + "/blob/main/04_BA_Deliverables/W4-2_API_Spec_and_Field_Mapping.md",
+         [{"href": "samples/ddpg/W4-2_API_Spec_and_Field_Mapping.pdf", "label": "API Spec PDF", "download": True},
+          {"href": "samples/ddpg/W4-2_openapi.yaml", "label": "OpenAPI YAML", "download": True},
+          {"href": "samples/ddpg/W4-2_Database_Schema.sql", "label": "SQL DDL", "download": True}]),
+        ("ddpg-w4-uat", "DDPG Weeks 4-5 • UAT & Audit", "24-Case UAT Plan, Postman & Gate 5 Audit (Weeks 4-5)",
+         "24 trace-linked UAT scenarios, 7 automated Postman negative/contract tests (400/401/402/409), Decision Log D-01..D-09, and 9.6/10 Senior BA build-readiness review.",
+         "24 UAT Cases | 7 Postman Tests | 9.6/10 Audit", ["UAT", "Postman", "Decision Log", "Audit"], ["qa_testing", "api_payments", "business_analyst"],
+         ddpg_repo + "/tree/main/05_Executive_and_Governance",
+         [{"href": "samples/ddpg/W4-4_UAT_Plan_24_Test_Cases.pdf", "label": "UAT PDF", "download": True},
+          {"href": "samples/ddpg/W4-4_UAT_Plan_24_Test_Cases.csv", "label": "UAT CSV", "download": True},
+          {"href": "samples/ddpg/W5-5_Senior_BA_Audit_and_Decision_Log.pdf", "label": "Audit 9.6/10 PDF", "download": True}]),
+    ]
+    for item_id, cat_lbl, title, summary, metrics, tg, ints, repo_u, fls in ddpg_modules:
+        kb.append({
+            "id": item_id,
+            "kind": "sample",
+            "featured": False,
+            "category": cat_lbl,
+            "title": title,
+            "summary": summary,
+            "metrics": metrics,
+            "statusNote": "Executed DDPG Artifact",
+            "tags": tg,
+            "keywords": ["ddpg", "payment gateway", "olist", "99441"],
+            "intents": ints,
+            "url": f"samples/index.html#{item_id}",
+            "repoUrl": repo_u,
+            "thumb": "",
+            "files": fls,
+        })
+
+    paytrack_docs = [
+        ("bundle", "PayTrack Sample Suite • Complete Pack", "Complete BA Document Pack (35 Pages — PayTrack Sample)",
+         "17-deliverable PayTrack BA pack covering Problem Brief, Elicitation Plan, Gap Analysis, RACI, BRD, FRD, Process Flows, Architecture, User Stories, RTM, UAT Plan & Cutover Checklist.",
+         "35 Pages | PDF + Word Editable", ["BA Pack", "BRD", "FRD", "RTM", "UAT"], ["business_analyst", "qa_testing"],
+         [{"href": "samples/docs/BA_Document_Pack_Payment_Reconciliation.pdf", "label": "35-Page PDF", "download": True},
+          {"href": "samples/docs/BA_Document_Pack_Payment_Reconciliation.docx", "label": "Word Pack", "download": True}]),
+        ("sttm", "PayTrack Structured Data • STTM", "Source-to-Target Data Mapping (STTM)",
+         "8-field transformation mapping across Stripe webhooks, Razorpay settlement, and internal orders into PAYMENT_TRANSACTION, GATEWAY_EVENT, RECON_RESULT & EXCEPTION_CASE.",
+         "CSV + PDF + Word | Null-safe rules", ["STTM", "Data Mapping", "SQL Schema", "CSV"], ["data_analyst", "business_analyst", "api_payments"],
+         [{"href": "samples/docs/13_PayTrack_Source_to_Target_Mapping_STTM.pdf", "label": "STTM PDF", "download": True},
+          {"href": "samples/specs/source_to_target_mapping_sttm.csv", "label": "STTM CSV", "download": True},
+          {"href": "samples/docs/13_PayTrack_Source_to_Target_Mapping_STTM.docx", "label": "Word", "download": True}]),
+        ("api-contract", "PayTrack Structured Data • OpenAPI", "PayTrack REST API Contract & Webhook Payloads",
+         "OpenAPI 3.0.3 YAML contract, RBAC HTTP 403/409 error rules, and sample normalized payment_intent gateway webhook JSON payloads.",
+         "OpenAPI YAML + Webhook JSON + PDF", ["REST API", "OpenAPI", "JSON Payload", "RBAC"], ["api_payments", "business_analyst"],
+         [{"href": "samples/docs/14_PayTrack_REST_API_Contract_Spec.pdf", "label": "API Spec PDF", "download": True},
+          {"href": "samples/specs/paytrack_gateway_openapi.yaml", "label": "OpenAPI YAML", "download": True},
+          {"href": "samples/specs/sample_webhook_payloads.json", "label": "Webhook JSON", "download": True}]),
+        ("sql", "PayTrack Structured Data • SQL", "SQL Reconciliation & Data Validation Queries",
+         "Analytical PostgreSQL validation queries detecting amount mismatches, orphan gateway settlement feeds, and 4-hour SLA breach exceptions.",
+         "SQL Validation Queries + Spec PDF", ["SQL", "PostgreSQL", "Data Quality", "Reconciliation"], ["data_analyst", "business_analyst"],
+         [{"href": "samples/docs/09_SQL_Reconciliation_Validation_Spec.pdf", "label": "SQL Spec PDF", "download": True},
+          {"href": "samples/specs/sample_reconciliation_queries.sql", "label": "Queries (.sql)", "download": True}]),
+        ("cutover", "PayTrack Documents • Release", "Cutover Plan & Go-Live Readiness Checklist",
+         "T-72h to T+72h deployment timeline, 10 mandatory go-live readiness gates, canary rollout (5% -> 25% -> 100%), and automated rollback protocol.",
+         "10 Gates | PDF + Word", ["Cutover", "Go-Live", "Release", "Rollback"], ["business_analyst", "qa_testing"],
+         [{"href": "samples/docs/12_PayTrack_Cutover_and_GoLive_Readiness.pdf", "label": "Cutover PDF", "download": True},
+          {"href": "samples/docs/12_PayTrack_Cutover_and_GoLive_Readiness.docx", "label": "Word", "download": True}]),
+        ("rtm", "PayTrack Structured Data • QA & Trace", "Requirements Traceability Matrix & Test Cases Catalogue",
+         "Bidirectional BR -> FR -> User Story -> Test Case mapping CSVs paired with printable UAT test catalogue and backlog exports.",
+         "RTM + Test Cases + User Stories CSVs", ["RTM", "UAT", "Test Cases", "CSV"], ["qa_testing", "business_analyst", "data_analyst"],
+         [{"href": "samples/specs/requirements_traceability.csv", "label": "RTM CSV", "download": True},
+          {"href": "samples/specs/sample_test_cases.csv", "label": "Test Cases CSV", "download": True},
+          {"href": "samples/docs/06_Requirements_Traceability_Matrix_Sample.pdf", "label": "RTM PDF", "download": True}]),
+    ]
+    for item_id, cat_lbl, title, summary, metrics, tg, ints, fls in paytrack_docs:
+        kb.append({
+            "id": f"pt-{item_id}",
+            "kind": "sample",
+            "featured": item_id == "bundle",
+            "category": cat_lbl,
+            "title": title,
+            "summary": summary,
+            "metrics": metrics,
+            "statusNote": "Fictional Sample Artifact",
+            "tags": tg,
+            "keywords": ["paytrack", "sample", "reconciliation"],
+            "intents": ints,
+            "url": f"samples/index.html#{item_id}",
+            "repoUrl": "",
+            "thumb": "",
+            "files": fls,
+        })
+
+    kb.extend([
+        {
+            "id": "career-exp",
+            "kind": "career",
+            "featured": False,
+            "category": "Resume & Experience",
+            "title": "Gautam Reddy — 4+ Years Business Analyst & Data Analysis Track Record",
+            "summary": "Experienced Business Analyst in Bengaluru across Marolix Technology Solutions, Vmoksha Technologies, and Iinfocomm IT Services: 2 payment gateway integrations (REST APIs/OpenAPI/Postman), 100K+ SQL & Python (Azure) validated transactions, Power BI reporting, and 350+ SIT/UAT cases with zero critical defects.",
+            "metrics": "4+ Years | 100K+ Txns Validated | 350+ SIT/UAT Cases | Google Data Analytics Cert",
+            "statusNote": "Bengaluru, India (IST)",
+            "tags": ["Resume", "Marolix", "Vmoksha", "Iinfocomm", "SQL & Python"],
+            "keywords": ["experience", "hire", "cv", "resume", "4+ years", "marolix", "vmoksha", "iinfocomm", "bengaluru"],
+            "intents": ["career_hiring", "business_analyst", "data_analyst"],
+            "url": "resume.html",
+            "repoUrl": "",
+            "thumb": "",
+            "files": [],
+        },
+        {
+            "id": "career-services",
+            "kind": "career",
+            "featured": False,
+            "category": "Consulting & Contact",
+            "title": "BA Services, SQL/BI Reporting & Direct Role Enquiry",
+            "summary": "Engage Gautam Reddy for Requirements Engineering (BRD/FRD/User Stories), API & Payment Gateway Integration Specs, SQL/Power BI Data Analysis, or full-time/hybrid/remote Business Analyst & Data Analyst opportunities.",
+            "metrics": "Full-Time / Hybrid / Remote | Bengaluru | Response with Context",
+            "statusNote": "Open to Roles & Scoping",
+            "tags": ["Services", "Contact", "Requirements", "SQL Analytics", "Power BI"],
+            "keywords": ["hire", "contact", "email", "services", "enquiry", "role", "consulting"],
+            "intents": ["career_hiring", "data_analyst", "business_analyst", "bi_reporting"],
+            "url": "contact.html",
+            "repoUrl": "",
+            "thumb": "",
+            "files": [],
+        },
+    ])
+
+    js_out = "/* Auto-generated by docs/build.py — Grounded Portfolio Agent Knowledge Base */\nwindow.GR_AGENT_KB = " + json.dumps(kb, ensure_ascii=False, indent=2) + ";\n"
+    open("assets/agent-index.js", "w", encoding="utf-8", newline="\n").write(js_out)
+
+write_agent_index()
 
 pages = [
 ("index.html", "Gautam Reddy | Business Analyst: Requirements, APIs, SQL, UAT", DESC, index(), "", "", LD_HOME),
