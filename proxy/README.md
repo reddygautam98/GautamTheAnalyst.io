@@ -17,9 +17,7 @@ npx wrangler deploy
 ```
 
 ## 3. Connect the Proxy to Your Website
-After deployment, Wrangler prints your HTTPS URL (for example `https://gautam-portfolio-agent-proxy.<subdomain>.workers.dev`).
+Deployed Worker URL: `https://gautam-portfolio-agent-proxy.gautam-the-analyst.workers.dev` (configured site-wide in `docs/build.py` via `window.GR_AGENT_ENDPOINT`, containing zero secrets).
 
-- **Per-visitor setting:** Open the site's **Ask AI Agent** modal -> click **AI Settings** -> paste your Worker URL into **Serverless Proxy Endpoint URL** -> click **Save URL** -> click **Test Connection**.
-- **Site-wide default:** Once verified, set `window.GR_AGENT_ENDPOINT = "https://..."` in `docs/build.py` (safe because the Worker URL contains no secret).
-
-Both `AQ.` (Vertex AI Express global endpoint) and `AIza` (Google AI Studio Gemini API) keys are handled automatically inside `gemini-worker.js`.
+- Visitors can also inspect **AI Settings -> Test Connection** inside the modal or override the URL temporarily in their own browser.
+- Both `AQ.` (Google Auth Keys / Vertex AI Express) and `AIza` keys are routed safely on the server via Cloudflare Worker `secret_text` (`GEMINI_API_KEY`).

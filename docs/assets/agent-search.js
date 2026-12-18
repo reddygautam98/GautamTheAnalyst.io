@@ -393,7 +393,7 @@
   var STORAGE_PROXY_KEY = "gr_agent_endpoint";
   var STORAGE_MODEL_KEY = "gr_agent_model";
   var SESSION_API_KEY = "gr_agent_session_key";
-  var DEFAULT_AI_MODEL = "gemini-2.5-flash";
+  var DEFAULT_AI_MODEL = "gemini-3.5-flash-lite";
 
   function aiEsc(str) {
     return String(str || "")
@@ -433,12 +433,20 @@
       ? window.GR_AGENT_ENDPOINT.trim()
       : "";
     var storedEndpoint = safeStorageGet(window.localStorage, STORAGE_PROXY_KEY).trim();
-    var proxyUrl = isValidEndpointUrl(storedEndpoint)
-      ? storedEndpoint
-      : (isValidEndpointUrl(globalEndpoint) ? globalEndpoint : "");
     var sessionKey = safeStorageGet(window.sessionStorage, SESSION_API_KEY).trim();
     var model = safeStorageGet(window.localStorage, STORAGE_MODEL_KEY).trim() || DEFAULT_AI_MODEL;
-    var mode = proxyUrl ? "proxy" : (sessionKey ? "session" : "local");
+
+    var proxyUrl = "";
+    var mode = "local";
+    if (isValidEndpointUrl(storedEndpoint)) {
+      proxyUrl = storedEndpoint;
+      mode = "proxy";
+    } else if (sessionKey) {
+      mode = "session";
+    } else if (isValidEndpointUrl(globalEndpoint)) {
+      proxyUrl = globalEndpoint;
+      mode = "proxy";
+    }
     return {
       proxyUrl: proxyUrl,
       sessionKey: sessionKey,
@@ -529,9 +537,6 @@
 
   function resolveDirectEndpoint(key, model) {
     var safeModel = encodeURIComponent(model || DEFAULT_AI_MODEL);
-    if (String(key || "").indexOf("AQ.") === 0) {
-      return "https://aiplatform.googleapis.com/v1/publishers/google/models/" + safeModel + ":generateContent";
-    }
     return "https://generativelanguage.googleapis.com/v1beta/models/" + safeModel + ":generateContent";
   }
 
@@ -549,6 +554,7 @@
   function formatSafeReplyHtml(raw) {
     var out = aiEsc(String(raw || "").trim());
     out = out.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
     out = out.replace(/`([^`\n]+)`/g, "<code>$1</code>");
     out = out.replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>");
     return out;

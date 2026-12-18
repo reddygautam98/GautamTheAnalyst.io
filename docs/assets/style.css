@@ -8416,8 +8416,8 @@ html.is-anim-paused .bundle-fan .fan-doc {
   font: 400 max(13px, .84rem) var(--sans);
 }
 .agent-config-row select {
-  flex: 0 1 182px;
-  min-width: 172px;
+  flex: 0 1 205px;
+  min-width: 196px;
   font-family: var(--mono);
   font-size: max(12px, .78rem);
 }

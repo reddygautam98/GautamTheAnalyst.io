@@ -274,6 +274,8 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
           <div class="agent-config-row">
             <input id="agentKeyInput" type="password" placeholder="Temporary session key (never saved to repo)..." autocomplete="off">
             <select id="agentModelSelect" aria-label="Gemini model">
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              <option value="gemini-3.5-flash">gemini-3.5-flash</option>
               <option value="gemini-2.5-flash">gemini-2.5-flash</option>
               <option value="gemini-2.5-pro">gemini-2.5-pro</option>
             </select>
@@ -338,6 +340,7 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
 
 <script src="{p}assets/vendor/lenis.min.js?v={asset_hash('assets/vendor/lenis.min.js')}" defer></script>
 <script src="{p}assets/site.js?v={asset_hash('assets/site.js')}" defer></script>
+<script>window.GR_AGENT_ENDPOINT="https://gautam-portfolio-agent-proxy.gautam-the-analyst.workers.dev";</script>
 <script src="{p}assets/agent-index.js?v={asset_hash('assets/agent-index.js')}" defer></script>
 <script src="{p}assets/agent-search.js?v={asset_hash('assets/agent-search.js')}" defer></script>
 {extra_scripts}
