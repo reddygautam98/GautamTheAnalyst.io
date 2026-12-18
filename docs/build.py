@@ -295,6 +295,31 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
     </form>
   </div>
 </aside>
+<aside id="agentWelcomePop" class="agent-pop" aria-label="Portfolio Assistant Welcome" hidden>
+  <div class="agent-pop-head">
+    <div class="agent-pop-title">
+      <span class="agent-pop-dot" aria-hidden="true"></span>
+      <span>&#10022; Portfolio Assistant</span>
+    </div>
+    <div class="agent-pop-actions">
+      <button class="agent-pop-expand" id="agentPopExpand" type="button" title="Open full AI search" aria-label="Open full AI Portfolio Agent">&#8599; Full View</button>
+      <button class="icon-btn agent-pop-close" id="agentPopClose" type="button" aria-label="Close welcome assistant">&times;</button>
+    </div>
+  </div>
+  <div class="agent-pop-body">
+    <p class="agent-pop-msg" id="agentPopMsg">Hi! Need help finding relevant work? Tell me what you&rsquo;re looking for &mdash; Data Analyst SQL/Power BI demos, Business Analyst specs (BRD/FRD), or the Payment Gateway case study.</p>
+    <div class="agent-pop-chips" aria-label="Quick help topics">
+      <button type="button" class="agent-chip" data-pop-q="Show Data Analyst projects and SQL work">Data Analyst &amp; SQL</button>
+      <button type="button" class="agent-chip" data-pop-q="Business Analyst BRD FRD STTM samples">BA Specs (BRD/FRD)</button>
+      <button type="button" class="agent-chip" data-pop-q="Payment Gateway integration OpenAPI and ROI">Payment Gateway</button>
+    </div>
+  </div>
+  <form class="agent-pop-form" id="agentPopForm">
+    <label class="sr-only" for="agentPopInput">Tell the Portfolio Assistant what project or skills you want to see</label>
+    <input id="agentPopInput" type="search" placeholder="Write what you want (e.g. Data Analyst)..." autocomplete="off">
+    <button class="btn btn-primary btn-sm" id="agentPopSubmit" type="submit">Ask AI &rarr;</button>
+  </form>
+</aside>
 <footer class="site-footer"><div class="wrap foot">
 <div class="foot-main">
   <div class="foot-copy">&copy; <span data-year>2026</span> Gautam Reddy &bull; Business Analyst, Bengaluru, India (IST / UTC+5:30).<br>Sample artifacts on this site are fictional and are labelled as such.</div>

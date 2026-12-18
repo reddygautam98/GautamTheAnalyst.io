@@ -730,7 +730,123 @@
     if (input) input.value = "";
   }
 
+  var popEl = d.getElementById("agentWelcomePop");
+  var popMsgEl = d.getElementById("agentPopMsg");
+  var popCloseBtn = d.getElementById("agentPopClose");
+  var popExpandBtn = d.getElementById("agentPopExpand");
+  var popForm = d.getElementById("agentPopForm");
+  var popInput = d.getElementById("agentPopInput");
+  var SESSION_POP_KEY = "gr_agent_pop_dismissed";
+  var WELCOME_GREETING = "Hi! Need help finding relevant work? Tell me what you're looking for — Data Analyst SQL/Power BI demos, Business Analyst specs (BRD/FRD), or the Payment Gateway case study.";
+  var popShowTimer = null;
+  var popTypeTimer = null;
+
+  function finishWelcomeTyping() {
+    if (popTypeTimer) {
+      clearInterval(popTypeTimer);
+      popTypeTimer = null;
+    }
+    if (popMsgEl) popMsgEl.textContent = WELCOME_GREETING;
+  }
+
+  function dismissWelcomePop(remember, immediate) {
+    if (popShowTimer) {
+      clearTimeout(popShowTimer);
+      popShowTimer = null;
+    }
+    finishWelcomeTyping();
+    if (remember) safeStorageSet(window.sessionStorage, SESSION_POP_KEY, "1");
+    if (!popEl || popEl.hidden) return;
+    popEl.classList.remove("is-visible");
+    if (immediate || reduceMotion()) {
+      popEl.hidden = true;
+    } else {
+      setTimeout(function () {
+        if (!popEl.classList.contains("is-visible")) popEl.hidden = true;
+      }, 220);
+    }
+  }
+
+  function startWelcomeTyping() {
+    if (!popMsgEl) return;
+    if (reduceMotion()) {
+      popMsgEl.textContent = WELCOME_GREETING;
+      return;
+    }
+    if (popTypeTimer) clearInterval(popTypeTimer);
+    var idx = 0;
+    popMsgEl.innerHTML = '<span class="agent-pop-typed"></span><span class="agent-pop-cursor" aria-hidden="true"></span>';
+    var typedSpan = popMsgEl.querySelector(".agent-pop-typed");
+    popTypeTimer = setInterval(function () {
+      idx = Math.min(WELCOME_GREETING.length, idx + 3);
+      if (typedSpan) typedSpan.textContent = WELCOME_GREETING.slice(0, idx);
+      if (idx >= WELCOME_GREETING.length) {
+        finishWelcomeTyping();
+      }
+    }, 24);
+  }
+
+  function initWelcomePopup() {
+    if (!popEl) return;
+    if (popCloseBtn) {
+      popCloseBtn.addEventListener("click", function () {
+        dismissWelcomePop(true);
+      });
+    }
+    if (popExpandBtn) {
+      popExpandBtn.addEventListener("click", function () {
+        dismissWelcomePop(true, true);
+        openAgent("", headerTrigger || d.activeElement);
+      });
+    }
+    if (popInput) {
+      popInput.addEventListener("focus", function () {
+        finishWelcomeTyping();
+      });
+    }
+    if (popForm && popInput) {
+      popForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = popInput.value.trim();
+        if (!q) {
+          popInput.focus();
+          return;
+        }
+        popInput.value = "";
+        dismissWelcomePop(true, true);
+        openAgent(q, headerTrigger || d.activeElement);
+      });
+    }
+    Array.prototype.forEach.call(popEl.querySelectorAll("[data-pop-q]"), function (chip) {
+      chip.addEventListener("click", function () {
+        var q = chip.getAttribute("data-pop-q") || "";
+        dismissWelcomePop(true, true);
+        openAgent(q, headerTrigger || d.activeElement);
+      });
+    });
+
+    if (!safeStorageGet(window.sessionStorage, SESSION_POP_KEY)) {
+      popShowTimer = setTimeout(function () {
+        popShowTimer = null;
+        if (!modal || !modal.hidden) return;
+        if (safeStorageGet(window.sessionStorage, SESSION_POP_KEY)) return;
+        popEl.hidden = false;
+        if (typeof requestAnimationFrame === "function") {
+          requestAnimationFrame(function () {
+            popEl.classList.add("is-visible");
+          });
+        } else {
+          popEl.classList.add("is-visible");
+        }
+        startWelcomeTyping();
+      }, 650);
+    }
+  }
+
+  initWelcomePopup();
+
   function openAgent(initialQuery, triggerEl) {
+    dismissWelcomePop(true, true);
     lastTriggerEl = triggerEl || d.activeElement;
     if (modal.hidden) {
       modal.hidden = false;
