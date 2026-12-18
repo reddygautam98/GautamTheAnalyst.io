@@ -213,3 +213,11 @@
   - `unittest discover -s tests -v`: `Ran 5 tests in 0.490s -> OK`.
   - `verify_all_project_downloads.py`: `76 HTTP 200 OK`, `9` project cards, `0` clipped elements (`1440px` & `390px`).
   - `verify_fixes_live.py` (Headless Chrome CDP): Verified Slide 3 non-truncation, Wireframe `disabledBtns: 0` & `smallsBelow12px: 0`, `.peek-handle` ARIA/button expansion (`beforeExp: "false"`, `afterExp: "true"`, `nestedLinks: 0`), Samples Phase 1 filter + Grid `overlaps: []`, Contact role scoping pill (`hasNdaAligned: false`), and role expander label toggle.
+
+### Post-Reintegration Addendum — Dual-Gateway Payment Requirements (`DDPG`)
+- **Re-integrated Project Placement (Zero Grid Regression):**
+  - Restored `https://github.com/reddygautam98/Data-Driven-Payment-Gateway-Requirements.git` (`9.6 / 10 Gate 5 Audit`) as a full-width featured case study (`ddpg_feature_card()` in `docs/build.py`) on **Home (`#work`)**, **Projects (`01 • Case Studies` + `LD_PROJECTS` JSON-LD)**, and **BA Samples (`#sec-ddpg`)**, keeping the `9`-card `3x3` `#pgrid` repository grid balanced with zero orphan row (`gridIssues: 0`).
+  - Restored the `Data-Driven-Payment-Gateway-Requirements.png` preview artwork and all `13` deliverable downloads under `docs/samples/ddpg/`, plus `.ddpg-metrics-row` / `.ddpg-kpi` styling (`font-size: max(12px, .75rem)`) and `#ddpg*` icon accents in `docs/assets/style.css`.
+- **Latest Verification Results:**
+  - `uiux_senior_audit.py` across all `8` pages × `2` themes (`dark`, `light`) × `2` viewports (`1440x900`, `390x844`) (`32` checks): `overflowX=False`, `clipped=0`, `brokenImgs=0`, `distorted=0`, `rvStuck=0`, `gridIssues=0` across all `32/32` checks; `30/32` checks reported `contrastTotalFailures=0` (with only `span.grad.shiny-text` `"testable specs."` flagged by computed transparent text fill on `home` dark mode, verified legible in `home_390_dark_top.png`), and `0` small-font (`<12px`) or contrast findings on `projects` or `samples`.
+  - Asset & download verification (`verify_ddpg_ui.py`, `verify_all_project_downloads.py`): `14/14` DDPG assets and `89` total project/sample download targets returned HTTP `200`, with `0` KPI text clips.
