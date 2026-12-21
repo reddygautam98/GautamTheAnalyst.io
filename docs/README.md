@@ -1,23 +1,27 @@
-# Gautam Reddy Portfolio (v32)
+# Gautam Reddy Portfolio — Published Web Root (`docs/`)
 
-Static site. No external runtime frameworks, no build step needed to deploy.
+Static website root deployed directly by **GitHub Pages** (`main /docs`, bypassing Jekyll via `.nojekyll`) and **Cloudflare Workers Static Assets** (root `wrangler.jsonc`, excluding `build.py` and `flows.py` via `.assetsignore`). Zero client-side frameworks or build bundlers are required at runtime.
 
-- Pages: index, about, services, projects, resume (print-friendly with Print / Save PDF), contact, samples/index, 404
-- assets/style.css, assets/site.js, assets/vendor/lenis.min.js (Lenis smooth scroll v1.1.18, MIT License, bundled for offline speed without CDN dependencies)
-- OpenGraph & Twitter preview card (`assets/og-card.png`) & Apple Touch Icon (`assets/apple-touch-icon.png`)
-- Light and dark theme (follows OS preferences, persists user choice via localStorage, updates meta theme-color)
-- Deploy: upload the contents of this folder to GitHub Pages (keep the folder structure)
-- Run locally: `python -m http.server 8000`
+## Published Pages & Modules
+- **Pages (8):** `index.html`, `about.html`, `services.html`, `projects.html`, `resume.html`, `contact.html`, `samples/index.html`, `404.html`
+- **Core UI & Design System:** `assets/style.css`, `assets/site.js`, `assets/vendor/lenis.min.js` (v1.1.18, bundled offline)
+- **Interactive Visual Effects:** `assets/card-fx.js`, `assets/bg-anim.js`, `assets/ascii-wave.js`, `assets/grid-trail.js`, `assets/globe.js`, `assets/cobe.js`
+- **Portfolio Discovery AI Agent & Welcome Assistant:** `assets/agent-index.js`, `assets/agent-search.js` (instant local grounded search across 10 portfolio projects & BA artifacts, plus Cloud AI proxy synthesis via `window.GR_AGENT_ENDPOINT` or visitor session key)
+- **Media & Branding:** `assets/mark.svg`, `assets/og-card.png`, `assets/apple-touch-icon.png`, `assets/projects/*`
+- **Deliverables & Case Studies (`samples/`):**
+  - `samples/ddpg/` — Data-Driven Payment Gateway Requirements (99,441-order Kaggle + simulated gateway layers pack: PDFs, DOCX, OpenAPI YAML, SQL, Postman JSON, CSVs, diagrams, ZIP bundles)
+  - `samples/docs/`, `samples/diagrams/`, `samples/specs/` — Illustrative **PayTrack** BA deliverables (BRD, FRD, User Stories, RTM, UAT Plan, MoM/RAID, STTM CSV, OpenAPI YAML, SQL, SVG/PNG/Mermaid diagrams)
+  - `samples/projects/` — Downloadable SQL scripts, Power BI `.pbix` dashboards, briefs, and ZIP bundles for featured analytics & engineering projects
 
-## UI/UX & Code Quality Polish
-- **WCAG AA Compliance**: All text contrast exceeds 4.5:1 (including card links and footer meta) and UI components exceed 3:1 (form borders, chips, focus rings).
-- **Accessible Navigation & Drawer**: Focus traps for mobile menu, image lightbox, and preview drawer; WAI-ARIA tablist accessibility with roving tabindex.
-- **Reduced Motion & Fail-Safe Reveals**: Immediate visibility fallback via noscript; all animations paused under `prefers-reduced-motion: reduce` and synchronized with site animation toggles.
-- **Responsive Layouts**: Controlled subtle 3D card tilt, adaptive grid heights preventing text clipping across all mobile viewports, resilient sliding filter pills on project gallery.
-- **Deep-linking & Hash Anchors**: Direct URL hash navigation to project filter chips (`#bi`, `#analytics`) scrolls smoothly and sets active state.
-- **Form UX**: Clean client-side validation, accessible live error summary with direct field references, truthful draft preparation and clipboard copy fallback.
-- **Performance & Asset Footprint**: SVG SMIL animations paused offscreen; SMIL dots eliminated from project mini thumbnails; isolated drawer markup.
+## Editing & Rebuilding
+Regenerate all 8 HTML pages, `sitemap.xml`, `robots.txt`, and `assets/agent-index.js`:
 
-## Editing
-`python docs/build.py` (or `python3 docs/build.py` / `py -3 docs/build.py`) regenerates all 8 HTML pages from `build.py` (copy, links, keywords) and `flows.py` (diagrams).
-The keyword lists are `MARQ_ITEMS` and `ROLES_ROT` at the top of `build.py`. `build.py` also writes `sitemap.xml`, `robots.txt` and `404.html`; page titles, descriptions and JSON-LD are set at the bottom of the file.
+```bash
+python docs/build.py
+```
+
+Run locally from the repository root:
+
+```bash
+python serve.py
+```

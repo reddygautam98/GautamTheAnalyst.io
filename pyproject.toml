@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "gautam-the-analyst"
 version = "1.0.0"
 description = "Gautam Reddy — Business Analyst Portfolio & Interactive Showcase"
-readme = "README.txt"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 

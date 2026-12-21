@@ -8,7 +8,7 @@ Use this serverless Worker proxy to keep your **Gemini Developer API** (`AIza...
 If an API key was ever pasted into chat, logs, or unencrypted client code, **revoke and regenerate it** in Google AI Studio / Google Cloud Console before deploying.
 
 ## 2. Deploy the Cloudflare Worker (Free Tier)
-`proxy/wrangler.toml` is already configured. Run these commands from `proxy/`:
+`proxy/wrangler.jsonc` is already configured. Run these commands from `proxy/`:
 ```powershell
 cd proxy
 npx wrangler login

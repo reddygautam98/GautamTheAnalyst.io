@@ -1,6 +1,6 @@
 /**
  * GautamTheAnalyst.io — Serverless Gemini / Vertex AI Express Portfolio Proxy
- * Deploy to Cloudflare Workers (`proxy/wrangler.toml`).
+ * Deploy to Cloudflare Workers (`proxy/wrangler.jsonc`).
  * NEVER commit an API key into source control — store it via:
  *   wrangler secret put GEMINI_API_KEY
  */
