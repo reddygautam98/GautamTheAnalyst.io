@@ -1,5 +1,5 @@
 /**
- * GautamTheAnalyst.io — Serverless Gemini / Vertex AI Express Portfolio Proxy
+ * GautamTheAnalyst.io — Serverless Gemini / Vertex AI Express Portfolio & Profile Proxy
  * Deploy to Cloudflare Workers (`proxy/wrangler.jsonc`).
  * NEVER commit an API key into source control — store it via:
  *   wrangler secret put GEMINI_API_KEY
@@ -19,7 +19,7 @@ const ALLOWED_MODELS = new Set([
   "gemini-2.5-pro"
 ]);
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-const MAX_REQUEST_BYTES = 32768;
+const MAX_REQUEST_BYTES = 49152;
 
 function corsHeaders(origin) {
   const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "https://reddygautam98.github.io";
@@ -120,7 +120,7 @@ export default {
       return jsonResponse({ error: { message: "Invalid JSON request body" } }, 400, origin);
     }
 
-    const query = String(payload?.query || "").trim().slice(0, 400);
+    const query = String(payload?.query || "").trim().slice(0, 500);
     if (!query) {
       return jsonResponse({ error: { message: "Missing query" } }, 400, origin);
     }
@@ -128,27 +128,38 @@ export default {
     const requestedModel = String(payload?.model || DEFAULT_MODEL).trim();
     const model = ALLOWED_MODELS.has(requestedModel) ? requestedModel : DEFAULT_MODEL;
     const contextItems = Array.isArray(payload?.context) ? payload.context.slice(0, 6) : [];
+    const profileCtx = payload?.profile && typeof payload.profile === "object" ? payload.profile : null;
+    const historyItems = Array.isArray(payload?.history) ? payload.history.slice(-4) : [];
+
     const sysInstruction = String(payload?.systemInstruction || [
-      "You are Gautam Reddy's interactive Portfolio & Project Discovery Assistant.",
-      "Answer concisely in 2-4 factual sentences grounded strictly in MATCHED_PORTFOLIO_ITEMS.",
-      "Disclose when artifacts are illustrative samples (PayTrack) or use simulated layers with Kaggle keys (DDPG)."
-    ].join("\n")).slice(0, 2000);
+      "You are Gautam Reddy's executive Profile & Portfolio Assistant.",
+      "Answer concisely in 2 to 4 plain, helpful sentences tailored to a recruiter, hiring manager, or engineering stakeholder.",
+      "Strictly use only facts present in CANDIDATE_PROFILE, CONVERSATION_HISTORY, and MATCHED_PORTFOLIO_ITEMS.",
+      "Respect site boundaries: Gautam's title is Business Analyst; no downloadable resume file exists (use resume.html view/print); phone number and salary/CTC are not listed publicly; PayTrack BA samples are fictional and DDPG pairs Kaggle order keys with simulated layers."
+    ].join("\n")).slice(0, 2600);
+
+    const promptSections = [
+      `Visitor Query: ${query}`
+    ];
+    if (profileCtx) {
+      promptSections.push(`CANDIDATE_PROFILE:\n${JSON.stringify(profileCtx)}`);
+    }
+    if (historyItems.length) {
+      promptSections.push(`RECENT_CONVERSATION:\n${JSON.stringify(historyItems)}`);
+    }
+    promptSections.push(`MATCHED_PORTFOLIO_ITEMS:\n${JSON.stringify(contextItems, null, 2)}`);
 
     const upstreamBody = {
       systemInstruction: { parts: [{ text: sysInstruction }] },
       contents: [
         {
           role: "user",
-          parts: [
-            {
-              text: `Visitor Query: ${query}\n\nMATCHED_PORTFOLIO_ITEMS:\n${JSON.stringify(contextItems, null, 2)}`
-            }
-          ]
+          parts: [{ text: promptSections.join("\n\n") }]
         }
       ],
       generationConfig: {
         temperature: 0.25,
-        maxOutputTokens: 320
+        maxOutputTokens: 360
       }
     };
 
@@ -168,6 +179,8 @@ export default {
           message: "portfolio agent proxy request",
           model: usedModel,
           contextCount: contextItems.length,
+          hasProfile: Boolean(profileCtx),
+          historyTurns: historyItems.length,
           provider: usedProvider,
           attempt: i + 1
         }));
@@ -185,7 +198,7 @@ export default {
         if (upstreamResp.ok) break;
         const stepMsg = data?.error?.message || `Upstream HTTP ${upstreamResp.status}`;
         attemptErrors.push(`${usedProvider} (${upstreamResp.status}): ${stepMsg}`);
-        if (![400, 401, 403, 404].includes(upstreamResp.status)) break;
+        if (![400, 401, 403, 404, 429, 503].includes(upstreamResp.status)) break;
       }
 
       if (!upstreamResp || !upstreamResp.ok) {

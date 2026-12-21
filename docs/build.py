@@ -246,8 +246,8 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
   <div class="agent-dialog">
     <div class="agent-head">
       <div class="agent-head-l">
-        <span class="agent-spark-pill">&#10022; Agentic AI Search</span>
-        <h2 id="agentTitle">Portfolio &amp; Project Discovery Agent</h2>
+        <span class="agent-spark-pill">&#10022; AI Profile &amp; Portfolio Assistant</span>
+        <h2 id="agentTitle">Gautam Reddy &mdash; Profile &amp; Project Assistant</h2>
         <span class="agent-mode-badge" id="agentModeBadge" data-mode="local">Local Agent</span>
       </div>
       <div class="agent-head-actions">
@@ -291,34 +291,34 @@ def page(path, title, desc, body, p="", cur="", ld="", robots="index, follow, ma
     </div>
     <div class="agent-feed" id="agentFeed" aria-live="polite" data-lenis-prevent></div>
     <form class="agent-foot-form" id="agentForm">
-      <label class="sr-only" for="agentInput">Ask the Portfolio Agent to find projects or deliverables</label>
-      <input id="agentInput" type="search" placeholder="Ask e.g. Show Data Analyst SQL projects, Payment Gateway BRD, Power BI..." autocomplete="off">
-      <button class="btn btn-primary btn-sm" type="submit">Ask Agent &rarr;</button>
+      <label class="sr-only" for="agentInput">Ask Gautam Reddy's Profile Assistant about experience, skills, projects, or contact details</label>
+      <input id="agentInput" type="search" placeholder="Ask about Gautam's experience, skills, SQL/Power BI projects, BRDs, or contact..." autocomplete="off">
+      <button class="btn btn-primary btn-sm" type="submit">Ask Assistant &rarr;</button>
     </form>
   </div>
 </aside>
-<aside id="agentWelcomePop" class="agent-pop" aria-label="Portfolio Assistant Welcome" hidden>
+<aside id="agentWelcomePop" class="agent-pop" aria-label="Profile Assistant Welcome" hidden>
   <div class="agent-pop-head">
     <div class="agent-pop-title">
       <span class="agent-pop-dot" aria-hidden="true"></span>
-      <span>&#10022; Portfolio Assistant</span>
+      <span>&#10022; Profile Assistant</span>
     </div>
     <div class="agent-pop-actions">
-      <button class="agent-pop-expand" id="agentPopExpand" type="button" title="Open full AI search" aria-label="Open full AI Portfolio Agent">&#8599; Full View</button>
+      <button class="agent-pop-expand" id="agentPopExpand" type="button" title="Open full AI Profile Assistant" aria-label="Open full AI Profile & Portfolio Assistant">&#8599; Full View</button>
       <button class="icon-btn agent-pop-close" id="agentPopClose" type="button" aria-label="Close welcome assistant">&times;</button>
     </div>
   </div>
   <div class="agent-pop-body">
-    <p class="agent-pop-msg" id="agentPopMsg">Hi! Need help finding relevant work? Tell me what you&rsquo;re looking for &mdash; Data Analyst SQL/Power BI demos, Business Analyst specs (BRD/FRD), or the Payment Gateway case study.</p>
+    <p class="agent-pop-msg" id="agentPopMsg">Hi! I&rsquo;m Gautam Reddy&rsquo;s Profile Assistant. Ask me about his 4+ years of BA experience, skills, SQL/Power BI projects, Payment Gateway specs, or contact info.</p>
     <div class="agent-pop-chips" aria-label="Quick help topics">
+      <button type="button" class="agent-chip" data-pop-q="Tell me about Gautam Reddy's experience, skills and background">Profile &amp; Experience</button>
       <button type="button" class="agent-chip" data-pop-q="Show Data Analyst projects and SQL work">Data Analyst &amp; SQL</button>
-      <button type="button" class="agent-chip" data-pop-q="Business Analyst BRD FRD STTM samples">BA Specs (BRD/FRD)</button>
       <button type="button" class="agent-chip" data-pop-q="Payment Gateway integration OpenAPI and ROI">Payment Gateway</button>
     </div>
   </div>
   <form class="agent-pop-form" id="agentPopForm">
-    <label class="sr-only" for="agentPopInput">Tell the Portfolio Assistant what project or skills you want to see</label>
-    <input id="agentPopInput" type="search" placeholder="Write what you want (e.g. Data Analyst)..." autocomplete="off">
+    <label class="sr-only" for="agentPopInput">Ask the Profile Assistant anything about Gautam Reddy or his projects</label>
+    <input id="agentPopInput" type="search" placeholder="Ask about experience, skills, SQL..." autocomplete="off">
     <button class="btn btn-primary btn-sm" id="agentPopSubmit" type="submit">Ask AI &rarr;</button>
   </form>
 </aside>
@@ -2068,42 +2068,192 @@ def write_agent_index():
 
     kb.extend([
         {
-            "id": "career-exp",
+            "id": "profile-overview",
             "kind": "career",
             "featured": False,
-            "category": "Resume & Experience",
-            "title": "Gautam Reddy — 4+ Years Business Analyst & Data Analysis Track Record",
-            "summary": "Experienced Business Analyst in Bengaluru across Marolix Technology Solutions, Vmoksha Technologies, and Iinfocomm IT Services: 2 payment gateway integrations (REST APIs/OpenAPI/Postman), 100K+ SQL & Python (Azure) validated transactions, Power BI reporting, and 350+ SIT/UAT cases with zero critical defects.",
-            "metrics": "4+ Years | 100K+ Txns Validated | 350+ SIT/UAT Cases | Google Data Analytics Cert",
-            "statusNote": "Bengaluru, India (IST)",
-            "tags": ["Resume", "Marolix", "Vmoksha", "Iinfocomm", "SQL & Python"],
-            "keywords": ["experience", "hire", "cv", "resume", "4+ years", "marolix", "vmoksha", "iinfocomm", "bengaluru"],
-            "intents": ["career_hiring", "business_analyst", "data_analyst"],
+            "category": "Candidate Profile • Overview",
+            "title": "Gautam Reddy — Business Analyst Profile & Background",
+            "summary": "Business Analyst based in Bengaluru, India (IST / UTC+5:30, overlapping EMEA & US morning hours) with 4+ years of experience connecting stakeholder requirements, payment gateway REST APIs, SQL/Python validation, and UAT delivery. Open to full-time, hybrid, and remote Business Analyst & Technical/Data-focused BA roles.",
+            "metrics": "4+ Years | Bengaluru IST | Full-Time / Hybrid / Remote | 2 Payment Gateways | 100K+ Records",
+            "statusNote": "Open to BA Roles",
+            "tags": ["Gautam Reddy", "Business Analyst", "Bengaluru", "4+ Years"],
+            "keywords": ["who is", "profile", "bio", "introduce", "background", "about", "candidate", "summary", "overview", "gautam"],
+            "intents": ["profile_about", "experience_companies"],
+            "url": "about.html",
+            "repoUrl": "",
+            "thumb": "",
+            "files": [
+                {"href": "resume.html", "label": "View Resume", "download": False},
+                {"href": f"mailto:{EMAIL}", "label": f"Email ({EMAIL})", "download": False},
+                {"href": LI, "label": "LinkedIn ↗", "download": False},
+            ],
+        },
+        {
+            "id": "profile-marolix",
+            "kind": "career",
+            "featured": False,
+            "category": "Experience • Role 1",
+            "title": "Business Analyst — Marolix Technology Solutions Pvt Ltd (Hyderabad)",
+            "summary": "Aligned 13+ stakeholders across Business, Operations, Product, Compliance & PMO via 20+ workshops (BRDs, FRDs, SRS, BDD). Specified 2 payment gateway integrations (REST APIs, Swagger/OpenAPI, JSON/XML mappings, Postman, Visio/Lucidchart), analyzed 100,000+ transaction records with SQL & Python on Azure (Power BI SLA findings), handled 12+ CRs across 2 SAFe releases, and coordinated 350+ SIT/UAT cases with zero critical defects.",
+            "metrics": "20+ Workshops | 2 Payment Gateways | 100K+ Txns (SQL/Azure) | 350+ UAT Cases (0 Critical Bugs)",
+            "statusNote": "Hyderabad • Role 1",
+            "tags": ["Marolix", "Payment Gateways", "REST APIs", "SQL & Azure", "350+ UAT"],
+            "keywords": ["marolix", "hyderabad", "experience", "employer", "company", "safe", "workshops", "moscow", "postman"],
+            "intents": ["experience_companies", "api_payments", "business_analyst", "qa_testing"],
             "url": "resume.html",
             "repoUrl": "",
             "thumb": "",
-            "files": [],
+            "files": [
+                {"href": "resume.html", "label": "Full Role Details", "download": False},
+                {"href": "projects.html#case-study", "label": "Related Gateway Study", "download": False},
+            ],
         },
         {
-            "id": "career-services",
+            "id": "profile-vmoksha-iinfocomm",
             "kind": "career",
             "featured": False,
-            "category": "Consulting & Contact",
-            "title": "BA Services, SQL/BI Reporting & Direct Role Enquiry",
-            "summary": "Engage Gautam Reddy for Requirements Engineering (BRD/FRD/User Stories), API & Payment Gateway Integration Specs, SQL/Power BI Data Analysis, or full-time/hybrid/remote Business Analyst & Data Analyst opportunities.",
-            "metrics": "Full-Time / Hybrid / Remote | Bengaluru | Response with Context",
+            "category": "Experience • Roles 2–4",
+            "title": "BA & Associate Software Engineer — Vmoksha & Iinfocomm (Bengaluru)",
+            "summary": "Vmoksha Technologies Pvt. Ltd (Bengaluru): Business Analyst — applied SQL, fishbone & 5-Why root-cause analysis + Lean/Six Sigma to save 2 weeks per cycle. Iinfocomm IT Services Private Limited (Bengaluru): Business Analyst (3 concurrent modules, Three Amigos BDD, SRS/RTM/RACI across 4 business units, 50+ JIRA test cases, 0 post-launch incidents) after promotion from Associate Software Engineer in 17 months (6 months ahead of schedule) delivering Power BI models for 15+ stakeholders.",
+            "metrics": "Vmoksha (2 wks/cycle saved) | Iinfocomm BA & ASE (Promoted 6 mos early in 17 mos)",
+            "statusNote": "Bengaluru • Roles 2–4",
+            "tags": ["Vmoksha", "Iinfocomm", "Lean / Six Sigma", "Three Amigos", "Promoted Early"],
+            "keywords": ["vmoksha", "iinfocomm", "infocomm", "bengaluru", "associate software engineer", "ase", "promotion", "promoted", "six sigma", "three amigos"],
+            "intents": ["experience_companies", "business_analyst", "bi_reporting"],
+            "url": "resume.html",
+            "repoUrl": "",
+            "thumb": "",
+            "files": [
+                {"href": "resume.html", "label": "View Full Timeline", "download": False},
+                {"href": "about.html", "label": "Career Path Page", "download": False},
+            ],
+        },
+        {
+            "id": "profile-skills-tools",
+            "kind": "career",
+            "featured": False,
+            "category": "Skills & Tooling Stack",
+            "title": "Core Competencies, BA Artifacts & Technical Tools (4+ Years)",
+            "summary": "Business Analysis: BRD/FRD/SRS, User Stories, BDD, Fit-Gap, BPMN/UML. Technical & API: REST APIs, Swagger/OpenAPI contract review, JSON/XML data mapping, STTM, Postman, Payment Gateways. Data & BI: SQL (PostgreSQL/DuckDB/Snowflake), Python (Pandas), Power BI & DAX, Excel. Agile & QA: JIRA, Confluence, Azure DevOps, Visio, Lucidchart, Figma, UAT/SIT/RTM & defect triage.",
+            "metrics": "BA Specs | OpenAPI & Postman | SQL, Python, Power BI, Excel | JIRA, Confluence, Azure DevOps, Figma",
+            "statusNote": "4 Competency Pillars",
+            "tags": ["SQL & Python", "Power BI", "JIRA / Confluence", "OpenAPI / Postman", "Figma / Visio"],
+            "keywords": ["skills", "tools", "tech stack", "stack", "competencies", "jira", "confluence", "azure devops", "visio", "lucidchart", "figma", "postman", "excel"],
+            "intents": ["skills_tools", "business_analyst", "data_analyst", "bi_reporting"],
+            "url": "resume.html",
+            "repoUrl": "",
+            "thumb": "",
+            "files": [
+                {"href": "resume.html", "label": "Skills Filter on Resume", "download": False},
+                {"href": HR, "label": "HackerRank ↗", "download": False},
+            ],
+        },
+        {
+            "id": "profile-education-certs",
+            "kind": "career",
+            "featured": False,
+            "category": "Education & Credentials",
+            "title": "Education & Certifications — B.Tech (CS Minor) & Google Data Analytics",
+            "summary": "Degree: B.Tech, Mechanical Engineering (Minor: Computer Science) from Biju Patnaik University of Technology (2016 to 2020). Certification: Google Data Analytics Professional Certificate (Coursera, 2023).",
+            "metrics": "B.Tech Mech Engg (Minor: CS) 2016–2020 | Google Data Analytics Cert (2023)",
+            "statusNote": "Verified Credentials",
+            "tags": ["B.Tech (CS Minor)", "BPUT 2016–2020", "Google Data Analytics", "Coursera 2023"],
+            "keywords": ["education", "degree", "btech", "b.tech", "biju", "bput", "mechanical", "computer science", "minor", "college", "university", "certification", "certificate", "coursera", "google data analytics"],
+            "intents": ["education_certs", "profile_about"],
+            "url": "resume.html",
+            "repoUrl": "",
+            "thumb": "",
+            "files": [
+                {"href": "resume.html", "label": "View on Resume", "download": False},
+                {"href": LI, "label": "LinkedIn Profile ↗", "download": False},
+            ],
+        },
+        {
+            "id": "profile-contact-hiring",
+            "kind": "career",
+            "featured": False,
+            "category": "Contact & Role Enquiries",
+            "title": f"Contact Gautam Reddy Directly ({EMAIL})",
+            "summary": f"Direct Email: {EMAIL} (typically replies within 1–2 business days). Location: Bengaluru, India (IST / UTC+5:30 with overlap for EMEA and US morning hours). LinkedIn: gautam-reddy-analyst • GitHub: reddygautam98 • HackerRank: reddygautam98. Open to full-time, hybrid, remote BA roles, or scoped consulting.",
+            "metrics": f"{EMAIL} | Bengaluru IST (EMEA/US overlap) | LinkedIn & GitHub",
             "statusNote": "Open to Roles & Scoping",
-            "tags": ["Services", "Contact", "Requirements", "SQL Analytics", "Power BI"],
-            "keywords": ["hire", "contact", "email", "services", "enquiry", "role", "consulting"],
-            "intents": ["career_hiring", "data_analyst", "business_analyst", "bi_reporting"],
+            "tags": ["Email", "LinkedIn", "GitHub", "HackerRank", "Bengaluru IST"],
+            "keywords": ["contact", "email", "mail", "gmail", "linkedin", "github", "hackerrank", "hire", "hiring", "availability", "remote", "hybrid", "timezone", "ist", "consulting"],
+            "intents": ["contact_hiring", "profile_about"],
             "url": "contact.html",
             "repoUrl": "",
             "thumb": "",
-            "files": [],
+            "files": [
+                {"href": f"mailto:{EMAIL}", "label": "Send Email", "download": False},
+                {"href": LI, "label": "LinkedIn ↗", "download": False},
+                {"href": GH.rstrip("/"), "label": "GitHub ↗", "download": False},
+            ],
+        },
+        {
+            "id": "profile-resume-access",
+            "kind": "career",
+            "featured": False,
+            "category": "Resume Access & Privacy Policy",
+            "title": "Resume Viewing, Print / Save PDF & Contact Boundaries",
+            "summary": f"There is no separate downloadable resume PDF/Word file hosted on this site—view the complete ATS-friendly interactive resume (with skill-focus filters and browser Print / Save PDF) at resume.html. Phone number and compensation expectations are intentionally omitted from the public site; contact {EMAIL} directly.",
+            "metrics": "View/Print on resume.html | No direct file download | No public phone/CTC listed",
+            "statusNote": "Site Policy Disclosure",
+            "tags": ["Resume View", "Print/PDF", "Privacy Policy", "Direct Email"],
+            "keywords": ["resume", "cv", "download resume", "pdf resume", "phone", "mobile", "number", "call", "salary", "ctc", "compensation", "pay", "privacy"],
+            "intents": ["resume_cv", "privacy_boundary", "contact_hiring"],
+            "url": "resume.html",
+            "repoUrl": "",
+            "thumb": "",
+            "files": [
+                {"href": "resume.html", "label": "Open Interactive Resume", "download": False},
+                {"href": "contact.html", "label": "Prepare Email Draft", "download": False},
+            ],
         },
     ])
 
-    js_out = "/* Auto-generated by docs/build.py — Grounded Portfolio Agent Knowledge Base */\nwindow.GR_AGENT_KB = " + json.dumps(kb, ensure_ascii=False, indent=2) + ";\n"
+    profile_summary = {
+        "name": "Gautam Reddy",
+        "role": "Business Analyst",
+        "experience": "4+ years across requirements engineering, payment gateway & REST API integrations, SQL/Python data analysis, Power BI reporting, and Agile UAT",
+        "location": "Bengaluru, India (IST / UTC+5:30; overlaps EMEA & US morning hours)",
+        "availability": "Open to full-time, hybrid, and remote Business Analyst / Data-focused BA roles, plus defined BA scoping",
+        "email": EMAIL,
+        "links": {
+            "linkedin": LI,
+            "github": GH.rstrip("/"),
+            "hackerrank": HR,
+            "portfolio_pages": ["index.html", "about.html", "resume.html", "projects.html", "samples/index.html", "services.html", "contact.html"],
+        },
+        "metrics": [
+            "100,000+ transaction records validated (SQL & Python on Azure)",
+            "350+ SIT, UAT & regression test cases cleared (0 critical defects) at Marolix + 50+ JIRA test cases at Iinfocomm",
+            "20+ requirements workshops across 13+ stakeholders",
+            "12+ change requests managed across 2 SAFe releases",
+            "2 payment gateway integrations specified (REST APIs, Swagger/OpenAPI, Postman, UML/data mapping)",
+            "Promoted from Associate Software Engineer to Business Analyst in 17 months (6 months ahead of timeline) at Iinfocomm",
+            "Saved 2 weeks per improvement cycle using SQL, Lean & Six Sigma at Vmoksha",
+        ],
+        "roles": [
+            "Business Analyst — Marolix Technology Solutions Pvt Ltd (Hyderabad, India)",
+            "Business Analyst — Vmoksha Technologies Pvt. Ltd (Bengaluru, India)",
+            "Business Analyst — Iinfocomm IT Services Private Limited (Bengaluru, India)",
+            "Associate Software Engineer (Promoted to BA after 17 months) — Iinfocomm IT Services Private Limited (Bengaluru, India)",
+        ],
+        "education": "B.Tech, Mechanical Engineering (Minor: Computer Science), Biju Patnaik University of Technology (2016 to 2020)",
+        "certification": "Google Data Analytics Professional Certificate (Coursera, 2023)",
+        "tools": ["SQL", "PostgreSQL", "DuckDB", "Snowflake", "Python (Pandas)", "Power BI & DAX", "Excel", "Azure", "Swagger / OpenAPI", "Postman", "JIRA", "Confluence", "Azure DevOps", "Visio", "Lucidchart", "Figma"],
+        "disclosures_and_boundaries": [
+            "No downloadable resume file (PDF/DOCX) is hosted; resume is viewable and browser-printable on resume.html.",
+            "Phone number and salary/CTC expectations are intentionally not published; inquiries go via email (gautamreddy098@gmail.com) or contact.html.",
+            "PayTrack BA samples are illustrative fictional artifacts; Data-Driven Payment Gateway Requirements uses public Kaggle Olist order keys paired with simulated gateway/settlement telemetry layers.",
+        ],
+    }
+
+    js_out = (
+        "/* Auto-generated by docs/build.py — Grounded Portfolio & Profile Agent Knowledge Base */\n"
+        + "window.GR_PROFILE = " + json.dumps(profile_summary, ensure_ascii=False, indent=2) + ";\n"
+        + "window.GR_AGENT_KB = " + json.dumps(kb, ensure_ascii=False, indent=2) + ";\n"
+    )
     open("assets/agent-index.js", "w", encoding="utf-8", newline="\n").write(js_out)
 
 write_agent_index()

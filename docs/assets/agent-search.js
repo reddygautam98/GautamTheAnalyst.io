@@ -29,36 +29,90 @@
     return base + href.replace(/^\//, "");
   }
 
-  /* 1. Multi-Intent Domain Classifier & Synonym Expansion Graph */
+  /* 1. Multi-Intent Domain & Profile Classifier + Synonym Expansion Graph */
+  var STOPWORDS = {
+    a: 1, an: 1, the: 1, and: 1, or: 1, of: 1, to: 1, in: 1, on: 1, at: 1, for: 1, with: 1, from: 1, by: 1, as: 1,
+    is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, being: 1, am: 1, do: 1, does: 1, did: 1, has: 1, have: 1, had: 1,
+    can: 1, could: 1, would: 1, should: 1, will: 1, shall: 1, may: 1, might: 1,
+    he: 1, him: 1, his: 1, she: 1, her: 1, they: 1, them: 1, their: 1, you: 1, your: 1, me: 1, my: 1, we: 1, our: 1,
+    it: 1, its: 1, this: 1, that: 1, these: 1, those: 1, there: 1, here: 1,
+    what: 1, who: 1, whom: 1, whose: 1, which: 1, where: 1, when: 1, why: 1, how: 1,
+    tell: 1, show: 1, give: 1, find: 1, list: 1, get: 1, see: 1, know: 1, want: 1, need: 1, look: 1, looking: 1,
+    about: 1, please: 1, any: 1, all: 1, some: 1, more: 1, details: 1, detail: 1, info: 1, information: 1,
+    use: 1, used: 1, using: 1, work: 1, working: 1, worked: 1, project: 1, projects: 1, gautam: 1, reddy: 1
+  };
+
   var INTENTS = [
+    {
+      id: "privacy_boundary",
+      label: "Contact Boundaries & Privacy",
+      triggers: ["phone", "phone number", "mobile", "whatsapp", "call him", "salary", "ctc", "expected ctc", "compensation", "package", "hourly rate", "age", "home address"],
+      synonyms: ["contact", "email", "gautamreddy098@gmail.com", "privacy", "resume"]
+    },
+    {
+      id: "resume_cv",
+      label: "Resume & Printable Profile",
+      triggers: ["download resume", "resume pdf", "resume", "cv", "curriculum vitae", "printable resume"],
+      synonyms: ["resume", "experience", "marolix", "vmoksha", "iinfocomm", "education"]
+    },
+    {
+      id: "contact_hiring",
+      label: "Contact, Email & Availability",
+      triggers: ["contact", "email", "gmail", "mail", "linkedin", "github", "hackerrank", "reach out", "hire", "hiring", "available", "availability", "remote", "hybrid", "full-time", "timezone", "ist", "emea", "consulting", "services", "location", "bengaluru", "bangalore"],
+      synonyms: ["gautamreddy098@gmail.com", "contact", "linkedin", "github", "bengaluru", "remote", "services"]
+    },
+    {
+      id: "education_certs",
+      label: "Education & Certifications",
+      triggers: ["education", "degree", "btech", "b.tech", "college", "university", "biju", "bput", "mechanical", "minor", "certification", "certifications", "certificate", "coursera", "google data analytics", "academic", "graduated"],
+      synonyms: ["b.tech", "bput", "coursera", "google data analytics", "education", "certificate"]
+    },
+    {
+      id: "experience_companies",
+      label: "Experience & Career Timeline",
+      triggers: ["experience", "career", "company", "companies", "employer", "employers", "marolix", "hyderabad", "vmoksha", "iinfocomm", "infocomm", "associate software engineer", "ase", "promoted", "promotion", "years", "4+ years", "timeline", "background"],
+      synonyms: ["marolix", "vmoksha", "iinfocomm", "business analyst", "4+ years", "hyderabad", "bengaluru"]
+    },
+    {
+      id: "skills_tools",
+      label: "Core Skills & Tooling Stack",
+      triggers: ["skill", "skills", "tool", "tools", "tech stack", "stack", "competencies", "jira", "confluence", "azure devops", "devops", "visio", "lucidchart", "figma", "postman", "methodology", "agile", "scrum", "safe", "lean", "six sigma"],
+      synonyms: ["sql", "python", "power bi", "jira", "confluence", "postman", "openapi", "figma", "visio", "excel"]
+    },
+    {
+      id: "profile_about",
+      label: "Candidate Profile & Bio",
+      triggers: ["who is", "who are you", "profile", "bio", "introduce", "about gautam", "about him", "tell me about him", "summary", "overview", "yourself"],
+      synonyms: ["gautam reddy", "business analyst", "bengaluru", "4+ years", "marolix", "payment gateway"]
+    },
     {
       id: "data_analyst",
       label: "Data Analyst & SQL Analytics",
       triggers: ["data analyst", "data analytics", "data analysis", "analytics", "sql", "postgresql", "duckdb", "snowflake", "python", "pandas", "eda", "excel", "statistics", "hypothesis", "hypotheses", "dataset", "datasets", "csv", "reporting", "query", "queries", "sales data", "loan", "financial", "olist", "cohort", "correlation"],
-      synonyms: ["sql", "postgresql", "duckdb", "snowflake", "python", "pandas", "excel", "analytics", "dataset", "kpi", "csv", "sla", "eda", "aggregation", "cte", "window"]
+      synonyms: ["sql", "postgresql", "duckdb", "snowflake", "python", "pandas", "excel", "analytics", "kpi", "csv", "sla", "eda", "cte"]
     },
     {
       id: "bi_reporting",
       label: "BI Dashboards & Reporting",
       triggers: ["power bi", "powerbi", "pbix", "dax", "dashboard", "dashboards", "bi", "business intelligence", "visual", "visualization", "forecast", "forecasting", "hr", "human resource", "attrition", "turnover", "gamezone", "retention", "monetization", "insights", "margin"],
-      synonyms: ["power bi", "dax", "pbix", "star schema", "kpi", "dashboard", "margin", "turnover", "retention", "reporting"]
+      synonyms: ["power bi", "dax", "pbix", "star schema", "kpi", "dashboard", "margin", "turnover", "retention"]
     },
     {
       id: "business_analyst",
       label: "Business Analysis & Specs (BRD/FRD)",
-      triggers: ["business analyst", "ba", "brd", "frd", "srs", "requirements", "requirement", "user story", "user stories", "bdd", "gherkin", "rtm", "traceability", "sttm", "data mapping", "bpmn", "uml", "wireframe", "wireframes", "figma", "figjam", "mom", "workshop", "discovery", "cutover", "go-live", "paytrack", "raci", "gap", "scope"],
+      triggers: ["business analyst", "ba", "brd", "frd", "srs", "requirements", "requirement", "user story", "user stories", "bdd", "gherkin", "rtm", "traceability", "sttm", "data mapping", "bpmn", "uml", "wireframe", "wireframes", "mom", "workshop", "discovery", "cutover", "go-live", "paytrack", "raci", "gap", "scope"],
       synonyms: ["brd", "frd", "srs", "sttm", "rtm", "user stories", "bdd", "bpmn", "wireframes", "traceability", "cutover", "requirements"]
     },
     {
       id: "api_payments",
       label: "Payment Gateway & REST APIs",
-      triggers: ["payment", "payments", "gateway", "gateways", "stripe", "razorpay", "boleto", "split", "webhook", "webhooks", "hmac", "api", "apis", "rest", "openapi", "swagger", "postman", "json", "yaml", "ddl", "schema", "state machine", "idempotency", "failover", "reconciliation", "recon", "roi", "ddpg"],
-      synonyms: ["payment gateway", "openapi", "rest api", "webhook", "hmac", "postgresql", "state machine", "postman", "reconciliation", "failover", "split-pay"]
+      triggers: ["payment", "payments", "gateway", "gateways", "stripe", "razorpay", "boleto", "split", "webhook", "webhooks", "hmac", "api", "apis", "rest", "openapi", "swagger", "json", "yaml", "ddl", "schema", "state machine", "idempotency", "failover", "reconciliation", "recon", "roi", "ddpg"],
+      synonyms: ["payment gateway", "openapi", "rest api", "webhook", "hmac", "postgresql", "state machine", "postman", "reconciliation", "failover"]
     },
     {
       id: "qa_testing",
       label: "UAT, QA & Test Evidence",
-      triggers: ["uat", "sit", "qa", "test", "testing", "test case", "test cases", "pytest", "defect", "defects", "jira", "regression", "audit", "validation", "readiness"],
+      triggers: ["uat", "sit", "qa", "test", "testing", "test case", "test cases", "pytest", "defect", "defects", "regression", "audit", "validation", "readiness"],
       synonyms: ["uat", "sit", "test cases", "pytest", "postman", "rtm", "audit", "validation", "regression"]
     },
     {
@@ -66,22 +120,37 @@
       label: "Data Pipelines & AI Prototype",
       triggers: ["etl", "elt", "pipeline", "pipelines", "airflow", "astro", "medallion", "bronze", "silver", "gold", "metalayer", "scd", "grafana", "rag", "ai", "llm", "faiss", "clinchat", "vector", "agent", "agentic"],
       synonyms: ["airflow", "medallion", "etl", "bronze", "silver", "gold", "rag", "fastapi", "faiss", "pipeline"]
-    },
-    {
-      id: "career_hiring",
-      label: "Experience, Resume & Hiring",
-      triggers: ["resume", "cv", "experience", "career", "marolix", "vmoksha", "iinfocomm", "bengaluru", "bangalore", "hire", "contact", "email", "services", "consulting", "years", "4+ years", "about", "education", "skills", "cert", "certificate", "background"],
-      synonyms: ["business analyst", "marolix", "vmoksha", "iinfocomm", "bengaluru", "resume", "contact", "services", "4+ years"]
     }
   ];
+
+  var GREETING_RE = /^(hi|hello|hey|hii|yo|namaste|good\s*(morning|afternoon|evening)|greetings|start|help|what can you do\??|who are you\??)[!.,\s]*$/i;
+  var FOLLOWUP_REF_RE = /\b(that|this|there|those|them|it|its|same|above|previous)\b|\btell me more\b/i;
+
+  function escRe(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function hasTerm(haystack, term) {
+    if (!haystack || !term) return false;
+    if (term.length <= 3) {
+      return new RegExp("(?:^|[^a-z0-9])" + escRe(term) + "(?:$|[^a-z0-9])").test(haystack);
+    }
+    return haystack.indexOf(term) !== -1;
+  }
 
   function tokenize(text) {
     return String(text || "")
       .toLowerCase()
-      .replace(/[^a-z0-9+.#/_-]+/g, " ")
+      .replace(/[^a-z0-9+.#@/_-]+/g, " ")
       .trim()
       .split(/\s+/)
       .filter(function (t) { return t.length > 1; });
+  }
+
+  function contentTokens(text) {
+    return tokenize(text).filter(function (t) {
+      return !STOPWORDS[t] && (t.length >= 2);
+    });
   }
 
   function detectIntents(query) {
@@ -93,10 +162,12 @@
       var hits = 0;
       intent.triggers.forEach(function (tr) {
         if (tr.indexOf(" ") !== -1) {
-          if (qLower.indexOf(tr) !== -1) hits += 3;
+          if (qLower.indexOf(tr) !== -1) hits += 3.5;
         } else {
           tokens.forEach(function (tok) {
-            if (tok === tr || (tok.length >= 4 && tr.indexOf(tok) === 0)) hits += 1.5;
+            if (STOPWORDS[tok]) return;
+            if (tok === tr) hits += 2.0;
+            else if (tok.length >= 5 && tr.length >= 5 && (tr.indexOf(tok) === 0 || tok.indexOf(tr) === 0)) hits += 1.4;
           });
         }
       });
@@ -109,9 +180,9 @@
 
   function buildTermWeights(query, intents) {
     var weights = {};
-    var tokens = tokenize(query);
+    var tokens = contentTokens(query);
     tokens.forEach(function (t) {
-      weights[t] = (weights[t] || 0) + 4.0;
+      weights[t] = (weights[t] || 0) + 4.2;
     });
     intents.forEach(function (it, idx) {
       var mult = idx === 0 ? 1.8 : 1.0;
@@ -122,7 +193,7 @@
     return weights;
   }
 
-  function scoreItem(item, query, weights, intents) {
+  function scoreItem(item, query, weights, intents, rawContentTokens) {
     var qLower = query.toLowerCase().trim();
     var titleL = (item.title || "").toLowerCase();
     var catL = (item.category || "").toLowerCase();
@@ -134,110 +205,232 @@
 
     var score = 0;
     var reasons = [];
+    var directHits = 0;
 
-    if (qLower.length >= 3) {
-      if (titleL.indexOf(qLower) !== -1) { score += 16; reasons.push("Title match"); }
-      if (tagsL.indexOf(qLower) !== -1 || catL.indexOf(qLower) !== -1) { score += 11; reasons.push("Category & tag match"); }
-      if (sumL.indexOf(qLower) !== -1 || metL.indexOf(qLower) !== -1) { score += 7; }
+    if (qLower.length >= 4 && rawContentTokens.length >= 1) {
+      if (hasTerm(titleL, qLower)) { score += 16; directHits++; reasons.push("Title match"); }
+      if (hasTerm(tagsL, qLower) || hasTerm(catL, qLower)) { score += 11; directHits++; reasons.push("Category & tag match"); }
+      if (hasTerm(sumL, qLower) || hasTerm(metL, qLower)) { score += 7; directHits++; }
     }
+
+    rawContentTokens.forEach(function (ct) {
+      if (hasTerm(titleL, ct) || hasTerm(tagsL, ct) || hasTerm(keysL, ct) || hasTerm(catL, ct) || hasTerm(sumL, ct) || hasTerm(metL, ct) || hasTerm(filesL, ct)) {
+        directHits++;
+      }
+    });
 
     Object.keys(weights).forEach(function (term) {
       var w = weights[term];
-      if (titleL.indexOf(term) !== -1) score += w * 2.4;
-      if (tagsL.indexOf(term) !== -1 || catL.indexOf(term) !== -1) score += w * 1.9;
-      if (keysL.indexOf(term) !== -1) score += w * 1.5;
-      if (sumL.indexOf(term) !== -1) score += w * 1.1;
-      if (metL.indexOf(term) !== -1) score += w * 1.0;
-      if (filesL.indexOf(term) !== -1) score += w * 1.3;
+      if (hasTerm(titleL, term)) score += w * 2.5;
+      if (hasTerm(tagsL, term) || hasTerm(catL, term)) score += w * 2.0;
+      if (hasTerm(keysL, term)) score += w * 1.6;
+      if (hasTerm(sumL, term)) score += w * 1.15;
+      if (hasTerm(metL, term)) score += w * 1.05;
+      if (hasTerm(filesL, term)) score += w * 1.3;
     });
 
-    // Role / Intent Affinity Boost
     var itemIntents = item.intents || [];
+    var intentMatched = false;
     intents.forEach(function (it, idx) {
       if (itemIntents.indexOf(it.id) !== -1) {
-        score += (idx === 0 ? 12 : 6);
+        score += (idx === 0 ? 15 : 7);
+        intentMatched = true;
         if (reasons.indexOf(it.label) === -1) reasons.push(it.label);
       }
     });
 
-    // Prefer featured / live demo projects slightly on ties
-    if (item.kind === "project") score += 2.2;
-    if (item.featured) score += 1.5;
+    // If neither intent matched nor any content keyword hit, avoid false positive noise
+    if (!intentMatched && directHits === 0) {
+      return { item: item, score: 0, directHits: 0, reasons: [] };
+    }
 
-    return { item: item, score: score, reasons: reasons.slice(0, 3) };
+    // Balanced kind boost: projects slightly ahead for project queries, career/profile naturally competitive when profile intent hits
+    if (item.kind === "project") score += 2.0;
+    if (item.featured) score += 1.4;
+
+    return { item: item, score: score, directHits: directHits, reasons: reasons.slice(0, 3) };
+  }
+
+  var lastSearchRes = null;
+  var lastTopicRes = null;
+  var lastProjectRes = null;
+  var conversationHistory = [];
+  var NAMED_ENTITIES_RE = /\b(marolix|vmoksha|iinfocomm|infocomm|olist|ddpg|paytrack|gamezone|clinchat|hr\b|loan|sales|business insights)\b/i;
+
+  function findByIds(ids) {
+    var out = [];
+    ids.forEach(function (id) {
+      var found = kb.find(function (x) { return x.id === id; });
+      if (found) out.push({ item: found, score: 26, directHits: 2, reasons: [found.category] });
+    });
+    return out;
   }
 
   function runAgentSearch(rawQuery) {
     var q = String(rawQuery || "").trim();
-    if (!q || /^(help|all|show all|explore|portfolio|start)$/i.test(q)) {
-      var defaults = kb.filter(function (x) { return x.featured || x.kind === "project"; }).slice(0, 6);
+
+    if (!q || GREETING_RE.test(q)) {
+      var introCards = findByIds([
+        "profile-overview",
+        "proj-Data-Driven-Payment-Gateway-Requirements",
+        "proj-Sales-data-analysis",
+        "profile-contact-hiring"
+      ]);
       return {
-        query: q || "Portfolio overview",
-        intents: [{ id: "overview", label: "Full Portfolio Showcase" }],
-        expandedCount: 10,
-        results: defaults.map(function (it) { return { item: it, score: 25, reasons: [it.category] }; }),
-        summary: "Showing Gautam Reddy's flagship executed case studies, interactive analytics demo projects, and downloadable BA deliverables.",
-        followUps: ["Data Analyst & SQL projects", "Business Analyst & BRD samples", "Payment Gateway architecture", "Power BI dashboards"]
+        query: q || "Portfolio & Profile Overview",
+        intents: [{ id: "greeting", label: "Profile & Portfolio Concierge" }],
+        expandedCount: 6,
+        results: introCards,
+        skipCloud: true,
+        isOutOfScope: false,
+        summary: "Hello! I'm Gautam Reddy's Profile & Portfolio Assistant. Gautam is a Business Analyst in Bengaluru (IST) with 4+ years of experience in requirements engineering (BRD/FRD/OpenAPI), SQL & Python analytics, Power BI dashboards, and UAT delivery. Ask about his companies, skills, education, resume, contact email, or live projects—or pick a quick topic below.",
+        followUps: ["Tell me about Gautam's experience", "What tools and skills does he use?", "Education and certifications", "Data Analyst & SQL projects", "How to contact Gautam"]
       };
     }
 
-    var intents = detectIntents(q);
-    var weights = buildTermWeights(q, intents);
+    var effectiveQuery = q;
+    var usedContextNote = "";
+    var contextLeadItem = null;
+    var initialIntents = detectIntents(q);
+    var ctxSource = /\b(project|study|case|repo|work|it|that)\b/i.test(q) && lastProjectRes ? lastProjectRes : lastTopicRes;
+    if (ctxSource && ctxSource.results && ctxSource.results.length && FOLLOWUP_REF_RE.test(q) && !NAMED_ENTITIES_RE.test(q)) {
+      contextLeadItem = ctxSource.results[0].item;
+      var contextTokensStr = [
+        contextLeadItem.title,
+        (contextLeadItem.tags || []).slice(0, 4).join(" "),
+        contextLeadItem.metrics || "",
+        contextLeadItem.kind === "career" ? contextLeadItem.category : ""
+      ].join(" ");
+      effectiveQuery = q + " " + contextTokensStr;
+      usedContextNote = contextLeadItem.title;
+    }
+
+    var intents = initialIntents.length ? initialIntents : detectIntents(effectiveQuery);
+    var rawEffCT = contentTokens(effectiveQuery);
+
+    // Explicit Privacy / Phone / Salary Guard
+    if (intents.length && intents[0].id === "privacy_boundary") {
+      var privCards = findByIds(["profile-resume-access", "profile-contact-hiring", "profile-overview"]);
+      return {
+        query: q,
+        intents: [intents[0]],
+        expandedCount: 5,
+        results: privCards,
+        isOutOfScope: false,
+        usedContextNote: usedContextNote,
+        summary: "Phone numbers and salary/compensation figures are intentionally omitted from this public portfolio for privacy. You can contact Gautam Reddy directly at gautamreddy098@gmail.com (Bengaluru IST • replies within 1–2 business days) or use the Contact enquiry page.",
+        followUps: ["Contact Gautam via email", "View Profile & Experience", "Resume viewing & Print/PDF"]
+      };
+    }
+
+    var weights = buildTermWeights(effectiveQuery, intents);
     var scored = kb
-      .map(function (it) { return scoreItem(it, q, weights, intents); })
-      .filter(function (rObj) { return rObj.score >= 5.5; });
+      .map(function (it) { return scoreItem(it, effectiveQuery, weights, intents, rawEffCT); })
+      .filter(function (rObj) { return rObj.score >= 6.5; });
 
     scored.sort(function (a, b) { return b.score - a.score; });
 
-    // Balance: cap top 6-7 diverse high-signal matches
     var top = scored.slice(0, 6);
     var summary = "";
     var followUps = [];
+    var isOutOfScope = false;
 
     if (!top.length) {
-      top = kb.filter(function (x) { return x.featured; }).slice(0, 4).map(function (it) {
-        return { item: it, score: 12, reasons: ["Recommended Flagship Work"] };
-      });
-      summary = 'No exact match found for "' + q + '". Here are the highest-signal executed projects and BA deliverables you can explore or filter below:';
-      followUps = ["Data Analyst & SQL work", "Power BI & Excel dashboards", "Payment Gateway OpenAPI & BRD", "Experience & Resume"];
+      isOutOfScope = true;
+      top = findByIds([
+        "profile-overview",
+        "profile-skills-tools",
+        "proj-Data-Driven-Payment-Gateway-Requirements",
+        "profile-contact-hiring"
+      ]);
+      summary = 'I didn\u2019t find "' + q + '" in Gautam Reddy\u2019s public Business Analyst profile, resume, or portfolio repositories. You can review his core capabilities (Requirements/BRD/FRD, Payment Gateway APIs, SQL/Power BI Analytics, UAT) below or reach out at gautamreddy098@gmail.com to ask directly.';
+      followUps = ["What tools and skills does he use?", "Show Data Analyst SQL projects", "Payment Gateway Case Study", "Contact Gautam"];
     } else {
       var lead = top[0].item;
+      var topIntent = intents.length ? intents[0].id : "general";
       var intentNames = intents.slice(0, 2).map(function (i) { return i.label; }).join(" & ");
       var projCount = top.filter(function (t) { return t.item.kind === "project"; }).length;
-      var docCount = top.filter(function (t) { return t.item.kind !== "project"; }).length;
 
-      if (intents.length && intents[0].id === "data_analyst") {
-        summary = "Found " + top.length + " strong matches for Data Analyst work (" + projCount + " live demo projects & SQL suites). Highlights include " + lead.title + ", PostgreSQL analytical suites (Sales & Loan Risk), and 99,441-order DuckDB/Snowflake validation—each with downloadable scripts, briefs, or datasets below.";
-        followUps = ["Download SQL script packs", "Power BI & Excel forecasting", "DuckDB & Snowflake 99,441-order audit", "Filter Projects to Analytics"];
-      } else if (intents.length && intents[0].id === "bi_reporting") {
+      if (topIntent === "resume_cv") {
+        top = ensureLeadIds(top, ["profile-resume-access", "profile-overview", "profile-marolix", "profile-education-certs"]);
+        summary = "There is no separate downloadable resume PDF/Word file hosted on this portfolio—you can review Gautam Reddy\u2019s full interactive ATS-friendly resume (with skill-focus filters and browser Print / Save PDF) at resume.html, or connect via LinkedIn and HackerRank.";
+        followUps = ["Experience at Marolix, Vmoksha & Iinfocomm", "Education and certifications", "Download Payment Gateway Case Study PDF", "Contact Gautam"];
+      } else if (topIntent === "education_certs") {
+        top = ensureLeadIds(top, ["profile-education-certs", "profile-skills-tools", "profile-overview"]);
+        summary = "Gautam Reddy holds a B.Tech in Mechanical Engineering (Minor: Computer Science) from Biju Patnaik University of Technology (2016 to 2020) and earned the Google Data Analytics Professional Certificate (Coursera, 2023).";
+        followUps = ["What skills and tools does he use?", "Experience across Marolix, Vmoksha & Iinfocomm", "Show Data Analyst SQL projects"];
+      } else if (topIntent === "contact_hiring") {
+        top = ensureLeadIds(top, ["profile-contact-hiring", "profile-overview", "profile-resume-access"]);
+        summary = "Contact Gautam directly at gautamreddy098@gmail.com (typically replies within 1\u20132 business days) or connect on LinkedIn (/in/gautam-reddy-analyst) and GitHub (/reddygautam98). He is based in Bengaluru, India (IST / UTC+5:30 with EMEA & US morning overlap) and open to full-time, hybrid, remote BA roles, or defined scoping.";
+        followUps = ["View Resume & experience timeline", "What BA services does he offer?", "Data-Driven Payment Gateway Case Study"];
+      } else if (topIntent === "skills_tools") {
+        if (contextLeadItem) {
+          top = ensureLeadIds(top, [contextLeadItem.id, "profile-skills-tools"]);
+          summary = "For " + contextLeadItem.title + ": " + (contextLeadItem.metrics || contextLeadItem.summary) + ". Across his broader 4+ years toolkit, Gautam uses SQL (PostgreSQL/DuckDB/Snowflake), Python/Pandas, Power BI, OpenAPI/Postman, JIRA/Confluence, Azure DevOps, Visio, and Figma.";
+          followUps = ["Other Data Analyst SQL projects", "Business Analyst BRD/FRD specs", "Experience at Marolix"];
+        } else {
+          top = ensureLeadIds(top, ["profile-skills-tools", "profile-marolix"]);
+          summary = "Core toolkit across 4+ years: Business Analysis (BRD/FRD/SRS, User Stories/BDD, Fit-Gap, BPMN/UML), Technical/API (REST APIs, Swagger/OpenAPI, JSON/XML, STTM, Postman), Data & BI (SQL, PostgreSQL, DuckDB, Snowflake, Python/Pandas, Power BI & DAX, Excel), and Agile/QA (JIRA, Confluence, Azure DevOps, Visio, Lucidchart, Figma, SIT/UAT/RTM).";
+          followUps = ["Show Data Analyst SQL projects", "Show Power BI & Excel dashboards", "Payment Gateway OpenAPI & STTM", "Education and certifications"];
+        }
+      } else if (topIntent === "experience_companies") {
+        top = ensureLeadIds(top, ["profile-marolix", "profile-vmoksha-iinfocomm", "profile-overview"]);
+        summary = "Gautam brings 4+ years of Business Analyst experience across Marolix Technology Solutions Pvt Ltd (Hyderabad \u2014 2 payment gateway integrations, 100K+ SQL/Python records on Azure, 12+ SAFe CRs, 350+ SIT/UAT cases with 0 critical defects), Vmoksha Technologies Pvt. Ltd (Bengaluru \u2014 SQL, Lean/Six Sigma root-cause saving 2 weeks/cycle), and Iinfocomm IT Services (Bengaluru \u2014 promoted from Associate Software Engineer to BA in 17 months, 6 months ahead of timeline).";
+        followUps = ["Core skills and technical stack", "Education and certifications", "Show Payment Gateway Case Study", "Contact Gautam"];
+      } else if (topIntent === "profile_about") {
+        top = ensureLeadIds(top, ["profile-overview", "profile-marolix", "profile-skills-tools", "profile-education-certs", "profile-contact-hiring"]);
+        summary = "Gautam Reddy is a Business Analyst in Bengaluru (IST, 4+ years experience) who bridges stakeholder requirements, payment gateway REST APIs, SQL/Python analytics, and UAT delivery. Open to full-time, hybrid, and remote BA roles—email gautamreddy098@gmail.com or inspect his executed projects and BA specs below.";
+        followUps = ["Experience at Marolix, Vmoksha & Iinfocomm", "Education and certifications", "Core skills and technical tools", "Show Data Analyst SQL projects"];
+      } else if (topIntent === "data_analyst") {
+        summary = "Found " + top.length + " strong matches for Data Analyst work (" + projCount + " live demo projects & SQL suites). Highlights include " + lead.title + ", PostgreSQL analytical suites (Sales & Loan Risk), and 99,441-order DuckDB/Snowflake validation\u2014each with downloadable scripts, briefs, or datasets below.";
+        followUps = ["Power BI & Excel dashboards", "DuckDB & Snowflake 99,441-order audit", "What tools did he use in that project?", "Experience with SQL & Python at Marolix"];
+      } else if (topIntent === "bi_reporting") {
         summary = "Matched " + top.length + " Business Intelligence & reporting demos featuring Power BI (.pbix), DAX measures, star-schema data models, and interactive dashboards led by " + lead.title + ".";
-        followUps = ["Download HR & Sales .pbix models", "Show SQL analytics projects", "PayTrack Power BI KPI spec"];
-      } else if (intents.length && intents[0].id === "api_payments") {
-        summary = "Retrieved " + top.length + " Payment Gateway & REST API deliverables led by " + lead.title + " (BR-01..06, FR-01..10, OpenAPI 3.0.3 YAML, PostgreSQL DDL, Postman collection & HMAC webhooks) plus PayTrack reconciliation specs.";
-        followUps = ["OpenAPI 3.0 & Postman tests", "UAT 24 test cases", "Week 3 ROI financial model", "Compare DDPG vs PayTrack"];
-      } else if (intents.length && intents[0].id === "business_analyst") {
-        summary = "Located " + top.length + " end-to-end Business Analysis artifacts (" + lead.title + " leading) including downloadable BRDs, FRDs, STTM field mappings, BPMN flows, User Stories (BDD), RTM, and Cutover Readiness checklists.";
-        followUps = ["Complete 35-page BA Pack PDF", "STTM Source-to-Target Mapping", "Discovery MoM & RACI", "UAT & Cutover Readiness"];
-      } else if (intents.length && intents[0].id === "qa_testing") {
+        followUps = ["HR Data Analysis .pbix & metrics", "Sales Forecasting Excel + .pbix", "Show SQL analytics projects"];
+      } else if (topIntent === "api_payments") {
+        summary = "Retrieved " + top.length + " Payment Gateway & REST API deliverables led by " + lead.title + " (BR-01..06, FR-01..10, OpenAPI 3.0.3 YAML, PostgreSQL DDL, Postman collection & HMAC webhooks) plus illustrative PayTrack reconciliation specs.";
+        followUps = ["OpenAPI 3.0 & Postman tests", "UAT 24 test cases", "Week 3 ROI financial model", "Payment gateway experience at Marolix"];
+      } else if (topIntent === "business_analyst") {
+        summary = "Located " + top.length + " end-to-end Business Analysis deliverables (" + lead.title + " leading) including BRDs, FRDs, STTM field mappings, BPMN flows, BDD User Stories, RTM, and Cutover Readiness checklists.";
+        followUps = ["Complete 35-page PayTrack Pack PDF", "STTM Source-to-Target Mapping", "Experience at Marolix, Vmoksha & Iinfocomm"];
+      } else if (topIntent === "qa_testing") {
         summary = "Found " + top.length + " QA, UAT & validation artifacts covering 24 trace-linked payment UAT scenarios, 7 automated Postman contract checks, pytest parity verification, and 350+ SIT/UAT cases coordinated across delivery roles.";
-        followUps = ["Download 24-Case UAT Plan", "Postman JSON suite", "PayTrack Test Cases CSV"];
-      } else if (intents.length && intents[0].id === "career_hiring") {
-        summary = "Gautam Reddy brings 4+ years of Business Analyst experience across Marolix Technology Solutions, Vmoksha Technologies, and Iinfocomm IT Services in Bengaluru—spanning 2 payment gateway integrations, 100K+ SQL/Python-validated transactions, and 350+ SIT/UAT test cases.";
-        followUps = ["View full Resume", "Download executed Case Study Pack", "Explore Consulting Services", "Contact Gautam"];
+        followUps = ["Download 24-Case UAT Plan", "PayTrack Test Cases CSV", "Marolix UAT track record"];
       } else {
-        summary = 'Found ' + top.length + ' verified portfolio matches' + (intentNames ? ' across ' + intentNames : '') + ', led by "' + lead.title + '". Open any demo project or download its source briefs directly below.';
-        followUps = ["Data Analyst & SQL work", "Business Analyst & BRD samples", "Payment Gateway Case Study", "View Resume & Impact"];
+        summary = 'Found ' + top.length + ' verified matches' + (intentNames ? ' across ' + intentNames : '') + ', led by "' + lead.title + '". Open any item or inspect Gautam\u2019s profile details directly below.';
+        followUps = ["About Gautam's experience", "Data Analyst & SQL work", "Payment Gateway Case Study", "Contact Gautam"];
       }
     }
 
     return {
       query: q,
-      intents: intents.length ? intents : [{ id: "general", label: "Cross-Portfolio Search" }],
+      intents: intents.length ? intents : [{ id: "general", label: usedContextNote ? "Contextual Follow-Up" : "Cross-Portfolio Search" }],
       expandedCount: Object.keys(weights).length,
       results: top,
+      usedContextNote: usedContextNote,
+      isOutOfScope: isOutOfScope,
       summary: summary,
       followUps: followUps
     };
+  }
+
+  function ensureLeadIds(currentTop, priorityIds) {
+    var seen = {};
+    var out = [];
+    priorityIds.forEach(function (id) {
+      var found = kb.find(function (x) { return x.id === id; });
+      if (found && !seen[id]) {
+        seen[id] = 1;
+        out.push({ item: found, score: 25, directHits: 2, reasons: [found.category] });
+      }
+    });
+    currentTop.forEach(function (entry) {
+      if (entry && entry.item && !seen[entry.item.id] && out.length < 6) {
+        seen[entry.item.id] = 1;
+        out.push(entry);
+      }
+    });
+    return out.slice(0, 6);
   }
 
   /* 2. DOM Bindings, Focus Management & Accessible Modal Control */
@@ -266,32 +459,55 @@
 
     // Agent reasoning trace pills
     var intentTxt = res.intents.map(function (i) { return escHtml(i.label); }).slice(0, 2).join(" + ");
+    var primaryIntent = (res.intents && res.intents[0] && res.intents[0].id) || "";
+    var ctxTrace = res.usedContextNote
+      ? '<span class="agent-step is-ok"><strong>Context:</strong> ' + escHtml(res.usedContextNote) + "</span>"
+      : "";
     var traceHtml =
       '<div class="agent-trace" aria-label="Agent search reasoning trace">' +
       '<span class="agent-step"><strong>1. Intent:</strong> ' + intentTxt + "</span>" +
       '<span class="agent-step"><strong>2. Terms Expanded:</strong> ' + res.expandedCount + " signals</span>" +
       '<span class="agent-step"><strong>3. Index Scanned:</strong> ' + kb.length + " artifacts</span>" +
       '<span class="agent-step is-ok"><strong>4. Ranked:</strong> ' + res.results.length + " matches</span>" +
+      ctxTrace +
       "</div>";
 
     // Executive summary
-    var summaryHtml = '<div class="agent-answer"><div class="agent-ans-hdr"><span class="agent-spark" aria-hidden="true">&#10022;</span><strong>Portfolio Agent Summary</strong></div><p>' + escHtml(res.summary) + "</p></div>";
+    var summaryHtml = '<div class="agent-answer"><div class="agent-ans-hdr"><span class="agent-spark" aria-hidden="true">&#10022;</span><strong>Profile Assistant Summary</strong></div><p>' + escHtml(res.summary) + "</p></div>";
 
     // Result cards
     var cardsHtml = '<div class="agent-results-grid">' + res.results.map(function (entry) {
       var it = entry.item;
       var pct = Math.min(99, Math.max(72, Math.round(62 + entry.score * 1.1)));
+      var matchLabel = (primaryIntent === "greeting")
+        ? "Recommended Start"
+        : ((res.isOutOfScope || primaryIntent === "privacy_boundary")
+            ? "Verified Alternative"
+            : (pct + "% Match"));
+      var isProfileCard = it.kind === "profile" || it.kind === "career";
+      var badgeLabel = isProfileCard
+        ? "PROFILE"
+        : (it.kind === "sample" ? "BA SPEC" : "PROJECT");
       var thumbHtml = it.thumb
         ? '<img class="agent-res-thumb" src="' + escHtml(resolveUrl(it.thumb)) + '" alt="' + escHtml(it.title) + ' preview" width="240" height="150">'
-        : '<div class="agent-res-badge-box" aria-hidden="true">' + escHtml(it.kind === "sample" ? "BA SPEC" : (it.kind === "career" ? "CAREER" : "PROJECT")) + "</div>";
+        : '<div class="agent-res-badge-box" aria-hidden="true">' + escHtml(badgeLabel) + "</div>";
 
       var primaryHref = resolveUrl(it.url || "projects.html");
+      var primaryCta = isProfileCard
+        ? (it.url === "resume.html"
+            ? "View Resume &rarr;"
+            : (it.url === "contact.html"
+                ? "Contact Gautam &rarr;"
+                : (it.url === "about.html" ? "View Profile &rarr;" : "View Details &rarr;")))
+        : "Open Work &rarr;";
       var repoBtn = it.repoUrl
         ? '<a class="file-link-btn link-btn-gh" href="' + escHtml(it.repoUrl) + '" target="_blank" rel="noopener noreferrer"><span>GitHub &#8599;</span></a>'
         : "";
       var dlButtons = (it.files || []).slice(0, 3).map(function (f) {
         var fHref = resolveUrl(f.href);
-        var dlAttr = f.download ? " download" : ' target="_blank" rel="noopener noreferrer"';
+        var dlAttr = fHref.indexOf("mailto:") === 0
+          ? ""
+          : (f.download ? " download" : ' target="_blank" rel="noopener noreferrer"');
         return '<a class="file-link-btn" href="' + escHtml(fHref) + '"' + dlAttr + "><span>" + escHtml(f.label) + "</span></a>";
       }).join("");
 
@@ -304,7 +520,7 @@
         thumbHtml +
         '<div class="agent-res-body">' +
         '<div class="agent-res-top">' +
-        '<span class="agent-match-pill">' + pct + "% Match &bull; " + escHtml(it.category) + "</span>" +
+        '<span class="agent-match-pill">' + escHtml(matchLabel) + " &bull; " + escHtml(it.category) + "</span>" +
         (it.statusNote ? '<span class="agent-status-note">' + escHtml(it.statusNote) + "</span>" : "") +
         "</div>" +
         '<h4><a href="' + escHtml(primaryHref) + '" class="agent-res-link">' + escHtml(it.title) + "</a></h4>" +
@@ -312,7 +528,7 @@
         (it.metrics ? '<div class="agent-metrics-line">' + escHtml(it.metrics) + "</div>" : "") +
         '<div class="agent-res-tags">' + tagsHtml + "</div>" +
         '<div class="agent-res-actions">' +
-        '<a class="btn btn-primary btn-sm agent-open-btn" href="' + escHtml(primaryHref) + '">Open Work &rarr;</a>' +
+        '<a class="btn btn-primary btn-sm agent-open-btn" href="' + escHtml(primaryHref) + '">' + primaryCta + "</a>" +
         repoBtn +
         dlButtons +
         "</div>" +
@@ -373,15 +589,15 @@
   function renderWelcome() {
     feed.innerHTML =
       '<div class="agent-welcome">' +
-      '<div class="agent-answer"><div class="agent-ans-hdr"><span class="agent-spark" aria-hidden="true">&#10022;</span><strong>Ask Gautam&rsquo;s Portfolio Agent</strong></div>' +
-      "<p>Search naturally across all <strong>10 portfolio repositories</strong>, the executed <strong>99,441-order Payment Gateway Case Study</strong>, and <strong>28+ downloadable BA &amp; Data deliverables</strong> (SQL suites, Power BI <code>.pbix</code>, OpenAPI, BRDs, STTM, UAT &amp; Resume).</p></div>" +
+      '<div class="agent-answer"><div class="agent-ans-hdr"><span class="agent-spark" aria-hidden="true">&#10022;</span><strong>Ask Gautam&rsquo;s Profile Assistant</strong></div>' +
+      "<p>Ask about Gautam Reddy&rsquo;s <strong>4+ years Business Analyst experience</strong>, skills &amp; certifications, availability, direct contact, <strong>10 portfolio repositories</strong>, the <strong>99,441-order Payment Gateway Case Study</strong>, and <strong>28+ downloadable BA &amp; Data deliverables</strong> (SQL, Power BI <code>.pbix</code>, OpenAPI, BRDs, STTM, and UAT).</p></div>" +
       '<div class="agent-followups"><span class="agent-fu-lbl">Try asking:</span>' +
-      '<button type="button" class="agent-chip" data-agent-query="Show Data Analyst projects and SQL work">Data Analyst &amp; SQL projects</button>' +
+      '<button type="button" class="agent-chip" data-agent-query="Summarize Gautam Reddy experience at Marolix and previous roles">Experience &amp; Roles</button>' +
+      '<button type="button" class="agent-chip" data-agent-query="Show Data Analyst projects and SQL work">Data Analyst &amp; SQL</button>' +
       '<button type="button" class="agent-chip" data-agent-query="Business Analyst BRD FRD STTM samples">Business Analyst &amp; BRD/FRD</button>' +
       '<button type="button" class="agent-chip" data-agent-query="Payment Gateway integration OpenAPI and ROI">Payment Gateway Case Study</button>' +
-      '<button type="button" class="agent-chip" data-agent-query="Power BI dashboards and Excel forecasting">Power BI &amp; Excel dashboards</button>' +
-      '<button type="button" class="agent-chip" data-agent-query="UAT test cases and QA regression work">UAT &amp; QA test plans</button>' +
-      '<button type="button" class="agent-chip" data-agent-query="4+ years experience at Marolix and resume">Experience &amp; Resume</button>' +
+      '<button type="button" class="agent-chip" data-agent-query="What are his core tools skills and certifications">Skills &amp; Certifications</button>' +
+      '<button type="button" class="agent-chip" data-agent-query="How can I contact Gautam or access his resume">Contact &amp; Resume</button>' +
       "</div></div>";
     Array.prototype.forEach.call(feed.querySelectorAll(".agent-chip[data-agent-query]"), function (btn) {
       btn.addEventListener("click", function () {
@@ -494,41 +710,56 @@
 
   function buildAiPayload(res) {
     var topItems = (res && Array.isArray(res.results) ? res.results : []).slice(0, 6).map(function (r) {
+      var it = (r && r.item) ? r.item : r;
       return {
-        title: r.title,
-        domain: r.domain || "",
-        category: r.category || "",
-        roleScope: r.roleScope || "",
-        statusNote: r.statusNote || "",
-        metrics: r.metrics || "",
-        summary: r.summary || "",
-        url: r.url || "",
-        downloads: Array.isArray(r.downloads)
-          ? r.downloads.slice(0, 4).map(function (d) { return d.label + ": " + d.url; })
+        title: it.title || "",
+        kind: it.kind || "",
+        domain: it.domain || "",
+        category: it.category || "",
+        roleScope: it.roleScope || "",
+        statusNote: it.statusNote || "",
+        metrics: it.metrics || "",
+        summary: it.summary || "",
+        url: it.url || "",
+        downloads: Array.isArray(it.files)
+          ? it.files.slice(0, 4).map(function (f) { return f.label + ": " + f.href; })
           : []
       };
     });
+    var profile = window.GR_PROFILE || null;
+    var recentHistory = conversationHistory.slice(-4);
     var sysPrompt = [
-      "You are Gautam Reddy's interactive Portfolio & Project Discovery Assistant.",
-      "Answer the visitor query concisely in 2 to 4 crisp, plain-English sentences helpful to a hiring manager or recruiter.",
+      "You are Gautam Reddy's executive Profile & Portfolio Assistant helping recruiters, hiring managers, and prospective clients.",
+      "Answer the visitor query concisely in 2 to 4 crisp, plain-English sentences using only verified facts.",
       "STRICT GROUNDING RULES:",
-      "1. ONLY cite project names, metrics, roles, tools, and downloadable artifacts provided in MATCHED_PORTFOLIO_ITEMS below.",
-      "2. Keep persona and roles exact: Gautam Reddy is a Business Analyst (preserve company roles and do not invent experience or employers).",
-      "3. Be completely transparent on simulation boundaries: state that PayTrack BA sample deliverables are illustrative artifacts, and Data-Driven Payment Gateway Requirements uses Kaggle public customer keys paired with simulated gateway/ledger layers.",
-      "4. Name the exact matching project(s) or deliverables the visitor should inspect in the cards below."
+      "1. ONLY cite facts, employers, dates, education, skills, contact details, project names, metrics, and deliverables present in CANDIDATE_PROFILE and MATCHED_PORTFOLIO_ITEMS below.",
+      "2. Keep persona and roles exact: Gautam Reddy is a Business Analyst (preserve exact company roles/durations and never invent employers or metrics).",
+      "3. Never fabricate unavailable info (no phone number, expected salary/CTC, work authorization details, or unverified tools); if asked about unavailable info or unverified skills, state clearly what is/isn't on record and offer gautamreddy098@gmail.com.",
+      "4. Resume accuracy: resume.html is view & browser Print/Save PDF only — never claim a static downloadable PDF or DOCX resume file exists.",
+      "5. Simulation honesty: PayTrack BA deliverables are illustrative samples, and Data-Driven Payment Gateway Requirements uses public Kaggle Olist customer order keys paired with simulated gateway/ledger telemetry."
     ].join("\n");
-    var userPrompt = "Visitor Query: " + res.query + "\n\nMATCHED_PORTFOLIO_ITEMS:\n" + JSON.stringify(topItems, null, 2);
+    var userParts = ["Visitor Query: " + res.query];
+    if (profile) {
+      userParts.push("CANDIDATE_PROFILE:\n" + JSON.stringify(profile, null, 2));
+    }
+    if (recentHistory.length) {
+      userParts.push("RECENT_CONVERSATION:\n" + JSON.stringify(recentHistory, null, 2));
+    }
+    userParts.push("MATCHED_PORTFOLIO_ITEMS:\n" + JSON.stringify(topItems, null, 2));
+    var userPrompt = userParts.join("\n\n");
     return {
       systemInstruction: { parts: [{ text: sysPrompt }] },
       contents: [{ role: "user", parts: [{ text: userPrompt }] }],
       generationConfig: {
-        temperature: 0.25,
+        temperature: 0.2,
         maxOutputTokens: 320
       },
       proxyBody: {
         query: res.query,
         model: DEFAULT_AI_MODEL,
         intents: (res.intents || []).map(function (it) { return it.id; }),
+        profile: profile,
+        history: recentHistory,
         context: topItems,
         systemInstruction: sysPrompt
       }
@@ -614,9 +845,9 @@
     }
   }
 
-  function synthesizeTurnWithAi(res, turnEl) {
+  function synthesizeTurnWithAi(res, turnEl, histEntry) {
     var cfg = getAiConfig();
-    if ((!cfg.proxyUrl && !cfg.sessionKey) || !turnEl) return;
+    if ((!cfg.proxyUrl && !cfg.sessionKey) || !turnEl || (res && res.skipCloud)) return;
     var hdrEl = turnEl.querySelector(".agent-ans-hdr");
     var pEl = turnEl.querySelector(".agent-answer p");
     if (!hdrEl || !pEl) return;
@@ -627,6 +858,7 @@
 
     requestAiSynthesis(res, cfg).then(function (out) {
       pEl.innerHTML = formatSafeReplyHtml(out.text);
+      if (histEntry && out && out.text) histEntry.summary = out.text;
       metaEl.textContent = "AI Enhanced (" + out.model + ") • Grounded";
     }).catch(function (err) {
       metaEl.className = "agent-ai-meta is-fallback";
@@ -731,8 +963,23 @@
     if (!q) return;
     if (feed.querySelector(".agent-welcome")) feed.innerHTML = "";
     var res = runAgentSearch(q);
+    lastSearchRes = res;
+    if (res && !res.isOutOfScope && res.intents && res.intents[0] && res.intents[0].id !== "greeting") {
+      lastTopicRes = res;
+      if (res.results && res.results[0] && res.results[0].item && (res.results[0].item.kind === "project" || res.results[0].item.kind === "sample")) {
+        lastProjectRes = res;
+      }
+    }
+    var histEntry = {
+      query: q,
+      intent: (res.intents && res.intents[0] ? res.intents[0].id : ""),
+      topTitle: (res.results && res.results[0] && res.results[0].item ? res.results[0].item.title : ""),
+      summary: res.summary || ""
+    };
+    conversationHistory.push(histEntry);
+    if (conversationHistory.length > 8) conversationHistory = conversationHistory.slice(-8);
     renderTurn(res);
-    synthesizeTurnWithAi(res, feed.lastElementChild);
+    synthesizeTurnWithAi(res, feed.lastElementChild, histEntry);
     if (input) input.value = "";
   }
 
@@ -743,7 +990,7 @@
   var popForm = d.getElementById("agentPopForm");
   var popInput = d.getElementById("agentPopInput");
   var SESSION_POP_KEY = "gr_agent_pop_dismissed";
-  var WELCOME_GREETING = "Hi! Need help finding relevant work? Tell me what you're looking for — Data Analyst SQL/Power BI demos, Business Analyst specs (BRD/FRD), or the Payment Gateway case study.";
+  var WELCOME_GREETING = "Hi! I'm Gautam Reddy's Profile Assistant. Ask about his 4+ years Business Analyst experience, skills, SQL/Power BI projects, Payment Gateway case study, or contact & resume.";
   var popShowTimer = null;
   var popTypeTimer = null;
 
@@ -898,6 +1145,10 @@
   }
   if (clearBtn) {
     clearBtn.addEventListener("click", function () {
+      lastSearchRes = null;
+      lastTopicRes = null;
+      lastProjectRes = null;
+      conversationHistory = [];
       renderWelcome();
       if (input) { input.value = ""; input.focus(); }
     });
